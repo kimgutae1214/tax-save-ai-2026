@@ -96,9 +96,9 @@
   .field:last-child{margin-bottom:0}
   .field label{display:block;font-size:13.5px;font-weight:700;color:var(--forest);margin-bottom:7px}
   .field .hint{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
-  .input-row{display:flex;gap:8px;align-items:center}
+  .input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .input-box{
-    flex:1;display:flex;align-items:center;gap:6px;
+    flex:1 1 135px;min-width:0;display:flex;align-items:center;gap:6px;
     background:#FFF;border:1.5px solid var(--line-strong);border-radius:13px;
     padding:0 12px;transition:border-color .15s, box-shadow .15s;
   }
@@ -110,7 +110,7 @@
   }
   .input-box input::placeholder{color:#C2C9C3;font-weight:600}
   .input-box .unit{font-size:13px;font-weight:700;color:var(--muted);flex:none}
-  .chips{display:flex;gap:6px;flex:none}
+  .chips{display:flex;gap:5px;flex:none;margin-left:auto}
   .chip{
     border:1px solid var(--line-strong);background:#FFF;color:var(--forest);
     font-size:11.5px;font-weight:700;border-radius:9px;padding:8px 9px;cursor:pointer;
