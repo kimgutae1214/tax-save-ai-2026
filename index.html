@@ -69,6 +69,12 @@
   }
   .notice .ico{flex:none;font-size:16px;line-height:1.4}
   .notice b{color:#8A5F0B}
+  .ghost{
+    display:inline-block;margin-top:8px;padding:0;border:0;background:none;cursor:pointer;
+    font-family:inherit;font-size:12.5px;font-weight:800;color:#8A5F0B;
+    text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;
+  }
+  .ghost:active{opacity:.6}
 
   /* ── 카드 ── */
   .card{
@@ -187,6 +193,11 @@
     background:var(--gold);color:#3A2800;font-size:10.5px;font-weight:800;vertical-align:1px;
   }
   .cmp-note{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
+  .bar{height:9px;background:rgba(27,59,43,.10);border-radius:99px;overflow:hidden;margin:16px 0 7px}
+  .bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#E8B45C);border-radius:99px;transition:width .25s ease}
+  .bar-fill.full{background:linear-gradient(90deg,#2C5340,#1B3B2B)}
+  .bar-label{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+  .bar-label b{color:var(--forest)}
 
   /* ── 보너스 ── */
   .bonus-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
@@ -251,7 +262,9 @@
 
   <div class="notice">
     <span class="ico">💡</span>
-    <div>홈택스 <b>연말정산 미리보기</b>에서 <b>1~9월 사용액</b>을 그대로 보고 적으세요. 10~12월 예상 사용액은 넣지 않아도 돼요.</div>
+    <div>홈택스 <b>연말정산 미리보기</b>에서 <b>1~9월 사용액</b>을 그대로 보고 적으세요. 10~12월 예상 사용액은 넣지 않아도 돼요.
+      <button class="ghost" id="sampleBtn" type="button">예시 값으로 먼저 보기 →</button>
+    </div>
   </div>
 
   <!-- 01 내 정보 -->
@@ -285,10 +298,15 @@
 
     <div class="field">
       <label>함께 공제받는 가족 <span class="hint">본인은 항상 포함돼요. 기본공제 1명당 150만 원.</span></label>
-      <label class="check" for="spouse">
+      <label class="check" for="spouse" style="margin-bottom:8px">
         <input id="spouse" type="checkbox">
         <span>배우자 (소득 100만 원 이하)</span>
       </label>
+      <div class="seg" id="otherSeg" role="group" aria-label="기타 부양가족 수">
+        <button type="button" data-other="0" aria-pressed="true">부모님 등 없음</button>
+        <button type="button" data-other="1" aria-pressed="false">1명</button>
+        <button type="button" data-other="2" aria-pressed="false">2명 이상</button>
+      </div>
     </div>
   </section>
 
@@ -394,7 +412,9 @@
   <section class="card">
     <div class="sec-head"><div class="sec-no">03</div><div class="sec-title">10~12월 카드 전략</div></div>
     <p class="sec-desc">남은 석 달, 어느 카드로 쓰는 게 유리한지 알려드려요.</p>
-    <div class="advice" id="adviceBox">총급여와 카드 사용액을 입력하면 전략이 나와요.</div>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    <div class="bar-label"><span id="barLeft"></span><span id="barRight"></span></div>
+    <div class="advice" id="adviceBox" style="margin-top:16px">총급여와 카드 사용액을 입력하면 전략이 나와요.</div>
     <table class="cmp" id="cmpTable" hidden>
       <thead>
         <tr><th>100만 원 더 쓸 때</th><th>공제 늘어남</th><th>세금 줄어듦</th></tr>
@@ -492,6 +512,7 @@
     <div class="disclaimer">
       2026년 귀속(2026년 1월 1일 이후 사용분) 기준이에요. 조세특례제한법 제126조의2, 소득세법 제47조·제55조·제59조의3, 고향사랑e음 안내를 근거로 계산했어요.<br>
       4대보험료와 부양가족 공제는 개략치라 실제 과세표준·세액과 차이가 날 수 있어요. 카드 공제는 소득공제 종합한도(2,500만 원)에도 포함돼요.<br>
+      근로소득세액공제·표준세액공제는 반영하지 않아 실제 환급액은 조금 달라질 수 있어요.<br>
       이 계산기는 참고용이며, 정확한 금액은 홈택스 연말정산 미리보기와 회사 정산에서 확인해 주세요.
     </div>
     <p class="copy">만든 사람 @tax_save_ai</p>
@@ -503,7 +524,7 @@
 (function () {
   'use strict';
   var MAN = 10000;
-  var state = { children: 0 };
+  var state = { children: 0, other: 0 };
   var lastResult = null;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -549,7 +570,7 @@
       hometown: val('hometown') * MAN,
       children: state.children,
       spouse: $('spouse').checked ? 1 : 0,
-      otherDependents: 0
+      otherDependents: state.other
     };
   }
 
@@ -568,6 +589,15 @@
     for (var i = 0; i < btns.length; i++) {
       var b = btns[i];
       b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-child')) === k));
+    }
+  }
+
+  function setOther(k) {
+    state.other = k;
+    var btns = document.querySelectorAll('#otherSeg button');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-other')) === k));
     }
   }
 
@@ -594,6 +624,9 @@
       $('adviceBox').textContent = '총급여와 카드 사용액을 입력하면 전략이 나와요.';
       $('cmpTable').hidden = true;
       $('cmpNote').hidden = true;
+      $('barFill').style.width = '0%';
+      $('barLeft').textContent = '';
+      $('barRight').textContent = '';
       renderBonus(null, input);
       renderBasis(null, input);
       return;
@@ -617,6 +650,7 @@
     $('rateV').textContent = pct(res.tax.marginalRate);
 
     // 전략
+    renderBar(res);
     renderAdvice(res);
 
     // 보너스
@@ -624,6 +658,22 @@
 
     // 근거
     renderBasis(res, input);
+  }
+
+  function renderBar(res) {
+    var c = res.card;
+    var fill = $('barFill');
+    if (!c.threshold) {
+      fill.style.width = '0%';
+      $('barLeft').textContent = '';
+      $('barRight').textContent = '';
+      return;
+    }
+    var ratio = c.totalUsage / c.threshold;
+    fill.style.width = Math.min(100, ratio * 100) + '%';
+    fill.className = ratio >= 1 ? 'bar-fill full' : 'bar-fill';
+    $('barLeft').innerHTML = '25% 문턱 <b>' + compact(c.threshold) + '</b> 중 ' + compact(c.totalUsage) + ' 사용';
+    $('barRight').textContent = Math.round(ratio * 100) + '%';
   }
 
   function renderAdvice(res) {
@@ -764,6 +814,31 @@
     });
   });
 
+  document.querySelectorAll('#otherSeg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setOther(Number(b.getAttribute('data-other')));
+      render();
+    });
+  });
+
+  // 예시 값 (일반적인 직장인 + 아이 1명)
+  $('sampleBtn').addEventListener('click', function () {
+    $('salary').value = '4800';
+    $('credit').value = '1800';
+    $('debit').value = '600';
+    $('market').value = '120';
+    $('transit').value = '60';
+    $('culture').value = '30';
+    $('pension').value = '300';
+    $('irp').value = '0';
+    $('hometown').value = '20';
+    $('spouse').checked = true;
+    setChildren(1);
+    setOther(0);
+    render();
+    document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
   document.querySelectorAll('.chip').forEach(function (b) {
     b.addEventListener('click', function () {
       var addTo = b.getAttribute('data-add');
@@ -784,6 +859,7 @@
 
   // 처음 상태
   setChildren(0);
+  setOther(0);
   render();
 })();
 </script>
