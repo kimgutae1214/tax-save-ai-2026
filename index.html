@@ -247,6 +247,19 @@
   .foot-links a.ig{background:var(--forest);color:#FFF;border-color:var(--forest)}
   .disclaimer{font-size:11.5px;line-height:1.75;color:#8B978F;text-align:left;
     background:rgba(27,59,43,.035);border-radius:12px;padding:13px 14px}
+  .liability{
+    margin-top:12px;text-align:left;border-radius:14px;padding:14px 15px 13px;
+    background:linear-gradient(135deg,#FFF8E6,#FFFDF6);
+    border:1px solid rgba(217,155,38,.45);
+  }
+  .liability-head{
+    display:flex;align-items:center;gap:6px;margin-bottom:7px;
+    font-size:12.5px;font-weight:800;color:#8A5F0B;letter-spacing:-.01em;
+  }
+  .liability-head .ico{flex:none;font-size:13px;line-height:1}
+  .liability p{margin:0 0 7px;font-size:11.8px;line-height:1.72;color:#5C4A1E;word-break:keep-all}
+  .liability p:last-child{margin-bottom:0}
+  .liability b{color:#8A5F0B;font-weight:800}
   .copy{margin:14px 0 0;font-size:11.5px;color:#A2ACA5}
   .empty-state{font-size:13px;color:var(--muted);text-align:center;padding:6px 0 2px}
   @media (max-width:360px){
@@ -524,6 +537,11 @@
       4대보험료와 부양가족 공제는 개략치라 실제 과세표준·세액과 차이가 날 수 있어요. 카드 공제는 소득공제 종합한도(2,500만 원)에도 포함돼요.<br>
       근로소득세액공제·표준세액공제는 반영하지 않아 실제 환급액은 조금 달라질 수 있어요.<br>
       이 계산기는 참고용이며, 정확한 금액은 홈택스 연말정산 미리보기와 회사 정산에서 확인해 주세요.
+    </div>
+    <div class="liability">
+      <div class="liability-head"><span class="ico">※</span>유의사항 및 면책 안내</div>
+      <p>본 계산기는 2026년 귀속 세법 기준에 따른 <b>참고용 일반 시뮬레이션</b>입니다. 개인의 실제 소득 구성, 부양가족·공제 요건, 세법 개정 및 해석에 따라 실제 세액과 다를 수 있습니다.</p>
+      <p>최종 세무 신고 및 절세 의사결정 전에는 반드시 <b>세무 전문가와 상담</b>하시기 바라며, 본 계산기 이용 및 결과 활용에 따른 모든 판단과 책임은 <b>이용자 본인</b>에게 있습니다.</p>
     </div>
     <p class="copy">만든 사람 @tax_save_ai</p>
   </footer>
