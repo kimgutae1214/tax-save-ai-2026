@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 통합고용증대세액공제 계산기 | 명세서 PDF로 3초 자동 계산</title>
+<meta name="description" content="홈택스 통합고용세액공제 상시근로자 명세서 PDF를 올리면 상시근로자 수·청년등 인원·수도권 여부까지 자동으로 읽어 2026년 세액공제액을 계산합니다. PDF는 서버로 전송되지 않고 내 브라우저에서만 처리됩니다.">
+<meta name="keywords" content="통합고용세액공제,통합고용증대세액공제,2026 세액공제,상시근로자 명세서,청년등 세액공제,법인세 절세,고용증대세액공제 계산기">
+<meta name="author" content="@tax_save_ai">
+<meta name="theme-color" content="#1B3B2B">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="index,follow">
+
+<!-- 링크 미리보기(카카오톡·인스타·블로그·트위터) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="@tax_save_ai 세법 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 통합고용증대세액공제 계산기 | 명세서 PDF로 3초 자동 계산">
+<meta property="og:description" content="홈택스 상시근로자 명세서 PDF만 올리면 끝. 상시근로자 수·청년등 인원·수도권 여부를 자동으로 읽어 2026년 통합고용증대세액공제액을 계산합니다. PDF는 서버로 전송되지 않아요.">
+<meta property="og:url" content="https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/">
+<meta property="og:image" content="https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2026 통합고용증대세액공제 계산기 — 명세서 PDF로 3초 자동 계산">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 통합고용증대세액공제 계산기">
+<meta name="twitter:description" content="홈택스 상시근로자 명세서 PDF만 올리면 2026년 통합고용증대세액공제액이 자동 계산됩니다.">
+<meta name="twitter:image" content="https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/og-cover.png">
+<link rel="canonical" href="https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231B3B2B'/%3E%3Ctext x='50' y='70' font-size='52' text-anchor='middle' fill='%23F0C46A' font-family='sans-serif'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+
+<style>
+  :root{
+    --cream:#FAF6EC; --cream-deep:#F2EAD8; --paper:#FFFDF8;
+    --forest:#1B3B2B; --forest-2:#2C5340; --gold:#D99B26; --gold-soft:#F0C46A;
+    --ink:#243B31; --muted:#6C7A70;
+    --line:rgba(27,59,43,.12); --line-2:rgba(27,59,43,.22);
+    --warn-bg:#FFF4DE; --warn-ink:#8A5A0B; --warn-line:rgba(217,155,38,.45);
+    --danger-bg:#FDECEA; --danger-ink:#A32017; --danger-line:rgba(163,32,23,.25);
+    --ok-bg:#E9F4ED; --ok-ink:#1F6B45;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 520px at 50% -8%, #FFFCF2 0%, rgba(255,252,242,0) 62%),
+      var(--cream);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding:0 0 calc(38px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 17px}
+  h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+  .num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  [hidden]{display:none!important}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+  /* ── 헤더 ── */
+  .hero{padding:32px 0 16px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--forest);letter-spacing:.01em}
+  .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+  h1{margin:13px 0 9px;font-size:28px;line-height:1.3;letter-spacing:-.035em;font-weight:800;color:var(--forest)}
+  h1 em{font-style:normal;position:relative;white-space:nowrap;z-index:0}
+  h1 em::after{content:"";position:absolute;left:-1px;right:-1px;bottom:1px;height:9px;background:rgba(217,155,38,.3);border-radius:3px;z-index:-1}
+  .lede{font-size:14.5px;color:#4C5F53;line-height:1.6}
+  .stamps{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .stamp{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(27,59,43,.06);color:var(--forest);font-size:11.5px;font-weight:700}
+  .stamp.gold{background:rgba(217,155,38,.14);color:#7A5308}
+
+  /* ── 카드 ── */
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:13px;box-shadow:0 1px 2px rgba(27,59,43,.04)}
+  .step{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--forest);margin-bottom:12px;flex-wrap:wrap}
+  .step .n{width:21px;height:21px;border-radius:50%;background:var(--forest);color:var(--gold-soft);font-size:12px;display:grid;place-items:center;flex:none;font-weight:800}
+  .step .pill{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);background:rgba(27,59,43,.06);padding:3px 8px;border-radius:999px}
+
+  /* ── PDF 업로드 ── */
+  .drop{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:22px 14px;border:1.6px dashed rgba(27,59,43,.35);border-radius:14px;
+    background:linear-gradient(180deg,#FFFDF6,#FBF7EC);cursor:pointer;text-align:center;
+    transition:background .15s,border-color .15s;
+  }
+  .drop:hover,.drop:focus-visible{border-color:var(--forest);background:#FFF9E9;outline:none}
+  .drop.over{background:#FFF3D6;border-color:var(--gold)}
+  .drop-ic{font-size:30px;line-height:1.1;margin-bottom:4px}
+  .drop-t{font-size:15.5px;font-weight:800;color:var(--forest)}
+  .drop-s{font-size:12px;color:var(--muted);margin-top:2px}
+  .privacy{display:flex;gap:8px;align-items:flex-start;margin-top:11px;padding:10px 11px;border-radius:11px;background:#F2F7F1;border:1px solid rgba(31,107,69,.16)}
+  .privacy .ic{font-size:13px;line-height:1.5}
+  .privacy p{font-size:11.8px;color:#3B5B47;line-height:1.5}
+  .privacy b{color:#1F6B45}
+
+  .prog-t{font-size:12px;font-weight:700;color:var(--muted);margin-top:12px}
+  .prog{height:8px;border-radius:999px;background:var(--cream-deep);overflow:hidden;margin-top:6px;border:1px solid var(--line)}
+  .prog>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--forest),var(--forest-2));transition:width .2s ease}
+
+  /* ── 접이식 ── */
+  .fold{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+  .fold>summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--forest-2);list-style:none;display:flex;align-items:center;gap:6px}
+  .fold>summary::-webkit-details-marker{display:none}
+  .fold>summary::after{content:"＋";margin-left:auto;color:var(--muted);font-weight:700}
+  .fold[open]>summary::after{content:"－"}
+  .fold-body{padding-top:9px;font-size:12.8px;color:#4C5F53;line-height:1.7}
+  .fold-body p+p{margin-top:7px}
+  .fold.big{margin-top:0;border-top:0;padding-top:0}
+  .fold.big>summary{font-size:14px}
+
+  /* ── 배지·KV ── */
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .badge{font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:8px;background:rgba(27,59,43,.06);color:var(--ink);border:1px solid transparent}
+  .badge.key{background:var(--forest);color:#FFF8E7}
+  .badge.gold{background:rgba(217,155,38,.18);color:#7A5308}
+  .badge.ok{background:var(--ok-bg);color:var(--ok-ink)}
+  .badge.no{background:var(--danger-bg);color:var(--danger-ink)}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .kv>div{background:#F7F3E7;border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+  .kv span{display:block;font-size:10.8px;font-weight:700;color:var(--muted)}
+  .kv strong{display:block;font-size:19px;font-family:ui-monospace,SFMono-Regular,"JetBrains Mono",monospace;color:var(--forest);letter-spacing:-.02em;line-height:1.25}
+  .kv em{display:block;font-style:normal;font-size:10.8px;color:var(--muted);margin-top:1px}
+
+  .ok-box{background:var(--ok-bg);color:var(--ok-ink);padding:11px 12px;border-radius:11px;font-size:12.5px;margin-top:11px;line-height:1.6}
+  .warn-box{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);padding:11px 12px;border-radius:11px;font-size:12.5px;margin-top:11px;line-height:1.6}
+  .danger-box{background:var(--danger-bg);color:var(--danger-ink);border:1px solid var(--danger-line);padding:12px;border-radius:11px;font-size:12.5px;margin-top:11px;line-height:1.6}
+  .danger-box h4{margin:0 0 5px;font-size:13.5px;display:flex;align-items:center;gap:5px}
+  .danger-box ul{margin:6px 0 0;padding-left:16px;display:grid;gap:4px}
+  .verify{font-size:11.2px;color:var(--muted);line-height:1.6;margin-top:10px}
+  .verify b{color:var(--ink)}
+  .tag{display:inline-block;font-size:10px;font-weight:800;padding:1px 5px;border-radius:5px;background:rgba(217,155,38,.2);color:#7A5308;margin-left:4px}
+
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .btn{
+    font-family:inherit;font-size:13px;font-weight:800;padding:10px 14px;border-radius:11px;
+    border:1px solid var(--line-2);background:var(--paper);color:var(--forest);cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  }
+  .btn.primary{background:var(--forest);border-color:var(--forest);color:#FFF9EC}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:#2A1E00}
+  .btn.ghost{background:transparent}
+  .btn.small{padding:7px 10px;font-size:12px;border-radius:9px}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn.danger{color:var(--danger-ink);border-color:rgba(163,32,23,.3)}
+
+  /* ── 결과 ── */
+  .idle{text-align:center;padding:14px 6px 6px}
+  .idle-ic{font-size:30px}
+  .idle b{display:block;font-size:15px;color:var(--forest);margin-top:4px}
+  .idle p{font-size:12.8px;color:var(--muted);margin-top:6px;line-height:1.6}
+  .idle .actions{justify-content:center}
+  .amount{background:linear-gradient(140deg,#163323,#25503B 60%,#2E6047);border-radius:14px;padding:17px 16px 15px;color:#F7F1E1;box-shadow:0 8px 20px rgba(27,59,43,.16)}
+  .amount-lbl{font-size:12px;font-weight:700;opacity:.85}
+  .amount-big{font-family:ui-monospace,SFMono-Regular,"JetBrains Mono",monospace;font-size:32px;font-weight:800;letter-spacing:-.03em;margin:2px 0 10px;color:#FBE6AE;word-break:break-all}
+  .amount-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid rgba(255,255,255,.18);padding-top:10px}
+  .amount-sub span{display:block;font-size:10.5px;opacity:.8;font-weight:600}
+  .amount-sub b{display:block;font-size:13.5px;font-family:ui-monospace,SFMono-Regular,"JetBrains Mono",monospace;font-weight:700}
+  .field{margin-top:14px}
+  .field-lbl{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+  .field-lbl .hint{font-weight:700;color:#8A5A0B;background:var(--warn-bg);padding:2px 7px;border-radius:999px;font-size:10.5px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .seg.seg-3{grid-template-columns:repeat(3,1fr)}
+  .seg button{
+    font-family:inherit;font-size:12.3px;font-weight:700;padding:9px 4px;border-radius:10px;
+    border:1px solid var(--line-2);background:var(--paper);color:#4C5F53;cursor:pointer;line-height:1.3;
+  }
+  .seg button.active{background:var(--forest);border-color:var(--forest);color:#FFF9EC}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{padding:8px 5px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:11px;color:var(--muted);font-weight:800;background:rgba(27,59,43,.03)}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .mono{font-family:ui-monospace,SFMono-Regular,"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+  .note{font-size:11.2px;color:var(--muted);line-height:1.6;margin-top:8px}
+  .rates{font-size:11px;color:var(--muted);line-height:1.6;margin-top:7px}
+  .neg{color:var(--danger-ink)}
+
+  input[type="number"],input[type="text"],input[type="date"],select{
+    width:100%;padding:8px 7px;border-radius:9px;border:1px solid var(--line-2);
+    background:#FFFCF4;color:var(--ink);font-family:inherit;font-size:13px;
+  }
+  input[type="number"]{font-family:ui-monospace,SFMono-Regular,monospace;text-align:right;font-variant-numeric:tabular-nums}
+  input:focus,select:focus{outline:2px solid rgba(217,155,38,.45);outline-offset:1px;border-color:var(--gold)}
+  .year-inputs{min-width:330px}
+  .year-inputs th{white-space:nowrap;font-size:10.5px}
+  .year-inputs td,.year-inputs th{padding:6px 3px}
+  .year-inputs input{padding:6px 4px;font-size:12.5px}
+  .year-inputs td:first-child{font-size:12px;white-space:nowrap}
+
+  /* ── 명세서 ── */
+  .sheet-table{min-width:900px;font-size:11.5px}
+  .sheet-table th,.sheet-table td{padding:6px 5px;white-space:nowrap}
+  .sheet-table thead th{position:sticky;top:0;background:#FBF7EC;z-index:1}
+  .sheet-scroll{max-height:430px;overflow:auto;border:1px solid var(--line);border-radius:11px;margin-top:8px}
+  .filter-row{display:flex;gap:8px;align-items:center;margin:9px 0 0}
+  .filter-row input{max-width:180px;padding:7px 9px;font-size:12.5px}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
+  .sec-head h3{font-size:13.5px;color:var(--forest)}
+  .sec-head .muted{font-size:11px;color:var(--muted)}
+
+  /* ── 명부 ── */
+  .toolbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+  .roster-table{min-width:820px;font-size:12px}
+  .roster-table th,.roster-table td{padding:6px 4px;text-align:left}
+  .roster-table td.num{text-align:right;font-family:ui-monospace,monospace}
+  .roster-table input,.roster-table select{padding:6px 5px;font-size:12px}
+  .roster-table input[type="date"]{min-width:120px}
+
+  /* ── 체크포인트 ── */
+  .checks{list-style:none;display:grid;gap:9px;margin-top:2px}
+  .checks li{display:flex;gap:8px;font-size:12.5px;color:#41574A;line-height:1.6}
+  .checks li::before{content:"✓";flex:none;color:var(--gold);font-weight:800}
+  .checks b{color:var(--forest)}
+
+  /* ── 푸터 ── */
+  footer{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+  .foot-links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .foot-links a{font-size:12px;font-weight:800;color:var(--forest);text-decoration:none;padding:7px 11px;border:1px solid var(--line-2);border-radius:999px;background:var(--paper)}
+  .disclaimer{font-size:11.5px;color:var(--muted);line-height:1.75}
+  .disclaimer b{color:#41574A}
+  .liability{margin-top:11px;background:rgba(27,59,43,.045);border-radius:12px;padding:12px 13px}
+  .liability-head{font-size:12px;font-weight:800;color:var(--forest);margin-bottom:5px}
+  .liability p{font-size:11.5px;color:#4C5F53;line-height:1.7}
+  .liability p+p{margin-top:6px}
+  .copy{margin-top:12px;font-size:11.5px;color:var(--muted);text-align:center}
+  .copy b{color:var(--forest)}
+
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);
+    background:var(--forest);color:#FFF9EC;font-size:12.5px;font-weight:700;
+    padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:86vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand"><span class="dot"></span>@tax_save_ai · 세법 계산기</div>
+    <h1>명세서 PDF만 올리면<br><em>통합고용세액공제</em> 자동 계산</h1>
+    <p class="lede">홈택스 상시근로자 명세서를 그대로 올려보세요. 상시근로자 수·청년등 인원·수도권 여부까지 읽어 2026년 세액공제액을 계산합니다.</p>
+    <div class="stamps">
+      <span class="stamp">조특법 §29의8</span>
+      <span class="stamp">2026.1.1. 시행 기준</span>
+      <span class="stamp gold">🔒 PDF 서버 전송 없음</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 1. PDF 업로드 ===== -->
+    <section class="card" id="uploadCard">
+      <div class="step"><span class="n">1</span> 명세서 PDF 올리기
+        <span class="pill" id="pdfPill">별지 제10호의10서식</span>
+      </div>
+
+      <div class="drop" id="pdfDrop" role="button" tabindex="0" aria-label="통합고용세액공제 상시근로자 명세서 PDF 파일 선택">
+        <div class="drop-ic" aria-hidden="true">📄</div>
+        <div class="drop-t">PDF 파일 선택하기</div>
+        <div class="drop-s">탭하면 파일을 고를 수 있어요 · 최대 30MB</div>
+      </div>
+      <input type="file" id="pdfFile" accept="application/pdf,.pdf" class="sr-only">
+
+      <div class="privacy">
+        <span class="ic" aria-hidden="true">🔒</span>
+        <p><b>업로드한 PDF는 외부 서버로 전송되지 않아요.</b><br>내 기기(브라우저) 안에서만 안전하게 처리되고, 어디에도 저장되지 않습니다.</p>
+      </div>
+
+      <div id="pdfProgress" hidden>
+        <div class="prog-t" id="pdfProgT">준비 중…</div>
+        <div class="prog"><i id="pdfBar"></i></div>
+      </div>
+
+      <div id="pdfResult" hidden></div>
+
+      <details class="fold">
+        <summary>어떤 파일을 올려야 하나요?</summary>
+        <div class="fold-body">
+          <p>홈택스에서 법인세 신고 때 함께 작성하는 <b>「통합고용세액공제 상시근로자 명세서」(별지 제10호의10서식)</b> PDF입니다. 1페이지 기본정보·요약표와 2~8·10~16페이지의 직원별 명세를 자동으로 읽어요.</p>
+          <p>명세서가 없어도 괜찮아요. 아래 <b>계산 결과 → 상시근로자 수 직접 입력</b>에 숫자만 넣으면 바로 계산됩니다.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===== 2. 계산 결과 ===== -->
+    <section class="card" id="resultCard">
+      <div class="step"><span class="n">2</span> 계산 결과</div>
+
+      <div id="idleState" class="idle">
+        <div class="idle-ic" aria-hidden="true">🧮</div>
+        <b>아직 계산 전이에요</b>
+        <p>명세서 PDF를 올리면 자동으로 채워집니다.<br>PDF가 없으면 상시근로자 수만 직접 넣어도 돼요.</p>
+        <div class="actions">
+          <button class="btn ghost small" id="manualStartBtn" type="button">직접 입력하기</button>
+          <button class="btn primary small" id="sampleBtn" type="button">숫자로 미리 체험</button>
+        </div>
+      </div>
+
+      <div id="calcResult" hidden>
+        <div class="amount">
+          <div class="amount-lbl" id="amountLbl">2026년 귀속 예상 세액공제액</div>
+          <div class="amount-big" id="finalCredit">0원</div>
+          <div class="amount-sub">
+            <div><span>차감 전 총액</span><b id="grossCredit">0원</b></div>
+            <div><span>농특세 20% 차감 후</span><b id="netCredit">0원</b></div>
+          </div>
+        </div>
+
+        <div id="statusNotice"></div>
+
+        <div class="field">
+          <div class="field-lbl">기업 규모 <span class="hint" id="minRulePill">최소증가인원 제한 없음</span></div>
+          <div class="seg" id="scaleGroup">
+            <button class="seg-btn active" data-scale="sme_metro" type="button">중소기업 · 수도권</button>
+            <button class="seg-btn" data-scale="sme_non" type="button">중소기업 · 수도권 밖</button>
+            <button class="seg-btn" data-scale="mid" type="button">중견기업</button>
+            <button class="seg-btn" data-scale="large" type="button">대기업</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-lbl">귀속연도</div>
+          <div class="seg seg-3" id="yearGroup">
+            <button class="seg-btn active" data-year="2026" type="button">2026년 (A)</button>
+            <button class="seg-btn" data-year="2027" type="button">2027년 (A+B)</button>
+            <button class="seg-btn" data-year="2028" type="button">2028년 (A+B+C)</button>
+          </div>
+        </div>
+
+        <details class="fold">
+          <summary>A · B · C 산출 내역</summary>
+          <div class="fold-body">
+            <table>
+              <thead><tr><th>구분</th><th>청년등 증가</th><th>일반 증가</th><th>소계</th></tr></thead>
+              <tbody id="detailBody"></tbody>
+            </table>
+            <div class="rates" id="rateNote"></div>
+            <p class="note">A는 직전 과세연도 대비, B는 전전 대비(2027년~), C는 전전전 대비(2028년~) 증가분입니다. 2024.12.31. 이전 개시 과세연도는 비교 대상에서 빠집니다.</p>
+          </div>
+        </details>
+
+        <details class="fold" id="manualFold">
+          <summary>상시근로자 수 직접 입력 · 수정</summary>
+          <div class="fold-body">
+            <div class="table-scroll">
+              <table class="year-inputs">
+                <thead>
+                  <tr>
+                    <th>구분</th>
+                    <th id="thCur">26년(당해)</th>
+                    <th id="thP1">25년(직전)</th>
+                    <th id="thP2">24년(제외)</th>
+                    <th id="thP3">23년(제외)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>청년등</strong></td>
+                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y_cur" placeholder="0"></td>
+                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y_p1" placeholder="0"></td>
+                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y_p2" placeholder="0" disabled></td>
+                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y_p3" placeholder="0" disabled></td>
+                  </tr>
+                  <tr>
+                    <td><strong>일반</strong></td>
+                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o_cur" placeholder="0"></td>
+                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o_p1" placeholder="0"></td>
+                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o_p2" placeholder="0" disabled></td>
+                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o_p3" placeholder="0" disabled></td>
+                  </tr>
+                  <tr>
+                    <td><strong>합계</strong></td>
+                    <td class="mono" id="t_cur">-</td>
+                    <td class="mono" id="t_p1">-</td>
+                    <td class="mono" id="t_p2">-</td>
+                    <td class="mono" id="t_p3">-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">청년등 = 명세서 ④~⑧(청년·장애인·고령자·경력단절·북한이탈) 합계, 일반 = ⑩ 청년등 외. 표에 적힌 <b>②·⑨·⑩</b> 값을 그대로 넣으면 됩니다.</p>
+            <div class="actions">
+              <button class="btn ghost small" id="resetCalcBtn" type="button">입력 비우기</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 3. 명세서 상세 ===== -->
+    <section class="card" id="sheetCard" hidden>
+      <div class="step"><span class="n">3</span> 명세서에서 읽은 값 자세히
+        <span class="pill" id="sheetPill">-</span>
+      </div>
+      <div id="sheetSummary"></div>
+      <div id="sheetEmployees"></div>
+    </section>
+
+    <!-- ===== 명부 계산기(실무자용) ===== -->
+    <section class="card">
+      <details class="fold big" id="rosterFold">
+        <summary>실무자용 · 직원 명부로 직접 계산하기</summary>
+        <div class="fold-body">
+          <div class="toolbar" style="margin-top:6px">
+            <button class="btn small primary" id="addRowBtn" type="button">+ 직원 추가</button>
+            <button class="btn small" id="loadSampleBtn" type="button">샘플 명부 6인</button>
+            <button class="btn small" id="applyRosterBtn" type="button">계산기에 반영 →</button>
+            <button class="btn small" id="exportCsvBtn" type="button">CSV 내보내기</button>
+          </div>
+          <div class="table-scroll">
+            <table class="roster-table">
+              <thead>
+                <tr>
+                  <th>성명</th><th>유형</th><th>가중치</th><th>입사일</th><th>퇴사일</th>
+                  <th>2025</th><th>2026</th><th>2027</th><th>2028</th><th>삭제</th>
+                </tr>
+              </thead>
+              <tbody id="rosterBody"></tbody>
+            </table>
+          </div>
+          <p class="note">월별 말일 재직 기준(개시월·종료월 포함 약식 월할)으로 근무개월수를 계산하고, <b>가중치(전일 1.0 · 단시간 0.5 · 제외 0) × (근무개월 ÷ 12)</b>를 합산해 소수점 셋째 자리에서 절사합니다. 소규모 사업장의 간이 검산용입니다.</p>
+          <div class="table-scroll" style="margin-top:10px">
+            <table>
+              <thead><tr><th>구분</th><th>2025</th><th>2026</th><th>2027</th><th>2028</th></tr></thead>
+              <tbody id="rosterSummaryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===== 체크포인트 ===== -->
+    <section class="card">
+      <div class="card-h" style="font-size:15px;font-weight:800;color:var(--forest);margin-bottom:10px">꼭 확인하세요 · 실무 체크포인트</div>
+      <ul class="checks">
+        <li><b>실제 근로기간 1년 이상</b> — 2026년 개정으로 계약기간이 아닌 실제 근로기간 기준입니다.</li>
+        <li><b>추징 폐지(2026~)</b> — 2026년 이후 증가분은 인원이 줄어도 기존 세액을 추징하지 않고, 감소한 해의 공제만 줄어듭니다. 단 2024·2025년 증가분은 종전 추징규정이 유지됩니다.</li>
+        <li><b>농어촌특별세 20%</b> — 통합고용세액공제 세액의 20%는 농특세로 과세될 수 있습니다.</li>
+        <li><b>최저한세 &amp; 10년 이월</b> — 중소기업 최저한세(7%)에 걸린 미공제분은 10년간 이월공제할 수 있습니다.</li>
+        <li><b>중복배제</b> — 창업중소기업 세액감면 등 일부 감면과는 중복 적용이 배제됩니다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/tax_save_ai/" target="_blank" rel="noopener">인스타그램 @tax_save_ai</a>
+      <a href="https://blog.naver.com/kimgutae1214" target="_blank" rel="noopener">네이버 블로그</a>
+      <a href="#" id="shareBtn">이 계산기 공유하기</a>
+    </div>
+    <div class="disclaimer">
+      2026년 귀속(2026.1.1. 이후 개시 과세연도) 기준입니다. 조세특례제한법 제29조의8 및 시행령 제26조의8의 통합고용증대세액공제 단가표를 사용합니다.<br>
+      명세서 PDF는 이용자의 브라우저 안에서만 해석되며, 어떤 서버로도 전송·저장되지 않습니다.
+    </div>
+    <div class="liability">
+      <div class="liability-head">※ 유의사항 및 면책 안내</div>
+      <p>본 계산기는 <b>참고용 시뮬레이션</b>이며, 실제 신고·공제·사후관리 여부는 반드시 <b>세무대리인 등 전문가와 상담</b>하시기 바랍니다. 계산 결과 활용에 대한 책임은 <b>이용자 본인</b>에게 있습니다.</p>
+      <p>상시근로자 수 산정, 청년등 판정, 최소고용증가인원 요건, 중복배제·최저한세 등은 개별 사업장의 사실관계에 따라 달라질 수 있습니다.</p>
+    </div>
+    <p class="copy">만든 사람 <b>@tax_save_ai</b></p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 통합고용증대세액공제 계산기",
+  "url": "https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/",
+  "description": "홈택스 통합고용세액공제 상시근로자 명세서 PDF를 자동으로 읽어 2026년 세액공제액을 계산합니다. PDF는 브라우저에서만 처리됩니다.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "author": { "@type": "Person", "name": "@tax_save_ai" }
+}
+</script>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
