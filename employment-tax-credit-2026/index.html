@@ -67,7 +67,7 @@
   h1 em::after{content:"";position:absolute;left:-1px;right:-1px;bottom:1px;height:9px;background:rgba(217,155,38,.3);border-radius:3px;z-index:-1}
   .lede{font-size:14.5px;color:#4C5F53;line-height:1.6}
   .stamps{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-  .stamp{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(27,59,43,.06);color:var(--forest);font-size:11.5px;font-weight:700}
+  .stamp{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(27,59,43,.06);color:var(--forest);font-size:11.5px;font-weight:700;white-space:nowrap}
   .stamp.gold{background:rgba(217,155,38,.14);color:#7A5308}
 
   /* ── 카드 ── */
@@ -110,7 +110,7 @@
 
   /* ── 배지·KV ── */
   .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-  .badge{font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:8px;background:rgba(27,59,43,.06);color:var(--ink);border:1px solid transparent}
+  .badge{font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:8px;background:rgba(27,59,43,.06);color:var(--ink);border:1px solid transparent;flex:0 0 auto;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .badge.key{background:var(--forest);color:#FFF8E7}
   .badge.gold{background:rgba(217,155,38,.18);color:#7A5308}
   .badge.ok{background:var(--ok-bg);color:var(--ok-ink)}
@@ -478,7 +478,7 @@
   "author": { "@type": "Person", "name": "@tax_save_ai" }
 }
 </script>
-<script src="parser.js?v=20261209"></script>
-<script src="app.js?v=20261209"></script>
+<script src="parser.js?v=20261209b"></script>
+<script src="app.js?v=20261209b"></script>
 </body>
 </html>
