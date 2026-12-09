@@ -28,7 +28,7 @@
   var parsed = null;       // PDF 파싱 결과
 
   function scaleLabel(key) {
-    return ({ sme_metro: '중소·수도권', sme_non: '중소·수도권 밖', mid: '중견기업', large: '대기업' })[key] || key;
+    return ({ sme_metro: '중소기업·수도권', sme_non: '중소기업·수도권 밖', mid: '중견기업', large: '대기업' })[key] || key;
   }
 
   // ─────────── 규모·연도 선택 ───────────
@@ -317,7 +317,7 @@
       '<span class="badge key">' + esc(b.company || '법인명 미확인') + '</span>',
       '<span class="badge">사업자 ' + esc(b.bizNo || '-') + '</span>',
       '<span class="badge gold">' + (year ? esc(year) + '년 귀속' : '과세연도 미확인') + '</span>',
-      '<span class="badge">' + esc(b.corpType || '-') + ' · ' + esc(scaleLabel((d.region || {}).scaleKey)) + '</span>',
+      '<span class="badge">' + esc(scaleLabel((d.region || {}).scaleKey)) + '</span>',
       '<span class="badge ' + (dTot < 0 ? 'no' : 'ok') + '">직전 대비 ' + (dTot > 0 ? '+' : '') + dTot.toFixed(2) + '명</span>',
       '<span class="badge ' + (dY < 0 ? 'no' : 'ok') + '">청년등 ' + (dY > 0 ? '+' : '') + dY.toFixed(2) + '명</span>'
     ].join('');
@@ -494,7 +494,7 @@
       inp.addEventListener('input', function () {
         var q = inp.value.trim().toLowerCase();
         var shown = 0;
-        var card = inp.closest('.sec-head').nextElementSibling.nextElementSibling;
+        var card = inp.closest('.filter-row') ? inp.closest('.filter-row').nextElementSibling : null;
         if (!card) return;
         card.querySelectorAll('tbody tr[data-nm]').forEach(function (tr) {
           var hit = !q || tr.getAttribute('data-nm').indexOf(q) >= 0;
