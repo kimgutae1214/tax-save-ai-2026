@@ -109,6 +109,16 @@
     IDS.forEach(function (id) { $(id).value = ''; });
     state.src = { y23: '', y24: '', y25: '', y26: '', y26o: '' };
     state.overrideCompany = false;
+    // 올린 서류도 같이 비운다 — 서류를 비우면 잠금 상태도 초기화된다
+    state.pdf9 = null;
+    state.pdf10 = null;
+    ['res9', 'res10'].forEach(function (id) {
+      $(id).hidden = true;
+      $(id).innerHTML = '';
+    });
+    $('sheetCard').hidden = true;
+    $('companyGuard').hidden = true;
+    $('companyGuard').innerHTML = '';
     $('oldToggle').checked = false;
     $('y26o').disabled = $('o26o').disabled = true;
     $('srcPill').textContent = '직접 입력';
