@@ -184,9 +184,12 @@
     var notices = [];
     if (state.pdf9 && state.pdf10) {
       var p9 = state.pdf9.table.y2025, p10 = state.pdf10.summary.prev;
-      if (p9 && p9.total !== null && p10 && p10.total !== null && Math.abs(p9.total - p10.total) > 0.005) {
+      var diffT = (p9 && p9.total !== null && p10 && p10.total !== null) ? Math.abs(p9.total - p10.total) : 0;
+      var diffY = (p9 && p9.youth !== null && p10 && p10.youthEtc !== null) ? Math.abs(p9.youth - p10.youthEtc) : 0;
+      if (diffT > 0.005 || diffY > 0.005) {
         notices.push('<div class="warn-box">📎 두 서류의 2025년 상시근로자 수가 조금 다릅니다 — 계산서 ' + f2(p9.total) +
-          '명 / 명세서 ' + f2(p10.total) + '명. 이 계산은 <b>계산서(별지 제10호의9)</b> 값을 씁니다.</div>');
+          '명(청년등 ' + f2(p9.youth) + ') / 명세서 ' + f2(p10.total) + '명(청년등 ' + f2(p10.youthEtc) +
+          '). 이 계산은 <b>계산서(별지 제10호의9)</b> 값을 씁니다.</div>');
       }
     }
     if (!r.eligible) {
@@ -297,12 +300,12 @@
       '<div class="flow-note" style="margin-top:0">' + changeLine(o.cur, o.base) + '</div>' +
       '<table style="margin-top:6px"><tbody>' +
       '<tr><td>1차년도 공제액</td><td class="mono">' + won(f.total) + '</td></tr>' +
-      '<tr><td>2·3차 공제액</td><td class="mono">' + (s.credit > 0 ? '+' : '') + won(s.credit) +
+      '<tr><td>유지 시 공제액</td><td class="mono">' + (s.credit > 0 ? '+' : '') + won(s.credit) +
       (s.kind === 'youthDown' ? ' <span class="muted">(청년등 ' + won(f.youth) + ' 제외)</span>' : '') + '</td></tr>' +
       (s.claw > 0 ? '<tr><td>추징액</td><td class="mono neg">-' + won(s.claw) + '</td></tr>' : '') +
       '<tr><td><b>이 해 반영액</b></td><td class="mono"><b>' + (net > 0 ? '+' : '') + won(net) + '</b></td></tr>' +
       '</tbody></table>' +
-      (s.claw > 0 ? '<div class="flow-note">추징 = ' + esc(s.clawRawFormula) + (s.clawCapped ? ' (한도 적용)' : '') +
+      (s.claw > 0 ? '<div class="flow-note">추징 = ' + esc(s.clawFormula) + (s.clawCapped ? ' (한도 적용)' : '') +
         ' · 한도 ' + won(s.limit) + '</div>' : '');
     if (o.cur.total < o.base.total) {
       body += '<div class="flow-note" style="color:var(--danger-ink)">※ 전체 인원이 최초 공제연도보다 줄었으므로, 다음 과세연도에도 같은 사유로 공제가 제한될 수 있습니다.</div>';
