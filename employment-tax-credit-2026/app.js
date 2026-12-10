@@ -159,7 +159,8 @@
       rows +
       (locked
         ? '<p style="margin-top:9px"><b>계산을 보류했어요.</b> 잘못된 숫자를 그대로 쓰지 않도록 최종 세액공제액을 숨겨 두었습니다. 회사가 같은 서류를 다시 올리면 바로 풀립니다.</p>' +
-          '<div class="actions"><button class="btn small danger" id="companyUnlockBtn" type="button">다른 회사 파일이지만 참고용으로 계산 보기</button></div>'
+          '<div class="actions"><button class="btn small danger" id="companyUnlockBtn" type="button">다른 회사 파일이지만 참고용으로 계산 보기</button>' +
+          '<button class="btn small ghost" id="companyResetBtn" type="button">서류·입력 비우기</button></div>'
         : '<p style="margin-top:9px">참고용으로 계산 결과를 표시하고 있어요. 실제 신고 숫자로 쓰지 마세요.</p>' +
           '<div class="actions"><button class="btn small ghost" id="companyRelockBtn" type="button">다시 잠그기</button></div>') +
       '</div>';
@@ -169,6 +170,12 @@
         state.overrideCompany = true;
         calculate();
         toast('참고용으로 계산 결과를 열었어요. 실제 신고에는 쓰지 마세요.');
+      });
+      var cb = $('companyResetBtn');
+      if (cb) cb.addEventListener('click', function () {
+        clearInputs();
+        calculate();
+        toast('서류와 입력을 비웠어요. 같은 회사의 서류를 다시 올려 주세요.');
       });
     } else {
       var rb = $('companyRelockBtn');
