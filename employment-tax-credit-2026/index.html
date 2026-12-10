@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2026 통합고용증대세액공제 계산기 | 명세서 PDF로 3초 자동 계산</title>
-<meta name="description" content="홈택스 통합고용세액공제 상시근로자 명세서 PDF를 올리면 상시근로자 수·청년등 인원·수도권 여부까지 자동으로 읽어 2026년 세액공제액을 계산합니다. PDF는 서버로 전송되지 않고 내 브라우저에서만 처리됩니다.">
-<meta name="keywords" content="통합고용세액공제,통합고용증대세액공제,2026 세액공제,상시근로자 명세서,청년등 세액공제,법인세 절세,고용증대세액공제 계산기">
+<title>2026 통합고용증대세액공제 계산기 | 2·3차 공제·추징까지 한 번에</title>
+<meta name="description" content="2026년 상시근로자 명세서와 2025년 공제세액계산서 PDF를 올리면 2026년 신규 공제(A+B+C)에 더해 2024·2025년 증가분의 2·3차 공제와 감소 추징까지 한 번에 계산합니다. PDF는 서버로 전송되지 않고 내 브라우저에서만 처리됩니다.">
+<meta name="keywords" content="통합고용세액공제,통합고용증대세액공제,2026 세액공제,2차년도 세액공제,3차년도 세액공제,추징,상시근로자 명세서,공제세액계산서,청년등 세액공제,법인세 절세,고용증대세액공제 계산기">
 <meta name="author" content="@tax_save_ai">
 <meta name="theme-color" content="#1B3B2B">
 <meta name="color-scheme" content="light">
@@ -15,16 +15,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="@tax_save_ai 세법 계산기">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="2026 통합고용증대세액공제 계산기 | 명세서 PDF로 3초 자동 계산">
-<meta property="og:description" content="홈택스 상시근로자 명세서 PDF만 올리면 끝. 상시근로자 수·청년등 인원·수도권 여부를 자동으로 읽어 2026년 통합고용증대세액공제액을 계산합니다. PDF는 서버로 전송되지 않아요.">
+<meta property="og:title" content="2026 통합고용증대세액공제 계산기 | 2·3차 공제·추징까지 한 번에">
+<meta property="og:description" content="2026년 명세서 + 2025년 공제세액계산서 PDF를 올리면 신규 공제(A+B+C)와 2024·2025년 증가분의 2·3차 공제·감소 추징을 한 번에 계산합니다. PDF는 서버로 전송되지 않아요.">
 <meta property="og:url" content="https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/">
 <meta property="og:image" content="https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="2026 통합고용증대세액공제 계산기 — 명세서 PDF로 3초 자동 계산">
+<meta property="og:image:alt" content="2026 통합고용증대세액공제 계산기 — 2·3차 공제·추징까지 한 번에">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2026 통합고용증대세액공제 계산기">
-<meta name="twitter:description" content="홈택스 상시근로자 명세서 PDF만 올리면 2026년 통합고용증대세액공제액이 자동 계산됩니다.">
+<meta name="twitter:description" content="신규 공제(A+B+C) + 2024·2025년 증가분 2·3차 공제·추징을 한 번에 계산합니다.">
 <meta name="twitter:image" content="https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/og-cover.png">
 <link rel="canonical" href="https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231B3B2B'/%3E%3Ctext x='50' y='70' font-size='52' text-anchor='middle' fill='%23F0C46A' font-family='sans-serif'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
@@ -62,7 +62,7 @@
   .hero{padding:32px 0 16px}
   .brand{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--forest);letter-spacing:.01em}
   .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
-  h1{margin:13px 0 9px;font-size:28px;line-height:1.3;letter-spacing:-.035em;font-weight:800;color:var(--forest)}
+  h1{margin:13px 0 9px;font-size:27px;line-height:1.32;letter-spacing:-.035em;font-weight:800;color:var(--forest)}
   h1 em{font-style:normal;position:relative;white-space:nowrap;z-index:0}
   h1 em::after{content:"";position:absolute;left:-1px;right:-1px;bottom:1px;height:9px;background:rgba(217,155,38,.3);border-radius:3px;z-index:-1}
   .lede{font-size:14.5px;color:#4C5F53;line-height:1.6}
@@ -75,18 +75,20 @@
   .step{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--forest);margin-bottom:12px;flex-wrap:wrap}
   .step .n{width:21px;height:21px;border-radius:50%;background:var(--forest);color:var(--gold-soft);font-size:12px;display:grid;place-items:center;flex:none;font-weight:800}
   .step .pill{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);background:rgba(27,59,43,.06);padding:3px 8px;border-radius:999px}
+  .step .pill.opt{color:#7A5308;background:rgba(217,155,38,.16)}
+  .step-sub{font-size:12.3px;color:#4C5F53;line-height:1.6;margin:-4px 0 11px}
 
   /* ── PDF 업로드 ── */
   .drop{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    padding:22px 14px;border:1.6px dashed rgba(27,59,43,.35);border-radius:14px;
+    padding:20px 14px;border:1.6px dashed rgba(27,59,43,.35);border-radius:14px;
     background:linear-gradient(180deg,#FFFDF6,#FBF7EC);cursor:pointer;text-align:center;
     transition:background .15s,border-color .15s;
   }
   .drop:hover,.drop:focus-visible{border-color:var(--forest);background:#FFF9E9;outline:none}
   .drop.over{background:#FFF3D6;border-color:var(--gold)}
-  .drop-ic{font-size:30px;line-height:1.1;margin-bottom:4px}
-  .drop-t{font-size:15.5px;font-weight:800;color:var(--forest)}
+  .drop-ic{font-size:27px;line-height:1.1;margin-bottom:4px}
+  .drop-t{font-size:15px;font-weight:800;color:var(--forest)}
   .drop-s{font-size:12px;color:var(--muted);margin-top:2px}
   .privacy{display:flex;gap:8px;align-items:flex-start;margin-top:11px;padding:10px 11px;border-radius:11px;background:#F2F7F1;border:1px solid rgba(31,107,69,.16)}
   .privacy .ic{font-size:13px;line-height:1.5}
@@ -151,10 +153,30 @@
   .idle .actions{justify-content:center}
   .amount{background:linear-gradient(140deg,#163323,#25503B 60%,#2E6047);border-radius:14px;padding:17px 16px 15px;color:#F7F1E1;box-shadow:0 8px 20px rgba(27,59,43,.16)}
   .amount-lbl{font-size:12px;font-weight:700;opacity:.85}
-  .amount-big{font-family:ui-monospace,SFMono-Regular,"JetBrains Mono",monospace;font-size:32px;font-weight:800;letter-spacing:-.03em;margin:2px 0 10px;color:#FBE6AE;word-break:break-all}
+  .amount-big{font-family:ui-monospace,SFMono-Regular,"JetBrains Mono",monospace;font-size:31px;font-weight:800;letter-spacing:-.03em;margin:2px 0 10px;color:#FBE6AE;word-break:break-all}
+  .amount-big.minus{color:#FFC9C2}
   .amount-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid rgba(255,255,255,.18);padding-top:10px}
   .amount-sub span{display:block;font-size:10.5px;opacity:.8;font-weight:600}
   .amount-sub b{display:block;font-size:13.5px;font-family:ui-monospace,SFMono-Regular,"JetBrains Mono",monospace;font-weight:700}
+  .amount-foot{margin-top:10px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.18);font-size:11.3px;line-height:1.6;opacity:.9}
+
+  /* ── 흐름(3단) ── */
+  .flow{display:grid;gap:9px;margin-top:12px}
+  .flow-item{border:1px solid var(--line);border-radius:13px;background:#FCFAF2;overflow:hidden}
+  .flow-head{display:flex;align-items:center;gap:8px;padding:11px 12px;cursor:pointer;list-style:none}
+  .flow-head::-webkit-details-marker{display:none}
+  .flow-no{width:20px;height:20px;border-radius:6px;background:rgba(27,59,43,.1);color:var(--forest);font-size:11px;font-weight:800;display:grid;place-items:center;flex:none}
+  .flow-t{font-size:12.8px;font-weight:800;color:var(--forest);line-height:1.35;flex:1 1 auto;min-width:0}
+  .flow-t small{display:block;font-size:10.6px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .flow-amt{font-family:ui-monospace,SFMono-Regular,monospace;font-size:13.5px;font-weight:800;color:var(--ok-ink);white-space:nowrap;flex:none}
+  .flow-amt.minus{color:var(--danger-ink)}
+  .flow-amt.zero{color:var(--muted)}
+  .flow-body{padding:0 12px 11px;font-size:11.8px;color:#41574A;line-height:1.65}
+  .flow-body table{font-size:11.3px}
+  .flow-body th{font-size:10.3px}
+  .flow-body .muted{color:var(--muted)}
+  .flow-note{font-size:10.8px;color:var(--muted);margin-top:5px;line-height:1.55}
+
   .field{margin-top:14px}
   .field-lbl{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
   .field-lbl .hint{font-weight:700;color:#8A5A0B;background:var(--warn-bg);padding:2px 7px;border-radius:999px;font-size:10.5px}
@@ -182,11 +204,20 @@
   }
   input[type="number"]{font-family:ui-monospace,SFMono-Regular,monospace;text-align:right;font-variant-numeric:tabular-nums}
   input:focus,select:focus{outline:2px solid rgba(217,155,38,.45);outline-offset:1px;border-color:var(--gold)}
-  .year-inputs{min-width:330px}
-  .year-inputs th{white-space:nowrap;font-size:10.5px}
+  input:disabled{background:#F2EEE2;color:#9AA69E}
+  .year-inputs{min-width:400px}
+  .year-inputs th{white-space:nowrap;font-size:10.5px;text-align:center}
   .year-inputs td,.year-inputs th{padding:6px 3px}
   .year-inputs input{padding:6px 4px;font-size:12.5px}
   .year-inputs td:first-child{font-size:12px;white-space:nowrap}
+  .year-inputs td.mono{text-align:right;font-size:11.5px;color:var(--muted)}
+  .year-inputs col.c26o{background:rgba(217,155,38,.05)}
+
+  /* ── 토글 ── */
+  .toggle{display:flex;align-items:flex-start;gap:9px;margin-top:13px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#F8F4E8}
+  .toggle input{width:17px;height:17px;margin-top:2px;accent-color:var(--forest);flex:none}
+  .toggle .tx{font-size:12.3px;font-weight:700;color:var(--forest);line-height:1.5}
+  .toggle .tx small{display:block;font-weight:600;color:var(--muted);font-size:11px;margin-top:2px}
 
   /* ── 명세서 ── */
   .sheet-table{min-width:900px;font-size:11.5px}
@@ -201,7 +232,7 @@
 
   /* ── 명부 ── */
   .toolbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
-  .roster-table{min-width:820px;font-size:12px}
+  .roster-table{min-width:760px;font-size:12px}
   .roster-table th,.roster-table td{padding:6px 4px;text-align:left}
   .roster-table td.num{text-align:right;font-family:ui-monospace,monospace}
   .roster-table input,.roster-table select{padding:6px 5px;font-size:12px}
@@ -239,58 +270,171 @@
 
   <header class="hero">
     <div class="brand"><span class="dot"></span>@tax_save_ai · 세법 계산기</div>
-    <h1>명세서 PDF만 올리면<br><em>통합고용세액공제</em> 자동 계산</h1>
-    <p class="lede">홈택스 상시근로자 명세서를 그대로 올려보세요. 상시근로자 수·청년등 인원·수도권 여부까지 읽어 2026년 세액공제액을 계산합니다.</p>
+    <h1>2024·2025년에 늘린 인원까지<br><em>2026년 세액공제</em> 한 번에</h1>
+    <p class="lede">2026년 새 제도(신법) 공제에 더해, 2024·2025년에 늘어난 인원의 2차·3차 공제와 인원이 줄었을 때의 추징까지 함께 계산합니다. 서류 두 장을 올리면 숫자는 자동으로 채워집니다.</p>
     <div class="stamps">
       <span class="stamp">조특법 §29의8</span>
-      <span class="stamp">2026.1.1. 시행 기준</span>
+      <span class="stamp">2026년 귀속</span>
       <span class="stamp gold">🔒 PDF 서버 전송 없음</span>
     </div>
   </header>
 
   <main>
-    <!-- ===== 1. PDF 업로드 ===== -->
-    <section class="card" id="uploadCard">
-      <div class="step"><span class="n">1</span> 명세서 PDF 올리기
-        <span class="pill" id="pdfPill">별지 제10호의10서식</span>
+    <!-- ===== 1. 2026년 명세서 ===== -->
+    <section class="card" id="card2026">
+      <div class="step"><span class="n">1</span> 2026년 상시근로자 명세서
+        <span class="pill" id="pill10">별지 제10호의10서식</span>
       </div>
+      <p class="step-sub">2026년 귀속 상시근로자 수(청년등·청년등 외)를 읽어 신규 공제를 계산합니다.</p>
 
-      <div class="drop" id="pdfDrop" role="button" tabindex="0" aria-label="통합고용세액공제 상시근로자 명세서 PDF 파일 선택">
+      <div class="drop" id="pdfDrop10" role="button" tabindex="0" aria-label="2026년 통합고용세액공제 상시근로자 명세서 PDF 파일 선택">
         <div class="drop-ic" aria-hidden="true">📄</div>
-        <div class="drop-t">PDF 파일 선택하기</div>
+        <div class="drop-t">2026년 명세서 PDF 선택하기</div>
         <div class="drop-s">탭하면 파일을 고를 수 있어요 · 최대 30MB</div>
       </div>
-      <input type="file" id="pdfFile" accept="application/pdf,.pdf" class="sr-only">
+      <input type="file" id="pdfFile10" accept="application/pdf,.pdf" class="sr-only">
 
       <div class="privacy">
         <span class="ic" aria-hidden="true">🔒</span>
-        <p><b>업로드한 PDF는 외부 서버로 전송되지 않아요.</b><br>내 기기(브라우저) 안에서만 안전하게 처리되고, 어디에도 저장되지 않습니다.</p>
+        <p><b>PDF는 서버로 전송되지 않고 내 브라우저에서만 처리됩니다.</b><br>올린 파일은 어디에도 저장되지 않아요.</p>
       </div>
 
-      <div id="pdfProgress" hidden>
-        <div class="prog-t" id="pdfProgT">준비 중…</div>
-        <div class="prog"><i id="pdfBar"></i></div>
+      <div id="prog10" hidden>
+        <div class="prog-t" id="progT10">준비 중…</div>
+        <div class="prog"><i id="progBar10"></i></div>
       </div>
-
-      <div id="pdfResult" hidden></div>
+      <div id="res10" hidden></div>
 
       <details class="fold">
         <summary>어떤 파일을 올려야 하나요?</summary>
         <div class="fold-body">
-          <p>홈택스에서 법인세 신고 때 함께 작성하는 <b>「통합고용세액공제 상시근로자 명세서」(별지 제10호의10서식)</b> PDF입니다. 1페이지 기본정보·요약표와 2~8·10~16페이지의 직원별 명세를 자동으로 읽어요.</p>
-          <p>명세서가 없어도 괜찮아요. 아래 <b>계산 결과 → 상시근로자 수 직접 입력</b>에 숫자만 넣으면 바로 계산됩니다.</p>
+          <p>홈택스에서 법인세 신고 때 함께 작성하는 <b>「통합고용세액공제 상시근로자 명세서」(별지 제10호의10서식)</b> PDF입니다. 1페이지 요약표에서 상시근로자 수·청년등 인원·수도권 여부를 읽어요.</p>
+          <p>명세서가 없어도 괜찮아요. 아래 <b>3번 숫자 확인·수정</b>에 인원만 넣으면 바로 계산됩니다.</p>
         </div>
       </details>
     </section>
 
-    <!-- ===== 2. 계산 결과 ===== -->
+    <!-- ===== 2. 2025년 공제세액계산서 ===== -->
+    <section class="card" id="card2025">
+      <div class="step"><span class="n">2</span> 2025년 공제세액계산서
+        <span class="pill opt">별지 제10호의9서식 · 선택</span>
+      </div>
+      <p class="step-sub">2025년 신고 때 낸 계산서가 있으면 <b>2024·2025년에 늘어난 인원의 2차·3차 공제와 감소 추징</b>을 정확히 계산합니다. 없으면 2023~2025년 인원을 직접 넣어도 됩니다.</p>
+
+      <div class="drop" id="pdfDrop9" role="button" tabindex="0" aria-label="2025년 귀속 통합고용세액공제 공제세액계산서 PDF 파일 선택">
+        <div class="drop-ic" aria-hidden="true">🧾</div>
+        <div class="drop-t">2025년 계산서 PDF 선택하기</div>
+        <div class="drop-s">2025년 귀속 · 3쪽 서식 · 최대 30MB</div>
+      </div>
+      <input type="file" id="pdfFile9" accept="application/pdf,.pdf" class="sr-only">
+
+      <div id="prog9" hidden>
+        <div class="prog-t" id="progT9">준비 중…</div>
+        <div class="prog"><i id="progBar9"></i></div>
+      </div>
+      <div id="res9" hidden></div>
+
+      <details class="fold">
+        <summary>왜 2025년 계산서가 필요한가요?</summary>
+        <div class="fold-body">
+          <p>2026년에는 <b>2025년에 늘어난 인원의 2차년도 공제</b>와 <b>2024년에 늘어난 인원의 3차년도 공제</b>가 함께 발생합니다. 이 증가분은 2026년 새 제도가 아니라 <b>종전 규정(경과조치)</b>을 따르기 때문에, 2025년 계산서의 직전전(2023)·직전(2024)·해당(2025) 인원과 1차 공제액이 기준이 됩니다.</p>
+          <p>계산서가 없으면 2023~2025년 인원만 직접 넣어도 되고, 2024·2025년 1차 공제액은 그 인원과 단가표로 자동 계산됩니다.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===== 3. 입력 확인 ===== -->
+    <section class="card" id="inputCard">
+      <div class="step"><span class="n">3</span> 숫자 확인·수정</div>
+
+      <div class="field" style="margin-top:0">
+        <div class="field-lbl">기업 규모 <span class="hint" id="minRulePill">최소고용증가인원 제한 없음</span></div>
+        <div class="seg" id="scaleGroup">
+          <button class="seg-btn active" data-scale="sme_metro" type="button">중소기업 · 수도권</button>
+          <button class="seg-btn" data-scale="sme_non" type="button">중소기업 · 수도권 밖</button>
+          <button class="seg-btn" data-scale="mid" type="button">중견기업</button>
+          <button class="seg-btn" data-scale="large" type="button">대기업</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-lbl">연도별 상시근로자 수 <span class="hint" id="srcPill">직접 입력</span></div>
+        <div class="table-scroll">
+          <table class="year-inputs">
+            <colgroup><col><col><col><col><col class="c26o"></colgroup>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>2023<br><span style="font-weight:600">(3차 기준)</span></th>
+                <th>2024<br><span style="font-weight:600">(3차 대상)</span></th>
+                <th>2025<br><span style="font-weight:600">(2차 대상)</span></th>
+                <th>2026<br><span style="font-weight:600">(신법)</span></th>
+                <th>2026<br><span style="font-weight:600">(구법)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>청년등</strong></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y23" placeholder="0"></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y24" placeholder="0"></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y25" placeholder="0"></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y26" placeholder="0"></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y26o" placeholder="0" disabled></td>
+              </tr>
+              <tr>
+                <td><strong>청년등 외</strong></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o23" placeholder="0"></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o24" placeholder="0"></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o25" placeholder="0"></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o26" placeholder="0"></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o26o" placeholder="0" disabled></td>
+              </tr>
+              <tr>
+                <td><strong>합계</strong></td>
+                <td class="mono" id="t23">-</td>
+                <td class="mono" id="t24">-</td>
+                <td class="mono" id="t25">-</td>
+                <td class="mono" id="t26">-</td>
+                <td class="mono" id="t26o">-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">명세서 ②·⑨·⑩(계산서 ⑥·⑦·⑧) 값을 그대로 넣으면 됩니다. 청년등 = 명세서 ④~⑧ 합계, 청년등 외 = ⑩.</p>
+      </div>
+
+      <label class="toggle" for="oldToggle">
+        <input type="checkbox" id="oldToggle">
+        <span class="tx">2026년 구법 기준(계약기간 1년 미만 제외) 인원이 다른가요?
+          <small>2026년 신규 증가분은 <b>실제 근무기간 1년 미만 제외</b>(신법)로, 2024·2025년 증가분의 2·3차 판정은 <b>근로계약기간 1년 미만 제외</b>(구법)로 봅니다. 다르면 오른쪽 2026년(구법) 칸을 채워 주세요.</small>
+        </span>
+      </label>
+
+      <div id="creditBaseInfo"></div>
+
+      <details class="fold">
+        <summary>적용 단가표 보기</summary>
+        <div class="fold-body">
+          <p><b>2026년 신규 증가분 (신법 A+B+C, 1명·1년)</b><br>
+           중소·수도권 청년등 700·1,600·1,700만 / 청년등 외 400·900·1,000만<br>
+           중소·수도권 밖 청년등 1,000·1,900·2,000만 / 청년등 외 700·1,200·1,300만<br>
+           중견 청년등 500·900·900만 / 청년등 외 300·500·500만 · 대기업 청년등 300·500만 / 청년등 외 0원</p>
+          <p><b>2024·2025년 증가분 (구법, 3년간 같은 금액)</b><br>
+           중소·수도권 청년등 1,450만 / 청년등 외 850만 · 중소·수도권 밖 청년등 1,550만 / 청년등 외 950만<br>
+           중견 청년등 800만 / 청년등 외 450만 · 대기업 청년등 400만 / 청년등 외 0원</p>
+          <p>청년등 증가 인원은 전체 상시근로자 증가 인원을 한도로 하고, 구법은 중소·중견 3년(대기업 2년) 동안 같은 금액을 공제합니다.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===== 4. 결과 ===== -->
     <section class="card" id="resultCard">
-      <div class="step"><span class="n">2</span> 계산 결과</div>
+      <div class="step"><span class="n">4</span> 2026년 최종 세액공제</div>
 
       <div id="idleState" class="idle">
         <div class="idle-ic" aria-hidden="true">🧮</div>
         <b>아직 계산 전이에요</b>
-        <p>명세서 PDF를 올리면 자동으로 채워집니다.<br>PDF가 없으면 상시근로자 수만 직접 넣어도 돼요.</p>
+        <p>2026년 명세서와 2025년 계산서를 올리면 자동으로 채워집니다.<br>서류가 없으면 인원만 직접 넣어도 돼요.</p>
         <div class="actions">
           <button class="btn ghost small" id="manualStartBtn" type="button">직접 입력하기</button>
           <button class="btn primary small" id="sampleBtn" type="button">숫자로 미리 체험</button>
@@ -299,105 +443,39 @@
 
       <div id="calcResult" hidden>
         <div class="amount">
-          <div class="amount-lbl" id="amountLbl">2026년 귀속 예상 세액공제액</div>
-          <div class="amount-big" id="finalCredit">0원</div>
+          <div class="amount-lbl" id="amountLbl">2026년 귀속 최종 순 세액공제액</div>
+          <div class="amount-big" id="finalNet">0원</div>
           <div class="amount-sub">
-            <div><span>차감 전 총액</span><b id="grossCredit">0원</b></div>
-            <div><span>농특세 20% 차감 후</span><b id="netCredit">0원</b></div>
+            <div><span>공제 합계 (+)</span><b id="sumPlus">0원</b></div>
+            <div><span>추징 합계 (−)</span><b id="sumMinus">0원</b></div>
           </div>
+          <div class="amount-foot" id="netFoot">농어촌특별세 20% 차감 후 &nbsp;0원</div>
         </div>
 
-        <div id="statusNotice"></div>
-
-        <div class="field">
-          <div class="field-lbl">기업 규모 <span class="hint" id="minRulePill">최소증가인원 제한 없음</span></div>
-          <div class="seg" id="scaleGroup">
-            <button class="seg-btn active" data-scale="sme_metro" type="button">중소기업 · 수도권</button>
-            <button class="seg-btn" data-scale="sme_non" type="button">중소기업 · 수도권 밖</button>
-            <button class="seg-btn" data-scale="mid" type="button">중견기업</button>
-            <button class="seg-btn" data-scale="large" type="button">대기업</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <div class="field-lbl">귀속연도</div>
-          <div class="seg seg-3" id="yearGroup">
-            <button class="seg-btn active" data-year="2026" type="button">2026년 (A)</button>
-            <button class="seg-btn" data-year="2027" type="button">2027년 (A+B)</button>
-            <button class="seg-btn" data-year="2028" type="button">2028년 (A+B+C)</button>
-          </div>
-        </div>
+        <div id="resultNotices"></div>
+        <div class="flow" id="flowBlocks"></div>
 
         <details class="fold">
-          <summary>A · B · C 산출 내역</summary>
-          <div class="fold-body">
-            <table>
-              <thead><tr><th>구분</th><th>청년등 증가</th><th>일반 증가</th><th>소계</th></tr></thead>
-              <tbody id="detailBody"></tbody>
-            </table>
-            <div class="rates" id="rateNote"></div>
-            <p class="note">A는 직전 과세연도 대비, B는 전전 대비(2027년~), C는 전전전 대비(2028년~) 증가분입니다. 2024.12.31. 이전 개시 과세연도는 비교 대상에서 빠집니다.</p>
-          </div>
+          <summary>계산 근거와 주의사항</summary>
+          <div class="fold-body" id="basisBody"></div>
         </details>
 
-        <details class="fold" id="manualFold">
-          <summary>상시근로자 수 직접 입력 · 수정</summary>
-          <div class="fold-body">
-            <div class="table-scroll">
-              <table class="year-inputs">
-                <thead>
-                  <tr>
-                    <th>구분</th>
-                    <th id="thCur">26년(당해)</th>
-                    <th id="thP1">25년(직전)</th>
-                    <th id="thP2">24년(제외)</th>
-                    <th id="thP3">23년(제외)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>청년등</strong></td>
-                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y_cur" placeholder="0"></td>
-                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y_p1" placeholder="0"></td>
-                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y_p2" placeholder="0" disabled></td>
-                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y_p3" placeholder="0" disabled></td>
-                  </tr>
-                  <tr>
-                    <td><strong>일반</strong></td>
-                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o_cur" placeholder="0"></td>
-                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o_p1" placeholder="0"></td>
-                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o_p2" placeholder="0" disabled></td>
-                    <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o_p3" placeholder="0" disabled></td>
-                  </tr>
-                  <tr>
-                    <td><strong>합계</strong></td>
-                    <td class="mono" id="t_cur">-</td>
-                    <td class="mono" id="t_p1">-</td>
-                    <td class="mono" id="t_p2">-</td>
-                    <td class="mono" id="t_p3">-</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="note">청년등 = 명세서 ④~⑧(청년·장애인·고령자·경력단절·북한이탈) 합계, 일반 = ⑩ 청년등 외. 표에 적힌 <b>②·⑨·⑩</b> 값을 그대로 넣으면 됩니다.</p>
-            <div class="actions">
-              <button class="btn ghost small" id="resetCalcBtn" type="button">입력 비우기</button>
-            </div>
-          </div>
-        </details>
+        <div class="actions">
+          <button class="btn ghost small" id="resetCalcBtn" type="button">입력 비우기</button>
+        </div>
       </div>
     </section>
 
-    <!-- ===== 3. 명세서 상세 ===== -->
+    <!-- ===== 5. 명세서 상세 ===== -->
     <section class="card" id="sheetCard" hidden>
-      <div class="step"><span class="n">3</span> 명세서에서 읽은 값 자세히
+      <div class="step"><span class="n">5</span> 명세서에서 읽은 값 자세히
         <span class="pill" id="sheetPill">-</span>
       </div>
       <div id="sheetSummary"></div>
       <div id="sheetEmployees"></div>
     </section>
 
-    <!-- ===== 명부 계산기(실무자용) ===== -->
+    <!-- ===== 실무자용 명부 ===== -->
     <section class="card">
       <details class="fold big" id="rosterFold">
         <summary>실무자용 · 직원 명부로 직접 계산하기</summary>
@@ -413,16 +491,16 @@
               <thead>
                 <tr>
                   <th>성명</th><th>유형</th><th>가중치</th><th>입사일</th><th>퇴사일</th>
-                  <th>2025</th><th>2026</th><th>2027</th><th>2028</th><th>삭제</th>
+                  <th>2024</th><th>2025</th><th>2026</th><th>삭제</th>
                 </tr>
               </thead>
               <tbody id="rosterBody"></tbody>
             </table>
           </div>
-          <p class="note">월별 말일 재직 기준(개시월·종료월 포함 약식 월할)으로 근무개월수를 계산하고, <b>가중치(전일 1.0 · 단시간 0.5 · 제외 0) × (근무개월 ÷ 12)</b>를 합산해 소수점 셋째 자리에서 절사합니다. 소규모 사업장의 간이 검산용입니다.</p>
+          <p class="note">월별 말일 재직 기준(개시월·종료월 포함 약식 월할)으로 근무개월수를 계산하고, <b>가중치(전일 1.0 · 단시간 0.5 · 제외 0) × (근무개월 ÷ 12)</b>를 합산해 소수점 둘째 자리에서 절사합니다. 소규모 사업장의 간이 검산용입니다.</p>
           <div class="table-scroll" style="margin-top:10px">
             <table>
-              <thead><tr><th>구분</th><th>2025</th><th>2026</th><th>2027</th><th>2028</th></tr></thead>
+              <thead><tr><th>구분</th><th>2024</th><th>2025</th><th>2026</th></tr></thead>
               <tbody id="rosterSummaryBody"></tbody>
             </table>
           </div>
@@ -434,11 +512,12 @@
     <section class="card">
       <div class="card-h" style="font-size:15px;font-weight:800;color:var(--forest);margin-bottom:10px">꼭 확인하세요 · 실무 체크포인트</div>
       <ul class="checks">
-        <li><b>실제 근로기간 1년 이상</b> — 2026년 개정으로 계약기간이 아닌 실제 근로기간 기준입니다.</li>
-        <li><b>추징 폐지(2026~)</b> — 2026년 이후 증가분은 인원이 줄어도 기존 세액을 추징하지 않고, 감소한 해의 공제만 줄어듭니다. 단 2024·2025년 증가분은 종전 추징규정이 유지됩니다.</li>
-        <li><b>농어촌특별세 20%</b> — 통합고용세액공제 세액의 20%는 농특세로 과세될 수 있습니다.</li>
+        <li><b>2026년 증가분은 새 제도</b> — 직전(2025)·전전(2024) 대비 증가분에 A·B 단가를 적용합니다. 2026년에는 전전전(2023) 비교가 없습니다(2024.12.31. 이전 개시 과세연도 제외).</li>
+        <li><b>2024·2025년 증가분은 종전 규정</b> — 3년(대기업 2년) 동안 같은 금액을 공제하고, 최초 공제연도보다 인원이 줄면 그 해부터 공제가 멈추고 이미 받은 세액을 납부합니다(경과조치, 법률 제21223호 부칙 §34).</li>
+        <li><b>감소 판정 기준은 '최초 공제연도'</b> — 2025년 증가분은 2025년 인원과, 2024년 증가분은 2024년 인원과 비교합니다. 전년 대비가 아닙니다.</li>
+        <li><b>상시근로자 수 계산방식</b> — 2025년을 1차년도로 하는 2025년 귀속분부터 개정(B) 방식, 2025년을 2·3차년도로 하는 분은 종전(A) 방식을 씁니다. 두 서류의 2025년 인원이 0.01명 정도 다를 수 있어요.</li>
+        <li><b>농어촌특별세 20%</b> — 통합고용세액공제 세액의 20%는 농특세로 과세됩니다.</li>
         <li><b>최저한세 &amp; 10년 이월</b> — 중소기업 최저한세(7%)에 걸린 미공제분은 10년간 이월공제할 수 있습니다.</li>
-        <li><b>중복배제</b> — 창업중소기업 세액감면 등 일부 감면과는 중복 적용이 배제됩니다.</li>
       </ul>
     </section>
   </main>
@@ -450,13 +529,13 @@
       <a href="#" id="shareBtn">이 계산기 공유하기</a>
     </div>
     <div class="disclaimer">
-      2026년 귀속(2026.1.1. 이후 개시 과세연도) 기준입니다. 조세특례제한법 제29조의8 및 시행령 제26조의8의 통합고용증대세액공제 단가표를 사용합니다.<br>
-      명세서 PDF는 이용자의 브라우저 안에서만 해석되며, 어떤 서버로도 전송·저장되지 않습니다.
+      2026년 귀속(2026.1.1. 이후 개시 과세연도) 기준입니다. 조세특례제한법 제29조의8(2025.12.23. 개정) 및 같은 법 부칙 제34조 경과조치, 시행령 제26조의8의 단가표·산식을 사용합니다.<br>
+      명세서·계산서 PDF는 이용자의 브라우저 안에서만 해석되며, 어떤 서버로도 전송·저장되지 않습니다.
     </div>
     <div class="liability">
       <div class="liability-head">※ 유의사항 및 면책 안내</div>
       <p>본 계산기는 <b>참고용 시뮬레이션</b>이며, 실제 신고·공제·사후관리 여부는 반드시 <b>세무대리인 등 전문가와 상담</b>하시기 바랍니다. 계산 결과 활용에 대한 책임은 <b>이용자 본인</b>에게 있습니다.</p>
-      <p>상시근로자 수 산정, 청년등 판정, 최소고용증가인원 요건, 중복배제·최저한세 등은 개별 사업장의 사실관계에 따라 달라질 수 있습니다.</p>
+      <p>상시근로자 수 산정, 청년등 판정, 최소고용증가인원 요건, 감소 추징 한도, 중복배제·최저한세 등은 개별 사업장의 사실관계에 따라 달라질 수 있습니다.</p>
     </div>
     <p class="copy">만든 사람 <b>@tax_save_ai</b></p>
   </footer>
@@ -470,7 +549,7 @@
   "@type": "WebApplication",
   "name": "2026 통합고용증대세액공제 계산기",
   "url": "https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/",
-  "description": "홈택스 통합고용세액공제 상시근로자 명세서 PDF를 자동으로 읽어 2026년 세액공제액을 계산합니다. PDF는 브라우저에서만 처리됩니다.",
+  "description": "2026년 상시근로자 명세서와 2025년 공제세액계산서 PDF를 읽어 2026년 신규 공제와 2024·2025년 증가분의 2·3차 공제·추징을 계산합니다. PDF는 브라우저에서만 처리됩니다.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
@@ -478,7 +557,8 @@
   "author": { "@type": "Person", "name": "@tax_save_ai" }
 }
 </script>
-<script src="parser.js?v=20261209b"></script>
-<script src="app.js?v=20261209b"></script>
+<script src="parser.js?v=20261210a"></script>
+<script src="calc.js?v=20261210a"></script>
+<script src="app.js?v=20261210a"></script>
 </body>
 </html>

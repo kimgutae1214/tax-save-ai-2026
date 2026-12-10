@@ -1,4 +1,6 @@
-/* 통합고용세액공제 상시근로자 명세서(별지 제10호의10서식) PDF 파서 — 순수 자바스크립트
+/* 통합고용세액공제 PDF 파서 — 순수 자바스크립트
+ * ① 별지 제10호의10서식 「통합고용세액공제 상시근로자 명세서」
+ * ② 별지 제10호의9서식 「통합고용세액공제 공제세액계산서」
  * pdf.js getTextContent()의 (문자열, x, y, 폭) 좌표를 읽어 표의 열 경계에 배분한다.
  * pdf_parse.py(pymupdf)와 같은 열 경계·집계 로직을 쓴다.
  */
@@ -100,8 +102,8 @@
     return sx;
   }
 
-  // pdf.js 문서 객체 → 1페이지 정보·요약표, 명세 행
-  async function parsePdfData(pdfDoc, onProgress) {
+  // pdf.js 문서 객체 → 페이지별 텍스트 아이템
+  async function readPages(pdfDoc, onProgress) {
     var pages = [];
     for (var p = 1; p <= pdfDoc.numPages; p++) {
       var page = await pdfDoc.getPage(p);
@@ -124,6 +126,12 @@
       pages.push({ index: p, width: vp.width, height: vp.height, items: items });
       if (onProgress) onProgress(p, pdfDoc.numPages);
     }
+    return pages;
+  }
+
+  // pdf.js 문서 객체 → 1페이지 정보·요약표, 명세 행
+  async function parsePdfData(pdfDoc, onProgress) {
+    var pages = await readPages(pdfDoc, onProgress);
 
     var p1 = pages[0];
     var p1Lines = pageLines(p1.items);
@@ -302,5 +310,300 @@
     };
   }
 
-  return { parsePdfData: parsePdfData };
+  // ─────────────────────────────────────────────────────────────
+  // 별지 제10호의9서식 「통합고용세액공제 공제세액계산서」 (2025년 귀속)
+  // 3쪽 고정 서식. 값 칸이 비어 있어도 라벨·좌표는 그대로이므로 라벨 기준으로 찾는다.
+  // ─────────────────────────────────────────────────────────────
+  var NUM_RE = /^[-0-9][0-9,.\s]*$/;
+
+  function amountOf(s) {
+    if (s === undefined || s === null) return null;
+    var v = String(s).replace(/[,\s]/g, '');
+    if (!/^-?\d+(\.\d+)?$/.test(v)) return null;
+    var f = parseFloat(v);
+    return isNaN(f) ? null : f;
+  }
+
+  function findLine(lines, test) {
+    for (var i = 0; i < lines.length; i++) {
+      var t = lineText(lines[i]);
+      var flat = t.replace(/\s+/g, '');
+      if (test(t, flat, lines[i])) return lines[i];
+    }
+    return null;
+  }
+
+  // 한 줄을 "글자 사이 간격이 벌어지지 않은 덩어리"로 나눈다 (pdf.js는 글자 단위 아이템을 준다)
+  function lineRuns(line) {
+    var runs = [], cur = null;
+    line.items.forEach(function (it) {
+      var s = it.s;
+      if (!s) return;
+      if (/^\s+$/.test(s)) { cur = null; return; }
+      var w = it.w || 0;
+      var gap = cur ? it.x - (cur.x + cur.w) : 999;
+      if (cur && gap <= 2.0) {
+        cur.s += s;
+        cur.w = it.x + w - cur.x;
+      } else {
+        cur = { s: s, x: it.x, w: w, y: line.y };
+        runs.push(cur);
+      }
+    });
+    return runs;
+  }
+
+  function isNumRun(s) {
+    return /^-?\d[\d,]*(?:\.\d+)?$/.test(String(s).trim());
+  }
+
+  // y 구간·x 구간에 있는 숫자 덩어리를 x 순으로
+  function tokensIn(lines, y0, y1, x0, x1) {
+    var out = [];
+    lines.forEach(function (l) {
+      if (l.y < y0 || l.y > y1) return;
+      lineRuns(l).forEach(function (r) {
+        var cx = r.x + r.w / 2;
+        if (cx < x0 || cx > x1) return;
+        if (!isNumRun(r.s)) return;
+        out.push({ x: r.x, y: l.y, v: amountOf(r.s), s: r.s });
+      });
+    });
+    out.sort(function (a, b) { return a.x - b.x; });
+    return out;
+  }
+
+  // 라벨 줄 아래에서 처음 나오는 "숫자 2개 이상" 줄
+  function numberRowAfter(lines, labelLine, maxGap) {
+    var found = null;
+    lines.forEach(function (l) {
+      if (l.y <= labelLine.y + 0.5) return;
+      if (l.y > labelLine.y + (maxGap || 90)) return;
+      if (found && l.y >= found.y) return;
+      var n = lineRuns(l).filter(function (r) { return isNumRun(r.s); }).length;
+      if (n >= 2) found = l;
+    });
+    return found;
+  }
+
+  function rowNumbers(line, bands) {
+    var out = [null, null, null];
+    if (!line) return out;
+    lineRuns(line).forEach(function (r) {
+      if (!isNumRun(r.s)) return;
+      var cx = r.x + r.w / 2;
+      for (var i = 0; i < bands.length; i++) {
+        if (cx >= bands[i][0] && cx <= bands[i][1] && out[i] === null) out[i] = amountOf(r.s);
+      }
+    });
+    return out;
+  }
+
+  async function parseForm9(pdfDoc, onProgress) {
+    var pages = await readPages(pdfDoc, onProgress);
+    var flatAll = pages.map(function (pg) {
+      return pg.items.map(function (x) { return x.s; }).join('').replace(/\s+/g, '');
+    }).join('\n');
+
+    // 서식 확인
+    var isForm9 = /10호의9서식/.test(flatAll) || /통합고용세액공제공제세액계산서/.test(flatAll);
+    if (!isForm9) {
+      return { ok: false, reason: 'not_form9' };
+    }
+
+    var sx = (Number(pages[0].width) || 595) / 595;
+    if (sx < 0.7 || sx > 1.6) sx = 1;
+    var S = function (v) { return v * sx; };
+
+    var L1 = pageLines(pages[0].items);
+    var L2 = pages.length > 1 ? pageLines(pages[1].items) : [];
+    var L3 = pages.length > 2 ? pageLines(pages[2].items) : [];
+    var text1 = L1.map(lineText).join('\n');
+
+    // ── 기본정보 ──
+    var year = null, period = null;
+    var pl = findLine(L1, function (t) { return t.indexOf('부터') >= 0; });
+    if (pl) {
+      var pt = lineText(pl);
+      var pm = /(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*부터\s*~?\s*(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/.exec(pt);
+      if (pm) {
+        year = parseInt(pm[1], 10);
+        period = pm[1] + '-' + ('0' + pm[2]).slice(-2) + '-' + ('0' + pm[3]).slice(-2) + ' ~ ' +
+          pm[4] + '-' + ('0' + pm[5]).slice(-2) + '-' + ('0' + pm[6]).slice(-2);
+      }
+    }
+    if (year === null) {
+      var ym = /과세연도\s*(\d{4})\s*년/.exec(text1.replace(/\n/g, ' '));
+      if (ym) year = parseInt(ym[1], 10);
+    }
+
+    var company = null, ceo = null, bizNo = null;
+    var nameLine = findLine(L1, function (t, flat) { return flat.indexOf('①상호또는법인명') >= 0; });
+    if (nameLine) {
+      var nt = lineText(nameLine);
+      var nm = /①\s*상호\s*또는\s*법인명\s*(.*?)\s*②\s*사업자등록번호\s*([\d-]{10,12})/.exec(nt);
+      if (nm) { company = nm[1].trim(); bizNo = nm[2].trim(); }
+      if (!company) {
+        var nm2 = /상호\s*또는\s*법인명\s*(.+?)\s*(?:②|$)/.exec(nt);
+        if (nm2) company = nm2[1].trim();
+      }
+      if (!bizNo) {
+        var bm = /(\d{3}-\d{2}-\d{5})/.exec(nt);
+        if (bm) bizNo = bm[1];
+      }
+    }
+    var ceoLine = findLine(L1, function (t, flat) { return flat.indexOf('③대표자') >= 0; });
+    if (ceoLine) {
+      var ct = lineText(ceoLine);
+      var cm = /성\s*명\s*(\S+?)\s*(?:④|$)/.exec(ct);
+      if (cm) ceo = cm[1].trim();
+    }
+
+    // ── 표 ⑥⑦⑧ 상시근로자 현황 (직전전 / 직전 / 해당) ──
+    var bands3 = [[S(265), S(330)], [S(385), S(448)], [S(495), S(552)]];
+    var table = { y2023: {}, y2024: {}, y2025: {} };
+    function rowOf(labelTest) {
+      var ln = findLine(L1, labelTest);
+      if (!ln) return null;
+      // 라벨과 값이 같은 줄 또는 바로 아래 줄
+      var vals = tokensIn(L1, ln.y - 4, ln.y + 12, S(260), S(555));
+      if (!vals.length) vals = tokensIn(L1, ln.y + 12, ln.y + 24, S(260), S(555));
+      var v = [null, null, null];
+      vals.forEach(function (o) {
+        for (var i = 0; i < bands3.length; i++) {
+          if (o.x >= bands3[i][0] && o.x <= bands3[i][1] && v[i] === null) v[i] = o.v;
+        }
+      });
+      return v;
+    }
+    var r6 = rowOf(function (t, flat) { return flat.indexOf('⑥상시근로자수') === 0; });
+    var r7 = rowOf(function (t, flat) { return flat.indexOf('⑦청년등상시근로자수') === 0; });
+    var r8 = rowOf(function (t, flat) { return flat.indexOf('⑧청년등상시근로자를') === 0; });
+    if (r6) { table.y2023.total = r6[0]; table.y2024.total = r6[1]; table.y2025.total = r6[2]; }
+    if (r7) { table.y2023.youth = r7[0]; table.y2024.youth = r7[1]; table.y2025.youth = r7[2]; }
+    if (r8) { table.y2023.nonYouth = r8[0]; table.y2024.nonYouth = r8[1]; table.y2025.nonYouth = r8[2]; }
+    ['y2023', 'y2024', 'y2025'].forEach(function (k) {
+      var r = table[k];
+      if (r.total === undefined) r.total = null;
+      if (r.youth === undefined) r.youth = null;
+      if (r.nonYouth === undefined) r.nonYouth = null;
+      if (r.total === null && r.youth !== null && r.nonYouth !== null) r.total = round2(r.youth + r.nonYouth);
+    });
+
+    // ── 1차년도 증가인원 (⑪⑫⑬ / ⑭⑮⑯ / ⑰⑱⑲) ──
+    var bandsInc = [[S(160), S(225)], [S(325), S(390)], [S(490), S(552)]];
+    function incRow(labelTest) {
+      var ln = findLine(L1, labelTest);
+      if (!ln) return [null, null, null];
+      var row = numberRowAfter(L1, ln, 70);
+      return rowNumbers(row, bandsInc);
+    }
+    var i1 = incRow(function (t, flat) { return flat.indexOf('1.상시근로자증가인원') >= 0; });
+    var i2 = incRow(function (t, flat) { return flat.indexOf('2.청년등상시근로자증가인원') >= 0; });
+    var i3 = incRow(function (t, flat) { return flat.indexOf('3.청년등상시근로자를제외한') >= 0; });
+
+    // ── 4. 1차년도 세액공제액 계산표 (page 2) ──
+    var t4 = findLine(L2, function (t, flat) { return flat.indexOf('4.1차년도세액공제액계산') >= 0; });
+    var first = { scaleKey: null, region: null, increase: {}, credit: {}, rows: [] };
+    if (t4) {
+      var y0 = t4.y;
+      var blocks = [
+        { key: 'sme_metro', from: y0 + 55, to: y0 + 95 },
+        { key: 'sme_non', from: y0 + 95, to: y0 + 150 },
+        { key: 'mid', from: y0 + 150, to: y0 + 205 },
+        { key: 'large', from: y0 + 205, to: y0 + 270 }
+      ];
+      var picked = null;
+      blocks.forEach(function (b) {
+        if (picked) return;
+        var amts = [];
+        L2.forEach(function (l) {
+          if (l.y < b.from || l.y > b.to) return;
+          lineRuns(l).forEach(function (r) {
+            if (!isNumRun(r.s)) return;
+            var cx = r.x + r.w / 2;
+            if (cx < S(470) || cx > S(552)) return;
+            amts.push({ y: l.y, x: r.x, v: amountOf(r.s) });
+          });
+        });
+        if (!amts.length) return;
+        amts.sort(function (a, b2) { return a.y - b2.y || a.x - b2.x; });
+        var cnts = [];
+        L2.forEach(function (l) {
+          if (l.y < b.from || l.y > b.to) return;
+          lineRuns(l).forEach(function (r) {
+            if (!isNumRun(r.s)) return;
+            var cx = r.x + r.w / 2;
+            if (cx < S(260) || cx > S(330)) return;
+            cnts.push({ y: l.y, v: amountOf(r.s) });
+          });
+        });
+        cnts.sort(function (a, b2) { return a.y - b2.y; });
+        picked = {
+          key: b.key,
+          youthCredit: amts[0] ? amts[0].v : null,
+          nonCredit: amts[1] ? amts[1].v : null,
+          totalCredit: amts[2] ? amts[2].v : (amts[0] && amts[1] ? (amts[0].v + amts[1].v) : (amts[0] ? amts[0].v : null)),
+          youthInc: cnts[0] ? cnts[0].v : null,
+          nonInc: cnts[1] ? cnts[1].v : null,
+          totalInc: cnts[2] ? cnts[2].v : null
+        };
+      });
+      if (picked) {
+        first.scaleKey = picked.key;
+        first.region = (picked.key === 'sme_metro') ? 'metro' : (picked.key === 'sme_non' ? 'non' : null);
+        first.credit = { youth: picked.youthCredit, nonYouth: picked.nonCredit, total: picked.totalCredit };
+        first.increase = {
+          youth: picked.youthInc !== null ? picked.youthInc : i2[2],
+          nonYouth: picked.nonInc !== null ? picked.nonInc : i3[2],
+          total: picked.totalInc !== null ? picked.totalInc : i1[2]
+        };
+      }
+    }
+
+    // ── 나. 2차년도 / 다. 3차년도 증가인원 ──
+    var bandsReq = [[S(160), S(225)], [S(325), S(390)], [S(490), S(552)]];
+    var l2a = findLine(L2, function (t, flat) { return flat.indexOf('나.2차년도세제지원요건') >= 0; });
+    var l2b = findLine(L2, function (t, flat) { return flat.indexOf('다.3차년도세제지원요건') >= 0; });
+    var req2 = l2a ? rowNumbers(numberRowAfter(L2, l2a, 80), bandsReq) : [null, null, null];
+    var req3 = l2b ? rowNumbers(numberRowAfter(L2, l2b, 80), bandsReq) : [null, null, null];
+
+    // ── 2차년도 / 3차년도 세액공제액 계산 블록 ──
+    var bandsCredit = [[S(240), S(350)], [S(385), S(455)], [S(470), S(552)]];
+    function creditBlock(labelTest) {
+      var ln = findLine(L2, labelTest);
+      if (!ln) return null;
+      var row = numberRowAfter(L2, ln, 95);
+      if (!row) return null;
+      var v = rowNumbers(row, bandsCredit);
+      return { youth: v[0], nonYouth: v[1], total: v[2], y: row.y };
+    }
+    var second = creditBlock(function (t, flat) { return flat.indexOf('2.2차년도세액공제액계산') >= 0; });
+    var third = creditBlock(function (t, flat) { return flat.indexOf('2.3차년도세액공제액계산') >= 0; });
+
+    // ── 총 세액공제액 (3쪽) ──
+    var grandTotal = null;
+    var tl = findLine(L3, function (t, flat) { return flat.indexOf('세액공제액:') >= 0 || flat.indexOf('세액공제액：') >= 0; });
+    if (tl) {
+      var tn = tokensIn(L3, tl.y - 6, tl.y + 8, S(450), S(560));
+      if (tn.length) grandTotal = tn[tn.length - 1].v;
+    }
+
+    var hasAny = !!(i1[2] || i2[2] || i3[2] || (table.y2025.total) || (first.credit && first.credit.total));
+
+    return {
+      ok: true,
+      form: '9',
+      basic: { year: year, period: period, company: company, ceo: ceo, bizNo: bizNo },
+      table: table,
+      first: first,
+      second: second,
+      third: third,
+      grandTotal: grandTotal,
+      hasAny: hasAny,
+      pageCount: pdfDoc.numPages
+    };
+  }
+
+  return { parsePdfData: parsePdfData, parseForm9: parseForm9 };
 });
