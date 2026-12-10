@@ -197,7 +197,11 @@
 
     $('idleState').hidden = show;
     $('calcResult').hidden = !(show && !locked);
-    if (!show) { renderBaseInfo(null, c); return; }
+    if (!show) {
+      ['t23', 't24', 't25', 't26', 't26o'].forEach(function (id) { $(id).textContent = '-'; });
+      renderBaseInfo(null, c);
+      return;
+    }
 
     // 합계 표시
     [['t23', c.y2023], ['t24', c.y2024], ['t25', c.y2025], ['t26', c.y2026], ['t26o', c.y2026old]].forEach(function (row) {
