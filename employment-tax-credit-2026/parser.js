@@ -29,6 +29,31 @@
     var f = parseFloat(v);
     return isNaN(f) ? null : f;
   }
+
+  // 사업자등록번호: 하이픈이 빠진 10자리 숫자 표기에도 대응
+  function fmtBizNo(digits) {
+    return digits.slice(0, 3) + '-' + digits.slice(3, 5) + '-' + digits.slice(5);
+  }
+  function bizNoFromFlat(text) {
+    if (!text) return null;
+    var flat = String(text).replace(/[\s\u00A0]/g, '');
+    var m = /사업자등록번호[\s:：]*(\d{3}[-]?\d{2}[-]?\d{5})/.exec(flat);
+    if (m) {
+      var d = m[1].replace(/[^0-9]/g, '');
+      if (d.length === 10) return fmtBizNo(d);
+    }
+    return null;
+  }
+  // 라벨 다음에 딸려 온 군더더기를 떼어 낸 상호
+  function cleanCompany(v) {
+    if (v === undefined || v === null) return null;
+    var s = String(v).replace(/[\u00A0]/g, ' ').trim();
+    s = s.replace(/^(①|②|상호또는법인명)[\s:：]*/, '');
+    s = s.replace(/[\s]*(②|사업자등록번호).*$/, '').trim();
+    s = s.replace(/^[-·:：\s]+|[-·:：\s]+$/g, '').trim();
+    if (!s || s.length > 80) return null;
+    return s;
+  }
   function round2(x) { return Math.round((x + 1e-9) * 100) / 100; }
   function close(a, b, tol) {
     if (a === null || a === undefined || b === null || b === undefined) return null;
@@ -159,18 +184,25 @@
     var bizno = null;
     var bm = /(\d{3}-\d{2}-\d{5})/.exec(p1Text);
     if (bm) bizno = bm[1];
+    if (!bizno) bizno = bizNoFromFlat(flat);
 
     var company = null;
-    var compLine = null;
+    var compIdx = -1;
     for (var li = 0; li < p1Lines.length; li++) {
-      if (lineText(p1Lines[li]).indexOf('상호또는법인명') >= 0) { compLine = lineText(p1Lines[li]); break; }
+      if (lineText(p1Lines[li]).indexOf('상호또는법인명') >= 0) { compIdx = li; break; }
     }
-    if (compLine) {
+    if (compIdx >= 0) {
+      var compLine = lineText(p1Lines[compIdx]);
       var m2 = /상호또는법인명\s*(.*?)\s*사업자등록번호/.exec(compLine);
       if (m2) company = m2[1].trim();
       if (!company) {
         var m3 = /상호또는법인명\s*(.+)$/.exec(compLine);
         if (m3) company = m3[1].replace(/사업자등록번호.*$/, '').trim();
+      }
+      // 라벨만 한 줄을 차지하고 값은 바로 아래 줄에 있는 서식
+      if (!company && compIdx + 1 < p1Lines.length) {
+        var nl = cleanCompany(lineText(p1Lines[compIdx + 1]));
+        if (nl) company = nl;
       }
     }
     if (!company) {
@@ -182,6 +214,7 @@
         company = company.slice(0, 60).replace(/(사업자등록번호|법인명|상호)$/, '').trim();
       }
     }
+    company = cleanCompany(company);
 
     // --- 요약표: 1. 상시근로자 수 계산 ---
     var sx1 = scaleX(p1.width);
@@ -438,7 +471,7 @@
     }
 
     var company = null, ceo = null, bizNo = null;
-    var nameLine = findLine(L1, function (t, flat) { return flat.indexOf('①상호또는법인명') >= 0; });
+    var nameLine = findLine(L1, function (t, flat) { return flat.indexOf('①상호또는법인명') >= 0 || flat.indexOf('상호또는법인명') >= 0; });
     if (nameLine) {
       var nt = lineText(nameLine);
       var nm = /①\s*상호\s*또는\s*법인명\s*(.*?)\s*②\s*사업자등록번호\s*([\d-]{10,12})/.exec(nt);
@@ -452,6 +485,13 @@
         if (bm) bizNo = bm[1];
       }
     }
+    if (!company) {
+      var f1 = text1.replace(/[\s\u00A0]/g, '');
+      var cm3 = /①?상호또는법인명(.+?)(?:②)?사업자등록번호/.exec(f1);
+      if (cm3) company = cm3[1];
+    }
+    company = cleanCompany(company);
+    if (!bizNo) bizNo = bizNoFromFlat(text1);
     var ceoLine = findLine(L1, function (t, flat) { return flat.indexOf('③대표자') >= 0; });
     if (ceoLine) {
       var ct = lineText(ceoLine);
@@ -605,5 +645,51 @@
     };
   }
 
-  return { parsePdfData: parsePdfData, parseForm9: parseForm9 };
+  // ─────────────────────────────────────────────────────────────
+  // 서류 간 회사 동일성 판별 — 사업자등록번호(1순위), 없으면 상호(2순위)
+  // ─────────────────────────────────────────────────────────────
+  // 사업자등록번호는 숫자 10자리만 비교한다.
+  function normBizNo(v) {
+    if (v === undefined || v === null) return null;
+    var d = String(v).replace(/[^0-9]/g, '');
+    return d.length === 10 ? d : null;
+  }
+  // 상호는 법인격 표기·공백·기호를 걷어 내고 비교한다. (주) / 주식회사 / (유) 등
+  function normCompany(v) {
+    if (v === undefined || v === null) return null;
+    var s = String(v);
+    s = s.replace(/[(（]\s*(주|유|합|자|명)\s*[)）]/g, '');
+    s = s.replace(/주식회사|유한회사|유한책임회사|합자회사|합명회사/g, '');
+    s = s.replace(/[\s\u00A0\u3000·.,;:_\-\/\\()\[\]{}'"‘’“”<>]/g, '');
+    if (!s) return null;
+    return s.toLowerCase();
+  }
+  function companyInfo(basic) {
+    var b = basic || {};
+    return {
+      company: (b.company || null),
+      bizNo: (b.bizNo || null),
+      bizKey: normBizNo(b.bizNo),
+      nameKey: normCompany(b.company)
+    };
+  }
+  // judged=false → 두 서류에 비교할 값이 없어 판별 불가
+  function compareCompany(basicA, basicB) {
+    var a = companyInfo(basicA), b = companyInfo(basicB);
+    if (a.bizKey && b.bizKey) {
+      return { judged: true, same: a.bizKey === b.bizKey, by: 'bizno', a: a, b: b };
+    }
+    if (a.nameKey && b.nameKey) {
+      return { judged: true, same: a.nameKey === b.nameKey, by: 'name', a: a, b: b };
+    }
+    return { judged: false, same: null, by: 'none', a: a, b: b };
+  }
+
+  return {
+    parsePdfData: parsePdfData,
+    parseForm9: parseForm9,
+    compareCompany: compareCompany,
+    normBizNo: normBizNo,
+    normCompany: normCompany
+  };
 });

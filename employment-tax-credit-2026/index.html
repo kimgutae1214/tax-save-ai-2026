@@ -128,6 +128,8 @@
   .danger-box{background:var(--danger-bg);color:var(--danger-ink);border:1px solid var(--danger-line);padding:12px;border-radius:11px;font-size:12.5px;margin-top:11px;line-height:1.6}
   .danger-box h4{margin:0 0 5px;font-size:13.5px;display:flex;align-items:center;gap:5px}
   .danger-box ul{margin:6px 0 0;padding-left:16px;display:grid;gap:4px}
+  .danger-box.guard{margin-top:0;border-width:2px;border-color:rgba(163,32,23,.55);box-shadow:0 6px 16px rgba(163,32,23,.1)}
+  #companyGuard{margin-bottom:12px}
   .verify{font-size:11.2px;color:var(--muted);line-height:1.6;margin-top:10px}
   .verify b{color:var(--ink)}
   .tag{display:inline-block;font-size:10px;font-weight:800;padding:1px 5px;border-radius:5px;background:rgba(217,155,38,.2);color:#7A5308;margin-left:4px}
@@ -319,7 +321,7 @@
       <div class="step"><span class="n">2</span> 2025년 공제세액계산서
         <span class="pill opt">별지 제10호의9서식 · 선택</span>
       </div>
-      <p class="step-sub">2025년 신고 때 낸 계산서가 있으면 <b>2024·2025년에 늘어난 인원의 2차·3차 공제와 감소 추징</b>을 정확히 계산합니다. 없으면 2023~2025년 인원을 직접 넣어도 됩니다.</p>
+      <p class="step-sub">2025년 신고 때 낸 계산서가 있으면 <b>2024·2025년에 늘어난 인원의 2차·3차 공제와 감소 추징</b>을 정확히 계산합니다. 없으면 2023~2025년 인원을 직접 넣어도 됩니다. 두 서류를 모두 올리면 상호·사업자등록번호가 <b>같은 회사인지 먼저 확인</b>합니다.</p>
 
       <div class="drop" id="pdfDrop9" role="button" tabindex="0" aria-label="2025년 귀속 통합고용세액공제 공제세액계산서 PDF 파일 선택">
         <div class="drop-ic" aria-hidden="true">🧾</div>
@@ -430,6 +432,8 @@
     <!-- ===== 4. 결과 ===== -->
     <section class="card" id="resultCard">
       <div class="step"><span class="n">4</span> 2026년 최종 세액공제</div>
+
+      <div id="companyGuard" hidden></div>
 
       <div id="idleState" class="idle">
         <div class="idle-ic" aria-hidden="true">🧮</div>
@@ -557,8 +561,8 @@
   "author": { "@type": "Person", "name": "@tax_save_ai" }
 }
 </script>
-<script src="parser.js?v=20261210b"></script>
-<script src="calc.js?v=20261210b"></script>
-<script src="app.js?v=20261210b"></script>
+<script src="parser.js?v=20261210c"></script>
+<script src="calc.js?v=20261210c"></script>
+<script src="app.js?v=20261210c"></script>
 </body>
 </html>

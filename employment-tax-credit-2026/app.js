@@ -32,7 +32,9 @@
     pdf10: null,
     pdf9: null,
     scaleFrom: '',
-    forced: false
+    forced: false,
+    // 두 서류의 회사가 다를 때 사용자가 '참고용으로 계산 보기'를 눌렀는지
+    overrideCompany: false
   };
 
   var IDS = ['y23', 'o23', 'y24', 'o24', 'y25', 'o25', 'y26', 'o26', 'y26o', 'o26o'];
@@ -106,9 +108,65 @@
   function clearInputs() {
     IDS.forEach(function (id) { $(id).value = ''; });
     state.src = { y23: '', y24: '', y25: '', y26: '', y26o: '' };
+    state.overrideCompany = false;
     $('oldToggle').checked = false;
     $('y26o').disabled = $('o26o').disabled = true;
     $('srcPill').textContent = '직접 입력';
+  }
+
+  // ─────────── 서류 회사 불일치 안전장치 ───────────
+  function companyGuard() {
+    if (!state.pdf9 || !state.pdf10) return null;
+    var P = window.EmploymentPdfParser;
+    if (!P || !P.compareCompany) return null;
+    return P.compareCompany(state.pdf9.basic || {}, state.pdf10.basic || {});
+  }
+
+  function docLabel(basic) {
+    var b = basic || {};
+    var nm = String(b.company || '').trim() || '상호 미확인';
+    var no = String(b.bizNo || '').trim();
+    return nm + ' (' + (no || '사업자번호 미확인') + ')';
+  }
+
+  // cmp가 없거나 같은 회사면 박스를 감춘다. 다른 회사일 때만 경고를 띄운다.
+  function renderCompanyGuard(cmp, locked) {
+    var box = $('companyGuard');
+    if (!cmp || cmp.same !== false) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    var byTxt = cmp.by === 'bizno' ? '사업자등록번호' : '상호';
+    var rows = '<ul>' +
+      '<li>계산서(별지 제10호의9): <b>' + esc(docLabel(state.pdf9 && state.pdf9.basic)) + '</b></li>' +
+      '<li>명세서(별지 제10호의10): <b>' + esc(docLabel(state.pdf10 && state.pdf10.basic)) + '</b></li>' +
+      '</ul>';
+    box.hidden = false;
+    box.innerHTML = '<div class="danger-box guard" role="alert">' +
+      '<h4>⛔ 서로 다른 회사의 서류로 보입니다</h4>' +
+      '<div>두 서류의 <b>' + byTxt + '</b>가 서로 다릅니다. <b>파일을 다시 확인해 주세요.</b></div>' +
+      rows +
+      (locked
+        ? '<p style="margin-top:9px"><b>계산을 보류했어요.</b> 잘못된 숫자를 그대로 쓰지 않도록 최종 세액공제액을 숨겨 두었습니다. 회사가 같은 서류를 다시 올리면 바로 풀립니다.</p>' +
+          '<div class="actions"><button class="btn small danger" id="companyUnlockBtn" type="button">다른 회사 파일이지만 참고용으로 계산 보기</button></div>'
+        : '<p style="margin-top:9px">참고용으로 계산 결과를 표시하고 있어요. 실제 신고 숫자로 쓰지 마세요.</p>' +
+          '<div class="actions"><button class="btn small ghost" id="companyRelockBtn" type="button">다시 잠그기</button></div>') +
+      '</div>';
+    if (locked) {
+      var ub = $('companyUnlockBtn');
+      if (ub) ub.addEventListener('click', function () {
+        state.overrideCompany = true;
+        calculate();
+        toast('참고용으로 계산 결과를 열었어요. 실제 신고에는 쓰지 마세요.');
+      });
+    } else {
+      var rb = $('companyRelockBtn');
+      if (rb) rb.addEventListener('click', function () {
+        state.overrideCompany = false;
+        calculate();
+      });
+    }
   }
 
   // ─────────── 화면 ───────────
@@ -121,8 +179,14 @@
     });
     var show = any || state.forced;
 
+    // 두 서류가 다른 회사면 결과를 잠근다(사용자가 참고용으로 열기 전까지)
+    var cmp = companyGuard();
+    var mismatch = !!(cmp && cmp.same === false);
+    var locked = mismatch && !state.overrideCompany;
+    renderCompanyGuard(show ? cmp : null, locked);
+
     $('idleState').hidden = show;
-    $('calcResult').hidden = !show;
+    $('calcResult').hidden = !(show && !locked);
     if (!show) { renderBaseInfo(null, c); return; }
 
     // 합계 표시
@@ -132,7 +196,7 @@
 
     var r = C.computeAll(c, { scale: state.scale, useOldCounts: $('oldToggle').checked });
     renderBaseInfo(r, c);
-    renderResult(r);
+    if (!locked) renderResult(r);
   }
 
   function renderBaseInfo(r, c) {
@@ -182,14 +246,20 @@
 
     // 안내
     var notices = [];
+    var cmp = companyGuard();
+    if (cmp && cmp.same === true) {
+      notices.push('<div class="ok-box">✅ 두 서류의 ' + (cmp.by === 'bizno' ? '사업자등록번호' : '상호') +
+        '가 같습니다 — 같은 회사 서류로 확인했어요.</div>');
+    }
     if (state.pdf9 && state.pdf10) {
       var p9 = state.pdf9.table.y2025, p10 = state.pdf10.summary.prev;
-      var diffT = (p9 && p9.total !== null && p10 && p10.total !== null) ? Math.abs(p9.total - p10.total) : 0;
-      var diffY = (p9 && p9.youth !== null && p10 && p10.youthEtc !== null) ? Math.abs(p9.youth - p10.youthEtc) : 0;
-      if (diffT > 0.005 || diffY > 0.005) {
-        notices.push('<div class="warn-box">📎 두 서류의 2025년 상시근로자 수가 조금 다릅니다 — 계산서 ' + f2(p9.total) +
+      var diffT = (p9 && p9.total !== null && p10 && p10.total !== null) ? Math.abs(p9.total - p10.total) : null;
+      var diffY = (p9 && p9.youth !== null && p10 && p10.youthEtc !== null) ? Math.abs(p9.youth - p10.youthEtc) : null;
+      var bigGap = (diffT !== null && diffT >= 0.5) || (diffY !== null && diffY >= 0.5);
+      if (bigGap && !(cmp && cmp.same === false)) {
+        notices.push('<div class="warn-box">📎 두 서류의 2025년 상시근로자 수가 0.5명 이상 다릅니다 — 계산서 ' + f2(p9.total) +
           '명(청년등 ' + f2(p9.youth) + ') / 명세서 ' + f2(p10.total) + '명(청년등 ' + f2(p10.youthEtc) +
-          '). 이 계산은 <b>계산서(별지 제10호의9)</b> 값을 씁니다.</div>');
+          '). 회사는 같지만 인원이 크게 다르니 서류를 한 번 더 확인하세요. 이 계산은 <b>계산서(별지 제10호의9)</b> 값을 씁니다.</div>');
       }
     }
     if (!r.eligible) {
@@ -395,6 +465,7 @@
   async function handleFile10(file) {
     $('res10').hidden = true;
     $('res10').innerHTML = '';
+    state.overrideCompany = false;
     var doc = null;
     try {
       doc = await openPdf(file, 'prog10', 'progBar10');
@@ -486,6 +557,7 @@
   async function handleFile9(file) {
     $('res9').hidden = true;
     $('res9').innerHTML = '';
+    state.overrideCompany = false;
     var doc = null;
     try {
       doc = await openPdf(file, 'prog9', 'progBar9');
