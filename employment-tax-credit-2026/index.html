@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2026 통합고용증대세액공제 계산기 | 2·3차 공제·추징까지 한 번에</title>
-<meta name="description" content="2026년 상시근로자 명세서와 2025년 공제세액계산서 PDF를 올리면 2026년 신규 공제(A+B+C)에 더해 2024·2025년 증가분의 2·3차 공제와 감소 추징까지 한 번에 계산합니다. PDF는 서버로 전송되지 않고 내 브라우저에서만 처리됩니다.">
-<meta name="keywords" content="통합고용세액공제,통합고용증대세액공제,2026 세액공제,2차년도 세액공제,3차년도 세액공제,추징,상시근로자 명세서,공제세액계산서,청년등 세액공제,법인세 절세,고용증대세액공제 계산기">
+<title>2026 통합고용증대세액공제 계산기 | 2026 A만 · 2027 A+B · 2028 A+B+C</title>
+<meta name="description" content="2026년 귀속은 2024.12.31. 이전 개시 과세연도 제외로 직전 대비 A만, 2027년 A+B, 2028년 A+B+C를 적용합니다. 상시근로자 명세서·2025년 공제세액계산서 PDF를 올리면 2024·2025년 증가분의 2·3차 공제와 감소 추징, 육아휴직 복귀자 추가공제까지 한 번에 계산합니다. PDF는 서버로 전송되지 않습니다.">
+<meta name="keywords" content="통합고용세액공제,통합고용증대세액공제,2026 세액공제,2027 세액공제,A+B+C,2차년도 세액공제,3차년도 세액공제,추징,상시근로자 명세서,공제세액계산서,청년등 세액공제,육아휴직 복귀자,최저한세,중복배제,법인세 절세,고용증대세액공제 계산기">
 <meta name="author" content="@tax_save_ai">
 <meta name="theme-color" content="#1B3B2B">
 <meta name="color-scheme" content="light">
@@ -15,16 +15,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="@tax_save_ai 세법 계산기">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="2026 통합고용증대세액공제 계산기 | 2·3차 공제·추징까지 한 번에">
-<meta property="og:description" content="2026년 명세서 + 2025년 공제세액계산서 PDF를 올리면 신규 공제(A+B+C)와 2024·2025년 증가분의 2·3차 공제·감소 추징을 한 번에 계산합니다. PDF는 서버로 전송되지 않아요.">
+<meta property="og:title" content="2026 통합고용증대세액공제 계산기 | 2026 A만 · 2027 A+B · 2028 A+B+C">
+<meta property="og:description" content="2026년 귀속은 직전 대비 A만(2024년 이전 개시 과세연도 제외), 2027년 A+B, 2028년 A+B+C. 명세서·계산서 PDF를 올리면 2·3차 공제·추징과 육아휴직 복귀자 추가공제까지 한 번에 계산합니다. PDF는 서버로 전송되지 않아요.">
 <meta property="og:url" content="https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/">
 <meta property="og:image" content="https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="2026 통합고용증대세액공제 계산기 — 2·3차 공제·추징까지 한 번에">
+<meta property="og:image:alt" content="통합고용증대세액공제 계산기 — 2026 A만·2027 A+B·2028 A+B+C">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2026 통합고용증대세액공제 계산기">
-<meta name="twitter:description" content="신규 공제(A+B+C) + 2024·2025년 증가분 2·3차 공제·추징을 한 번에 계산합니다.">
+<meta name="twitter:title" content="통합고용증대세액공제 계산기">
+<meta name="twitter:description" content="2026년 A만 · 2027년 A+B · 2028년 A+B+C + 2024·2025년 증가분 2·3차 공제·추징을 한 번에 계산합니다.">
 <meta name="twitter:image" content="https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/og-cover.png">
 <link rel="canonical" href="https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231B3B2B'/%3E%3Ctext x='50' y='70' font-size='52' text-anchor='middle' fill='%23F0C46A' font-family='sans-serif'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
@@ -207,7 +207,7 @@
   input[type="number"]{font-family:ui-monospace,SFMono-Regular,monospace;text-align:right;font-variant-numeric:tabular-nums}
   input:focus,select:focus{outline:2px solid rgba(217,155,38,.45);outline-offset:1px;border-color:var(--gold)}
   input:disabled{background:#F2EEE2;color:#9AA69E}
-  .year-inputs{min-width:400px}
+  .year-inputs{min-width:296px}
   .year-inputs th{white-space:nowrap;font-size:10.5px;text-align:center}
   .year-inputs td,.year-inputs th{padding:6px 3px}
   .year-inputs input{padding:6px 4px;font-size:12.5px}
@@ -242,8 +242,8 @@
 
   /* ── 체크포인트 ── */
   .checks{list-style:none;display:grid;gap:9px;margin-top:2px}
-  .checks li{display:flex;gap:8px;font-size:12.5px;color:#41574A;line-height:1.6}
-  .checks li::before{content:"✓";flex:none;color:var(--gold);font-weight:800}
+  .checks li{position:relative;display:block;padding-left:16px;font-size:12.5px;color:#41574A;line-height:1.6}
+  .checks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold);font-weight:800}
   .checks b{color:var(--forest)}
 
   /* ── 푸터 ── */
@@ -272,11 +272,11 @@
 
   <header class="hero">
     <div class="brand"><span class="dot"></span>@tax_save_ai · 세법 계산기</div>
-    <h1>2024·2025년에 늘린 인원까지<br><em>2026년 세액공제</em> 한 번에</h1>
-    <p class="lede">2026년 새 제도(신법) 공제에 더해, 2024·2025년에 늘어난 인원의 2차·3차 공제와 인원이 줄었을 때의 추징까지 함께 계산합니다. 서류 두 장을 올리면 숫자는 자동으로 채워집니다.</p>
+    <h1>2024·2025년에 늘린 인원까지<br><em>통합고용 세액공제</em> 한 번에</h1>
+    <p class="lede">과세연도에 맞춰 신규 공제를 계산합니다 — <b>2026년 귀속은 직전 대비 A만</b>(2024.12.31. 이전 개시 과세연도 제외), 2027년 A+B, 2028년 A+B+C. 여기에 2024·2025년에 늘어난 인원의 2·3차 공제와 감소 추징, 육아휴직 복귀자 추가공제까지 더합니다. 서류 두 장을 올리면 숫자는 자동으로 채워집니다.</p>
     <div class="stamps">
       <span class="stamp">조특법 §29의8</span>
-      <span class="stamp">2026년 귀속</span>
+      <span class="stamp">2026 · 2027 · 2028년 귀속</span>
       <span class="stamp gold">🔒 PDF 서버 전송 없음</span>
     </div>
   </header>
@@ -350,6 +350,16 @@
       <div class="step"><span class="n">3</span> 숫자 확인·수정</div>
 
       <div class="field" style="margin-top:0">
+        <div class="field-lbl">대상 과세연도 <span class="hint" id="yearPill">2026년 귀속 · A만</span></div>
+        <div class="seg seg-3" id="yearGroup">
+          <button class="seg-btn active" data-year="2026" type="button">2026년 귀속<br><span style="font-weight:600">A만</span></button>
+          <button class="seg-btn" data-year="2027" type="button">2027년 귀속<br><span style="font-weight:600">A+B</span></button>
+          <button class="seg-btn" data-year="2028" type="button">2028년 귀속<br><span style="font-weight:600">A+B+C</span></button>
+        </div>
+        <p class="note">2024.12.31. 이전에 개시한 과세연도는 비교 대상에서 제외됩니다(법 §29의8 ①, 부칙 §34). 12월 결산 법인은 <b>2026년 귀속에 직전(2025년) 대비 증가분 A만</b> 적용하고, 2027년 귀속부터 B(전전 대비), 2028년 귀속부터 C(전전전 대비)가 더해집니다.</p>
+      </div>
+
+      <div class="field">
         <div class="field-lbl">기업 규모 <span class="hint" id="minRulePill">최소고용증가인원 제한 없음</span></div>
         <div class="seg" id="scaleGroup">
           <button class="seg-btn active" data-scale="sme_metro" type="button">중소기업 · 수도권</button>
@@ -363,49 +373,49 @@
         <div class="field-lbl">연도별 상시근로자 수 <span class="hint" id="srcPill">직접 입력</span></div>
         <div class="table-scroll">
           <table class="year-inputs">
-            <colgroup><col><col><col><col><col class="c26o"></colgroup>
+            <colgroup><col><col><col><col><col><col class="c26o"></colgroup>
             <thead>
               <tr>
                 <th>구분</th>
-                <th>2023<br><span style="font-weight:600">(3차 기준)</span></th>
-                <th>2024<br><span style="font-weight:600">(3차 대상)</span></th>
-                <th>2025<br><span style="font-weight:600">(2차 대상)</span></th>
-                <th>2026<br><span style="font-weight:600">(신법)</span></th>
-                <th>2026<br><span style="font-weight:600">(구법)</span></th>
+                <th id="th0">2023<br><span style="font-weight:600">(3차 기준)</span></th>
+                <th id="th1">2024<br><span style="font-weight:600">(3차 대상)</span></th>
+                <th id="th2">2025<br><span style="font-weight:600">(2차 대상)</span></th>
+                <th id="th3">2026<br><span style="font-weight:600">(당해)</span></th>
+                <th id="thOld" class="oldCol">2026<br><span style="font-weight:600">(구법)</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>청년등</strong></td>
-                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y23" placeholder="0"></td>
-                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y24" placeholder="0"></td>
-                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y25" placeholder="0"></td>
-                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y26" placeholder="0"></td>
-                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y26o" placeholder="0" disabled></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y0" placeholder="0"></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y1" placeholder="0"></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y2" placeholder="0"></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="y3" placeholder="0"></td>
+                <td class="oldCol"><input type="number" step="0.01" min="0" inputmode="decimal" id="yOld" placeholder="0" disabled></td>
               </tr>
               <tr>
                 <td><strong>청년등 외</strong></td>
-                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o23" placeholder="0"></td>
-                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o24" placeholder="0"></td>
-                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o25" placeholder="0"></td>
-                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o26" placeholder="0"></td>
-                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o26o" placeholder="0" disabled></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o0" placeholder="0"></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o1" placeholder="0"></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o2" placeholder="0"></td>
+                <td><input type="number" step="0.01" min="0" inputmode="decimal" id="o3" placeholder="0"></td>
+                <td class="oldCol"><input type="number" step="0.01" min="0" inputmode="decimal" id="oOld" placeholder="0" disabled></td>
               </tr>
               <tr>
                 <td><strong>합계</strong></td>
-                <td class="mono" id="t23">-</td>
-                <td class="mono" id="t24">-</td>
-                <td class="mono" id="t25">-</td>
-                <td class="mono" id="t26">-</td>
-                <td class="mono" id="t26o">-</td>
+                <td class="mono" id="t0">-</td>
+                <td class="mono" id="t1">-</td>
+                <td class="mono" id="t2">-</td>
+                <td class="mono" id="t3">-</td>
+                <td class="mono oldCol" id="tOld">-</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="note">명세서 ②·⑨·⑩(계산서 ⑥·⑦·⑧) 값을 그대로 넣으면 됩니다. 청년등 = 명세서 ④~⑧ 합계, 청년등 외 = ⑩.</p>
+        <p class="note">명세서 ②·⑨·⑩(계산서 ⑥·⑦·⑧) 값을 그대로 넣으면 됩니다. 청년등 = 명세서 ④~⑧ 합계, 청년등 외 = ⑩. 앞 세 칸은 비교 기준 연도이고, 과세연도를 바꾸면 칸 이름이 함께 바뀝니다.</p>
       </div>
 
-      <label class="toggle" for="oldToggle">
+      <label class="toggle" for="oldToggle" id="oldToggleWrap">
         <input type="checkbox" id="oldToggle">
         <span class="tx">2026년 구법 기준(계약기간 1년 미만 제외) 인원이 다른가요?
           <small>2026년 신규 증가분은 <b>실제 근무기간 1년 미만 제외</b>(신법)로, 2024·2025년 증가분의 2·3차 판정은 <b>근로계약기간 1년 미만 제외</b>(구법)로 봅니다. 다르면 오른쪽 2026년(구법) 칸을 채워 주세요.</small>
@@ -414,24 +424,48 @@
 
       <div id="creditBaseInfo"></div>
 
+      <details class="fold" id="extraFold">
+        <summary>추가공제 · 감면 중복배제 · 최저한세</summary>
+        <div class="fold-body">
+          <div class="field" style="margin-top:0">
+            <div class="field-lbl">육아휴직 복귀자 추가공제 <span class="hint" id="ccRatePill">1인당 1,300만원</span></div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <input type="number" id="ccCount" min="0" step="1" value="0" inputmode="numeric" style="max-width:110px">
+              <span style="font-size:12.5px;color:#4C5F53">명 복직</span>
+            </div>
+            <p class="note" id="ccRateNote">중소기업 1,300만원 · 중견기업 900만원 (1명·1년)</p>
+            <p class="note">요건: 해당 기업 1년 이상 근무 + 「남녀고용평등법」 §19① 육아휴직을 연속 6개월 이상 사용 + 최대주주·특수관계인 아님. 자녀 1명당 1회입니다. 복직 기한은 현행 2026.12.31.이고, 2026.12.2. 국회 본회의를 통과한 개정안으로 <b>2027.12.31.까지 1년 연장</b>(공포 전)됩니다. 복직일부터 2년 내 근로관계가 끝나면 공제액 상당액을 납부합니다(§29의8⑦).</p>
+          </div>
+          <div id="ccOut"></div>
+          <label class="toggle" for="startupOverlap">
+            <input type="checkbox" id="startupOverlap">
+            <span class="tx">2025.1.1. 이후 창업한 창업중소기업으로, 이 과세연도에 창업감면(§6)을 적용받습니다
+              <small>창업감면을 받는 과세연도에는 통합고용세액공제를 함께 받을 수 없습니다(§127④).</small></span>
+          </label>
+          <div id="limitOut"></div>
+          <p class="note"><b>중소기업 최저한세 7%</b>에 걸려 공제받지 못한 금액은 <b>10년간 이월공제</b>됩니다(§144). 농어촌특별세는 실제 공제받은 세액의 20%이고, 최저한세로 이월된 금액의 농특세는 실제 공제받는 해에 붙습니다.</p>
+        </div>
+      </details>
+
       <details class="fold">
         <summary>적용 단가표 보기</summary>
         <div class="fold-body">
-          <p><b>2026년 신규 증가분 (신법 A+B+C, 1명·1년)</b><br>
+          <p><b>신규 증가분 (신법, 1명·1년)</b> — A(직전 대비)·B(전전 대비)·C(전전전 대비)<br>
            중소·수도권 청년등 700·1,600·1,700만 / 청년등 외 400·900·1,000만<br>
            중소·수도권 밖 청년등 1,000·1,900·2,000만 / 청년등 외 700·1,200·1,300만<br>
            중견 청년등 500·900·900만 / 청년등 외 300·500·500만 · 대기업 청년등 300·500만 / 청년등 외 0원</p>
+          <p><b>적용 범위</b> — 2026년 귀속은 A만(2024.12.31. 이전 개시 과세연도 제외), 2027년은 A+B, 2028년은 A+B+C입니다.</p>
           <p><b>2024·2025년 증가분 (구법, 3년간 같은 금액)</b><br>
            중소·수도권 청년등 1,450만 / 청년등 외 850만 · 중소·수도권 밖 청년등 1,550만 / 청년등 외 950만<br>
            중견 청년등 800만 / 청년등 외 450만 · 대기업 청년등 400만 / 청년등 외 0원</p>
-          <p>청년등 증가 인원은 전체 상시근로자 증가 인원을 한도로 하고, 구법은 중소·중견 3년(대기업 2년) 동안 같은 금액을 공제합니다.</p>
+          <p>청년등 증가 인원은 전체 상시근로자 증가 인원을 한도로 하고, 구법은 중소·중견 3년(대기업 2년) 동안 같은 금액을 공제합니다. 육아휴직 복귀자는 중소 1,300만·중견 900만(대기업 제외)이 추가됩니다.</p>
         </div>
       </details>
     </section>
 
     <!-- ===== 4. 결과 ===== -->
     <section class="card" id="resultCard">
-      <div class="step"><span class="n">4</span> 2026년 최종 세액공제</div>
+      <div class="step"><span class="n">4</span> 최종 세액공제</div>
 
       <div id="companyGuard" hidden></div>
 
@@ -447,7 +481,7 @@
 
       <div id="calcResult" hidden>
         <div class="amount">
-          <div class="amount-lbl" id="amountLbl">2026년 귀속 최종 순 세액공제액</div>
+          <div class="amount-lbl" id="amountLbl">년 귀속 최종 순 세액공제액</div>
           <div class="amount-big" id="finalNet">0원</div>
           <div class="amount-sub">
             <div><span>공제 합계 (+)</span><b id="sumPlus">0원</b></div>
@@ -516,12 +550,15 @@
     <section class="card">
       <div class="card-h" style="font-size:15px;font-weight:800;color:var(--forest);margin-bottom:10px">꼭 확인하세요 · 실무 체크포인트</div>
       <ul class="checks">
-        <li><b>2026년 증가분은 새 제도</b> — 직전(2025)·전전(2024) 대비 증가분에 A·B 단가를 적용합니다. 2026년에는 전전전(2023) 비교가 없습니다(2024.12.31. 이전 개시 과세연도 제외).</li>
+        <li><b>2026년 귀속은 A만</b> — 2024.12.31. 이전에 개시한 과세연도는 비교 대상에서 제외됩니다(법 §29의8 ①, 부칙 §34). 12월 결산 법인의 2026년 귀속은 <b>직전(2025년) 대비 증가분 A만</b> 적용하고, B(전전 대비)는 2027년 귀속, C(전전전 대비)는 2028년 귀속부터 더합니다.</li>
         <li><b>2024·2025년 증가분은 종전 규정</b> — 3년(대기업 2년) 동안 같은 금액을 공제하고, 최초 공제연도보다 인원이 줄면 그 해부터 공제가 멈추고 이미 받은 세액을 납부합니다(경과조치, 법률 제21223호 부칙 §34).</li>
         <li><b>감소 판정 기준은 '최초 공제연도'</b> — 2025년 증가분은 2025년 인원과, 2024년 증가분은 2024년 인원과 비교합니다. 전년 대비가 아닙니다.</li>
-        <li><b>상시근로자 수 계산방식</b> — 2025년을 1차년도로 하는 2025년 귀속분부터 개정(B) 방식, 2025년을 2·3차년도로 하는 분은 종전(A) 방식을 씁니다. 두 서류의 2025년 인원이 0.01명 정도 다를 수 있어요.</li>
-        <li><b>농어촌특별세 20%</b> — 통합고용세액공제 세액의 20%는 농특세로 과세됩니다.</li>
-        <li><b>최저한세 &amp; 10년 이월</b> — 중소기업 최저한세(7%)에 걸린 미공제분은 10년간 이월공제할 수 있습니다.</li>
+        <li><b>상시근로자 수 계산방식</b> — 2026년 신규 증가분은 실제 근무기간 1년 미만 제외(신법), 2·3차 판정은 근로계약기간 1년 미만 제외(구법)입니다. 두 서류의 2025년 인원이 0.01명 정도 다를 수 있어요.</li>
+        <li><b>육아휴직 복귀자 추가공제</b> — 중소 1,300만·중견 900만(대기업 제외). 복직 기한은 현행 2026.12.31.에서 2026.12.2. 본회의 통과 개정안으로 <b>2027.12.31.까지 1년 연장</b>(공포 전)됩니다. 복직일부터 <b>2년 내 근로관계가 끝나면 공제액 상당액을 납부</b>합니다(§29의8⑦).</li>
+        <li><b>2027년 귀속분부터 대기업 제외</b> — 2026.12.2. 국회 본회의를 통과한 개정안(공포 전)은 2027.1.1. 이후 시작하는 과세연도가 최초 공제연도인 경우 대기업을 공제 대상에서 제외합니다.</li>
+        <li><b>중복배제(§127④)</b> — 2025.1.1. 이후 창업한 창업중소기업이 창업감면(§6)을 받는 과세연도에는 통합고용세액공제를 함께 받을 수 없습니다. 중소기업 특별세액감면(§7)은 병행할 수 있습니다.</li>
+        <li><b>최저한세 &amp; 10년 이월</b> — 중소기업 최저한세(7%)에 걸린 미공제분은 10년간 이월공제되고, 이월분의 농특세는 실제 공제받는 해에 붙습니다.</li>
+        <li><b>농어촌특별세 20%</b> — 통합고용세액공제(육아휴직 복귀자 추가공제 포함) 세액의 20%는 농특세로 과세됩니다. 창업감면은 농특세 비과세라 실효액(80%) 기준으로 비교하세요.</li>
       </ul>
     </section>
   </main>
@@ -533,13 +570,13 @@
       <a href="#" id="shareBtn">이 계산기 공유하기</a>
     </div>
     <div class="disclaimer">
-      2026년 귀속(2026.1.1. 이후 개시 과세연도) 기준입니다. 조세특례제한법 제29조의8(2025.12.23. 개정) 및 같은 법 부칙 제34조 경과조치, 시행령 제26조의8의 단가표·산식을 사용합니다.<br>
+      2026·2027·2028년 귀속(2026.1.1. 이후 개시 과세연도) 기준입니다. 조세특례제한법 제29조의8(2025.12.23. 개정) 및 같은 법 부칙 제34조 경과조치, 시행령 제26조의8의 단가표·산식을 사용하며, 2026.12.2. 국회 본회의를 통과한 개정안(복직 기한 1년 연장·2027년 귀속분부터 대기업 제외)은 공포 전이라 반영 표시와 함께 안내합니다.<br>
       명세서·계산서 PDF는 이용자의 브라우저 안에서만 해석되며, 어떤 서버로도 전송·저장되지 않습니다.
     </div>
     <div class="liability">
       <div class="liability-head">※ 유의사항 및 면책 안내</div>
       <p>본 계산기는 <b>참고용 시뮬레이션</b>이며, 실제 신고·공제·사후관리 여부는 반드시 <b>세무대리인 등 전문가와 상담</b>하시기 바랍니다. 계산 결과 활용에 대한 책임은 <b>이용자 본인</b>에게 있습니다.</p>
-      <p>상시근로자 수 산정, 청년등 판정, 최소고용증가인원 요건, 감소 추징 한도, 중복배제·최저한세 등은 개별 사업장의 사실관계에 따라 달라질 수 있습니다.</p>
+      <p>상시근로자 수 산정, 청년등 판정, 최소고용증가인원 요건, 감소 추징 한도, 육아휴직 복귀자 요건, 중복배제·최저한세 등은 개별 사업장의 사실관계와 법 개정 공포 여부에 따라 달라질 수 있습니다.</p>
     </div>
     <p class="copy">만든 사람 <b>@tax_save_ai</b></p>
   </footer>
@@ -551,9 +588,9 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "2026 통합고용증대세액공제 계산기",
+  "name": "통합고용증대세액공제 계산기",
   "url": "https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/",
-  "description": "2026년 상시근로자 명세서와 2025년 공제세액계산서 PDF를 읽어 2026년 신규 공제와 2024·2025년 증가분의 2·3차 공제·추징을 계산합니다. PDF는 브라우저에서만 처리됩니다.",
+  "description": "과세연도별 신규 공제(2026 A만·2027 A+B·2028 A+B+C)와 2024·2025년 증가분의 2·3차 공제·추징, 육아휴직 복귀자 추가공제를 계산합니다. PDF는 브라우저에서만 처리됩니다.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
@@ -561,8 +598,8 @@
   "author": { "@type": "Person", "name": "@tax_save_ai" }
 }
 </script>
-<script src="parser.js?v=20261210f"></script>
-<script src="calc.js?v=20261210f"></script>
-<script src="app.js?v=20261210f"></script>
+<script src="parser.js?v=20261211a"></script>
+<script src="calc.js?v=20261211a"></script>
+<script src="app.js?v=20261211a"></script>
 </body>
 </html>
