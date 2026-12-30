@@ -54,6 +54,8 @@
     --c-p: #3182F6; /* 연금 비율 막대 */
     --c-h: #E8590C; /* 고향사랑 비율 막대 */
     --c-b: #D6336C; /* 출산 비율 막대 */
+    --c-m: #7C3AED; /* v2.3 · 혼인세액공제 비율 막대 */
+    --c-g: #0E8F6E; /* v2.3 · 국민성장집합증권저축 비율 막대 */
     --res-bg:
       radial-gradient(260px 160px at 100% 0%, rgba(255, 255, 255, .10), transparent 70%),
       radial-gradient(220px 170px at 0% 100%, rgba(240, 80, 154, .24), transparent 70%),
@@ -102,6 +104,8 @@
       --c-p: #4C94FF;
       --c-h: #FFA57A;
       --c-b: #FF8FB8;
+      --c-m: #B79CFF; /* v2.3 · 혼인 비율 막대 (다크) */
+      --c-g: #4CD3AE; /* v2.3 · 국민성장 비율 막대 (다크) */
       --res-bg:
         radial-gradient(260px 160px at 100% 0%, rgba(255, 255, 255, .08), transparent 70%),
         radial-gradient(220px 170px at 0% 100%, rgba(240, 80, 154, .20), transparent 70%),
@@ -325,6 +329,9 @@
   .breakdown li .sw-p { background: var(--c-p); }
   .breakdown li .sw-h { background: var(--c-h); }
   .breakdown li .sw-b { background: var(--c-b); }
+  .breakdown li .sw-m { background: var(--c-m); }
+  .breakdown li .sw-g { background: var(--c-g); }
+  .breakdown li[hidden] { display: none; } /* v2.3 · 0원인 새 항목 줄은 숨겨 기존 결과 카드를 그대로 유지 */
   .breakdown li b { font-size: 14px; font-weight: 800; color: var(--blue-deep); letter-spacing: -0.01em; white-space: nowrap; }
   .breakdown li.zero { opacity: .55; }
   .result-note { position: relative; font-size: 12px; line-height: 1.5; font-weight: 600; color: #FFFFFF; margin-top: 8px; }
@@ -339,6 +346,8 @@
   .stack .s-p { background: var(--c-p); }
   .stack .s-h { background: var(--c-h); }
   .stack .s-b { background: var(--c-b); }
+  .stack .s-m { background: var(--c-m); }
+  .stack .s-g { background: var(--c-g); }
 
   .field { padding: 16px 0 4px; }
   .field + .field { border-top: 1px dashed var(--line-2); margin-top: 14px; }
@@ -414,6 +423,29 @@
   .step-btn:active { transform: scale(.92); }
   .step-btn:disabled { opacity: .35; box-shadow: none; color: var(--muted); }
   .step-num { min-width: 26px; text-align: center; font-size: 18px; font-weight: 800; }
+
+  /* v2.3 · 혼인세액공제 토글 (체크리스트 체크박스와 같은 모양) */
+  .toggle {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card-soft); border: 1px solid var(--line);
+    border-radius: var(--radius-s); padding: 11px 13px;
+    min-height: 54px; cursor: pointer; font-size: 14px; line-height: 1.5;
+    margin-top: 6px;
+  }
+  .toggle input {
+    -webkit-appearance: none; appearance: none;
+    width: 28px; height: 28px; flex: 0 0 28px; margin: 0;
+    border-radius: 10px; border: 2px solid #C9D3E0; background: var(--card);
+    display: inline-grid; place-content: center; cursor: pointer;
+  }
+  .toggle input::after {
+    content: "✓"; font-size: 18px; font-weight: 900; color: #fff;
+    transform: scale(0); transition: transform .12s ease;
+  }
+  .toggle input:checked { background: var(--blue); border-color: var(--blue); }
+  .toggle input:checked::after { transform: scale(1); }
+  .toggle:has(input:checked) { background: var(--blue-soft); border-color: rgba(49, 130, 246, .25); }
+  .toggle b { font-weight: 800; }
 
   .mini-total {
     position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 30;
@@ -749,6 +781,9 @@
           <li id="bd-pension-row"><span class="k"><span class="sw sw-p" aria-hidden="true"></span>🏦 연금저축·IRP</span><b id="bd-pension">990,000원</b></li>
           <li id="bd-hometown-row"><span class="k"><span class="sw sw-h" aria-hidden="true"></span>🏡 고향사랑기부금</span><b id="bd-hometown">143,999원</b></li>
           <li id="bd-birth-row"><span class="k"><span class="sw sw-b" aria-hidden="true"></span>👶 출산·입양</span><b id="bd-birth">300,000원</b></li>
+          <!-- v2.3 · 혼인세액공제·국민성장집합증권저축 — 0원일 땐 숨겨서 기존 결과 카드·첫 화면을 그대로 유지 -->
+          <li id="bd-marriage-row" hidden><span class="k"><span class="sw sw-m" aria-hidden="true"></span>💍 혼인세액공제</span><b id="bd-marriage">0원</b></li>
+          <li id="bd-growth-row" hidden><span class="k"><span class="sw sw-g" aria-hidden="true"></span>📈 국민성장저축</span><b id="bd-growth">0원</b></li>
         </ul>
         <p class="result-note" id="result-note">총급여 4,800만 원 · 연금 공제율 16.5% 적용 중이에요.</p>
       </div>
@@ -757,6 +792,9 @@
         <span class="s-p" id="st-p" style="width:69%"></span>
         <span class="s-h" id="st-h" style="width:10%"></span>
         <span class="s-b" id="st-b" style="width:21%"></span>
+        <!-- v2.3 · 혼인·국민성장 막대는 0원이면 width 0% -->
+        <span class="s-m" id="st-m" style="width:0%"></span>
+        <span class="s-g" id="st-g" style="width:0%"></span>
       </div>
 
       <!-- 1. 총급여 -->
@@ -866,6 +904,45 @@
           </div>
         </div>
         <p class="hint">소득세법 §59조의2③ — 낼 세금보다 공제가 크면 남는 금액은 환급되지 않아요.</p>
+      </div>
+
+      <!-- 5. 혼인세액공제 (v2.3 · 조특법 §92, 2026-12-31 이전 혼인신고분까지 · 생애 1회) -->
+      <div class="field" id="field-marriage">
+        <div class="field-head">
+          <div class="ft">
+            <span class="field-title">💍 혼인세액공제</span>
+            <span class="badge-ok" title="근거: 조세특례제한법 §92 · 지방세특례제한법 §167조의2①">✓ 2026.12.30 공식 확인</span>
+          </div>
+          <output class="field-val" id="marriage-out">0원</output>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="marriage">
+          <span><b>올해 혼인신고 (2026-12-31 마감 · 생애 1회)</b></span>
+        </label>
+        <p class="hint" id="marriage-hint">체크하면 <b class="c-blue">55만 원</b> 세액공제(소득세 50만 + 개인지방소득세 5만, 지특법 §167조의2①) — <b>2026-12-31 혼인신고분 마지막(2027년부터 일몰) · 부부 각자 50만 원, 생애 1회</b>. 연말정산 때 혼인관계증명서를 내면 돼요. 낼 세금보다 크면 남는 금액은 환급되지 않아요.</p>
+      </div>
+
+      <!-- 6. 국민성장집합증권저축 (v2.3 · 조특법 §91의28②, 2026-05-12 이후 가입분) -->
+      <div class="field" id="field-growth">
+        <div class="field-head">
+          <div class="ft">
+            <label class="field-title" for="growth">📈 국민성장집합증권저축</label>
+            <span class="badge-ok" title="근거: 조세특례제한법 §91의28② (2026.5.12. 이후 가입분)">✓ 2026.12.30 공식 확인</span>
+          </div>
+          <output class="field-val" id="growth-out" for="growth">0원</output>
+        </div>
+        <input type="range" id="growth" min="0" max="20000" step="100" value="0" aria-describedby="growth-hint growth-live growth-est-note">
+        <div class="chips" role="group" aria-label="국민성장집합증권저축 투자액 빠른 선택">
+          <button type="button" class="chip" data-growth="0">0원</button>
+          <button type="button" class="chip" data-growth="1000">1,000만</button>
+          <button type="button" class="chip" data-growth="3000">3,000만</button>
+          <button type="button" class="chip" data-growth="5000">5,000만</button>
+          <button type="button" class="chip" data-growth="7000">7,000만</button>
+          <button type="button" class="chip" data-growth="20000">2억</button>
+        </div>
+        <p class="hint" id="growth-hint">2026-05-12 이후 가입분 · 3년 내 환매 시 환매액 14% 추징 주의 — 3천만 원까지 <b class="c-blue">40%</b> · 3~5천만 원 20% · 5~7천만 원 10% · 최대 <b>1,800만 원</b> 소득공제 (1인당 투자한도 2억 원 · 소득공제 종합한도 연 2,500만 원 대상).</p>
+        <p class="hint live" id="growth-live" hidden></p>
+        <p class="hint" id="growth-est-note">※ 예상 절세액은 총급여에서 근로소득공제·4대보험료·본인 기본공제만 뺀 간이 과세표준에 소득세법 §55 기본세율(지방소득세 10% 포함)을 적용한 추정치예요. 다른 소득·세액공제에 따라 실제 절감액은 달라질 수 있어요.</p>
       </div>
 
       <div class="mini-total" aria-hidden="true">
@@ -1081,11 +1158,33 @@
   var HOMETOWN = { cap: 20000000, band1: 100000, band2: 100000, band2Rate: 0.40, band3Rate: 0.15, giftRate: 0.30, local: 0.10 };
   var BIRTH = { first: 300000, second: 500000, third: 700000 };
   var MAX_BIRTH_EACH = 5;
+  // v2.3 · 혼인세액공제 (조특법 §92 — 2026-12-31 이전 혼인신고분, 생애 1회, 종합소득산출세액 50만 원)
+  //   + 지방세특례제한법 §167조의2① — 소득세 세액공제액의 10%(5만 원)를 개인지방소득세에서도 공제 → 합계 55만 원
+  var MARRIAGE = { incomeTax: 500000, local: 0.10 };
+  // v2.3 · 국민참여형 국민성장집합증권저축 소득공제 (조특법 §91의28② — 2026.5.12. 이후 가입분)
+  //   mini-apps/tax-save-year-end-public/calc.js 의 growthFundDeduction() 그대로
+  var GROWTH = { maxInvest: 200000000, maxDeduction: 18000000 };
+  // v2.3 · 국민성장저축 예상 절세액 추정용 — calc.js의 소득세법 §55 기본세율·근로소득공제(§47)·4대보험 개략치 그대로
+  var TAX_RULES = {
+    brackets: [
+      { upTo: 14000000, rate: 0.06, progressive: 0 },
+      { upTo: 50000000, rate: 0.15, progressive: 1260000 },
+      { upTo: 88000000, rate: 0.24, progressive: 5760000 },
+      { upTo: 150000000, rate: 0.35, progressive: 15440000 },
+      { upTo: 300000000, rate: 0.38, progressive: 19940000 },
+      { upTo: 500000000, rate: 0.40, progressive: 25940000 },
+      { upTo: 1000000000, rate: 0.42, progressive: 35940000 },
+      { upTo: Infinity, rate: 0.45, progressive: 65940000 }
+    ],
+    local: 0.10, basicPerHead: 1500000,
+    npsRate: 0.0475, npsMonthlyCap: 6590000,
+    healthRate: 0.03595, ltcRatio: 9448 / 71900, employmentRate: 0.009
+  };
 
-  var state = { salaryMan: 4800, pensionMan: 400, irpMan: 200, hometownMan: 20, birth: { first: 1, second: 0, third: 0 } };
+  var state = { salaryMan: 4800, pensionMan: 400, irpMan: 200, hometownMan: 20, birth: { first: 1, second: 0, third: 0 }, marriage: false, growthMan: 0 };
 
   var $ = function (id) { return document.getElementById(id); };
-  var salaryEl = $('salary'), pensionEl = $('pension'), irpEl = $('irp'), hometownEl = $('hometown');
+  var salaryEl = $('salary'), pensionEl = $('pension'), irpEl = $('irp'), hometownEl = $('hometown'), growthEl = $('growth'), marriageEl = $('marriage');
 
   function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
   function wonText(n) { return won(n) + '원'; }
@@ -1133,6 +1232,61 @@
     return b.first * BIRTH.first + b.second * BIRTH.second + b.third * BIRTH.third;
   }
 
+  // v2.3 · 혼인세액공제 — 소득세 50만 원 + 개인지방소득세 5만 원 = 55만 원 (체크 시, 생애 1회)
+  function calcMarriage() {
+    if (!state.marriage) return 0;
+    return MARRIAGE.incomeTax + Math.round(MARRIAGE.incomeTax * MARRIAGE.local);
+  }
+
+  /* v2.3 · 국민성장집합증권저축 — 소득공제액과 예상 절세액 (calc.js의 growthFundDeduction·세율 로직 그대로) */
+  function growthFundDeduction(amount) {
+    amount = Math.max(0, Math.min(amount, GROWTH.maxInvest));
+    var d;
+    if (amount <= 30000000) d = amount * 0.40;
+    else if (amount <= 50000000) d = 12000000 + (amount - 30000000) * 0.20;
+    else if (amount <= 70000000) d = 16000000 + (amount - 50000000) * 0.10;
+    else d = GROWTH.maxDeduction;
+    return Math.min(Math.round(d), GROWTH.maxDeduction);
+  }
+  function earnedIncomeDeduction(salary) {
+    var d;
+    if (salary <= 5000000) d = salary * 0.70;
+    else if (salary <= 15000000) d = 3500000 + (salary - 5000000) * 0.40;
+    else if (salary <= 45000000) d = 7500000 + (salary - 15000000) * 0.15;
+    else if (salary <= 100000000) d = 12000000 + (salary - 45000000) * 0.05;
+    else d = 14750000 + (salary - 100000000) * 0.02;
+    d = Math.min(d, 20000000);
+    return Math.round(Math.min(d, salary));
+  }
+  function socialInsurance(salary) {
+    var nps = Math.round(Math.min(salary, TAX_RULES.npsMonthlyCap * 12) * TAX_RULES.npsRate);
+    var health = Math.round(salary * TAX_RULES.healthRate);
+    var ltc = Math.round(health * TAX_RULES.ltcRatio);
+    var employment = Math.round(salary * TAX_RULES.employmentRate);
+    return nps + health + ltc + employment;
+  }
+  function incomeTax(taxBase) {
+    var t = Math.max(0, taxBase);
+    for (var i = 0; i < TAX_RULES.brackets.length; i++) {
+      var b = TAX_RULES.brackets[i];
+      if (t <= b.upTo) return Math.max(0, Math.round(t * b.rate - b.progressive));
+    }
+    return 0;
+  }
+  // 총급여에서 근로소득공제·4대보험료(근로자)·본인 기본공제만 뺀 간이 과세표준
+  function estimatedTaxBase(salary) {
+    return Math.max(0, salary - earnedIncomeDeduction(salary) - socialInsurance(salary) - TAX_RULES.basicPerHead);
+  }
+  function calcGrowth() {
+    var amount = Math.max(0, Math.min(state.growthMan * 10000, GROWTH.maxInvest));
+    var deduction = growthFundDeduction(amount);
+    var taxBase = estimatedTaxBase(state.salaryMan * 10000);
+    var before = incomeTax(taxBase);
+    var after = incomeTax(Math.max(0, taxBase - deduction));
+    var saving = deduction > 0 ? Math.round((before - after) * (1 + TAX_RULES.local)) : 0;
+    return { amount: amount, deduction: deduction, saving: saving, taxBase: taxBase };
+  }
+
   /* ─────────── 슬라이더 트랙 채움 ─────────── */
   function paintRange(el) {
     var min = Number(el.min), max = Number(el.max), val = Number(el.value);
@@ -1141,30 +1295,39 @@
   }
 
   /* ─────────── 결과 내역 비율 막대 (시각 전용) ─────────── */
-  function paintStack(p, h, b, total) {
-    var sp = $('st-p'), sh = $('st-h'), sb = $('st-b');
-    if (!sp || !sh || !sb) return;
-    if (total <= 0) { sp.style.width = '0%'; sh.style.width = '0%'; sb.style.width = '0%'; return; }
+  function paintStack(p, h, b, m, g, total) {
+    var sp = $('st-p'), sh = $('st-h'), sb = $('st-b'), sm = $('st-m'), sg = $('st-g');
+    if (!sp || !sh || !sb || !sm || !sg) return;
+    if (total <= 0) {
+      [sp, sh, sb, sm, sg].forEach(function (el) { el.style.width = '0%'; });
+      return;
+    }
     sp.style.width = (p / total * 100).toFixed(2) + '%';
     sh.style.width = (h / total * 100).toFixed(2) + '%';
     sb.style.width = (b / total * 100).toFixed(2) + '%';
+    sm.style.width = (m / total * 100).toFixed(2) + '%';
+    sg.style.width = (g / total * 100).toFixed(2) + '%';
   }
 
   /* ─────────── 렌더 ─────────── */
   var lastTotal = -1;
   function render() {
-    var p = calcPension(), h = calcHometown(), b = calcBirth();
-    var total = p.credit + h.credit + b;
+    var p = calcPension(), h = calcHometown(), b = calcBirth(), m = calcMarriage(), g = calcGrowth();
+    var total = p.credit + h.credit + b + m + g.saving;
 
     $('total').textContent = won(total);
     $('mini-total').textContent = wonText(total);
     $('bd-pension').textContent = wonText(p.credit);
     $('bd-hometown').textContent = wonText(h.credit);
     $('bd-birth').textContent = wonText(b);
+    $('bd-marriage').textContent = wonText(m);
+    $('bd-growth').textContent = wonText(g.saving);
     $('bd-pension-row').classList.toggle('zero', p.credit === 0);
     $('bd-hometown-row').classList.toggle('zero', h.credit === 0);
     $('bd-birth-row').classList.toggle('zero', b === 0);
-    paintStack(p.credit, h.credit, b, total);
+    $('bd-marriage-row').hidden = m === 0;
+    $('bd-growth-row').hidden = g.amount === 0;
+    paintStack(p.credit, h.credit, b, m, g.saving, total);
 
     var rn = $('result-num');
     if (lastTotal !== -1 && total !== lastTotal) {
@@ -1221,11 +1384,30 @@
     $('birth-second').textContent = state.birth.second;
     $('birth-third').textContent = state.birth.third;
 
+    $('marriage-out').textContent = (m === 0 ? '0원' : manText(m / 10000));
+    marriageEl.checked = state.marriage;
+
+    $('growth-out').textContent = manText(state.growthMan);
+    paintRange(growthEl);
+    var gl = $('growth-live');
+    var gMsg;
+    if (g.amount === 0) {
+      gMsg = '💡 3,000만 원까지 40% 소득공제 — 투자액을 넣으면 예상 절세액이 바로 계산돼요.';
+    } else {
+      gMsg = '📈 투자 ' + manText(g.amount / 10000) + ' → 소득공제 ' + manText(g.deduction / 10000) +
+        ' · 예상 절세 ' + wonText(g.saving) + ' (지방소득세 포함)';
+    }
+    gl.textContent = gMsg;
+    gl.hidden = false;
+
     Array.prototype.forEach.call(document.querySelectorAll('.chip[data-salary]'), function (c) {
       c.classList.toggle('on', Number(c.getAttribute('data-salary')) === state.salaryMan);
     });
     Array.prototype.forEach.call(document.querySelectorAll('.chip[data-hometown]'), function (c) {
       c.classList.toggle('on', Number(c.getAttribute('data-hometown')) === state.hometownMan);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-growth]'), function (c) {
+      c.classList.toggle('on', Number(c.getAttribute('data-growth')) === state.growthMan);
     });
     $('btn-pension-600').classList.toggle('on', state.pensionMan === 600 && state.irpMan === 0);
     $('btn-pension-full').classList.toggle('on', state.pensionMan === 600 && state.irpMan === 300);
@@ -1261,6 +1443,13 @@
       state.birth[k] = Math.max(0, Math.min(MAX_BIRTH_EACH, v));
       render();
     });
+  });
+
+  // v2.3 · 혼인세액공제 토글 · 국민성장집합증권저축 슬라이더/칩
+  marriageEl.addEventListener('change', function () { state.marriage = marriageEl.checked; render(); });
+  growthEl.addEventListener('input', function () { state.growthMan = Number(growthEl.value); render(); });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-growth]'), function (c) {
+    c.addEventListener('click', function () { growthEl.value = c.getAttribute('data-growth'); state.growthMan = Number(growthEl.value); render(); });
   });
 
   /* ─────────── 체크리스트 저장 + 진행도 ─────────── */
