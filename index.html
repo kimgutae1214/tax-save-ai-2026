@@ -1,894 +1,1436 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2026 연말정산 미리보기 계산기 | 카드·연금으로 돌려받는 돈</title>
-<meta name="description" content="2026년 귀속 연말정산, 내 카드 사용액으로 얼마를 돌려받는지 30초 만에 확인하세요. 신용카드·체크카드·전통시장·대중교통 공제 계산과 12월 카드 전략, 연금저축·IRP·고향사랑기부금 세액공제까지 한 번에.">
-<meta name="theme-color" content="#1B3B2B">
-<meta property="og:title" content="2026 연말정산 미리보기 계산기">
-<meta property="og:description" content="홈택스 1~9월 사용액으로 내 세금 절감액과 12월 카드 전략을 30초 만에 확인하세요.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF3F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171922" media="(prefers-color-scheme: dark)">
+<title>2026 연말정산 간이 절세 계산기 · 무료 공개 도구 허브</title>
+<meta name="description" content="연금저축·IRP, 고향사랑기부금, 출산·입양 세액공제를 슬라이더로 3초 만에 계산해 보는 2026년 귀속 간이 절세 계산기와 무료 공개 도구·SNS 채널 모음. 기준일 2026.12.29.">
+<meta property="og:title" content="2026 연말정산 간이 절세 계산기">
+<meta property="og:description" content="연금저축·IRP, 고향사랑기부금, 출산·입양 세액공제를 슬라이더로 3초 만에! 기준일 2026.12.29">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kimgutae1214.github.io/tax-save-ai-2026/">
-<meta property="og:image" content="https://kimgutae1214.github.io/tax-save-ai-2026/og-cover.png">
+<link rel="canonical" href="https://kimgutae1214.github.io/tax-save-ai-2026/">
+<meta property="og:image" content="https://kimgutae1214.github.io/tax-save-ai-2026/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2026 연말정산 간이 절세 계산기 결과 화면 — 내 예상 절세액 1,433,999원">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://kimgutae1214.github.io/tax-save-ai-2026/og-cover.png">
-<meta name="robots" content="index,follow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231B3B2B'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23D99B26' font-family='sans-serif'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<meta name="twitter:image" content="https://kimgutae1214.github.io/tax-save-ai-2026/og-image.png">
 <style>
-  :root{
-    --cream:#FAF6EC;
-    --cream-deep:#F2EAD8;
-    --paper:#FFFDF8;
-    --forest:#1B3B2B;
-    --forest-soft:#2C5340;
-    --gold:#D99B26;
-    --gold-soft:#F0C46A;
-    --ink:#243B31;
-    --muted:#6C7A70;
-    --line:rgba(27,59,43,.10);
-    --line-strong:rgba(27,59,43,.18);
+  :root {
+    --bg-solid: #FFF6EE;
+    --bg1: #FFE3EE;
+    --bg2: #FFF1DA;
+    --bg3: #DDEEFF;
+    --dot: rgba(90, 110, 145, .16);
+    --card: #FFFFFF;
+    --card-soft: #F7F9FC;
+    --ink: #191F28;
+    --muted: #5A6573;
+    --faint: #66717F; /* v2.2 대비 보정: 흰 카드 위 4.7:1 · 흰 배경 4.96:1 */
+    --line: rgba(25, 31, 40, .08);
+    --line-2: rgba(25, 31, 40, .13);
+    --blue: #3182F6;
+    --blue-deep: #1B64DA;
+    --blue-soft: #E7F1FF;
+    --blue-tint: #F1F7FF;
+    --mint: #097A60; /* v2.2 대비 보정: 흰 배경 5.3:1 · 민트 배지 위 4.7:1 */
+    --mint-soft: #E1F7EF;
+    --pink: #B02868; /* v2.2 대비 보정: 핑크 배지 위 5.4:1 */
+    --pink-soft: #FFE7F1;
+    --peach: #A8431A; /* v2.2 대비 보정: 피치 배지 위 5.2:1 */
+    --peach-soft: #FFEADF;
+    --amber: #855800;
+    --amber-soft: #FFF0C7;
+    /* v2.2 · 활성 탭·하단 미니 바·켜진 칩 (흰 글씨 대비 5.4:1) */
+    --accent-bg: #1B64DA;
+    --accent-ink: #FFFFFF;
+    /* v2.2 · 결과 카드 그라데이션 + 흰 큰 숫자 (모든 정지점 흰 글씨 대비 6.1:1 이상) */
+    --num-ink: #FFFFFF;
+    --num-flash: #FFE08A; /* 숫자가 바뀌는 순간 노랑 → 흰색 250ms */
+    --c-p: #3182F6; /* 연금 비율 막대 */
+    --c-h: #E8590C; /* 고향사랑 비율 막대 */
+    --c-b: #D6336C; /* 출산 비율 막대 */
+    --res-bg:
+      radial-gradient(260px 160px at 100% 0%, rgba(255, 255, 255, .10), transparent 70%),
+      radial-gradient(220px 170px at 0% 100%, rgba(240, 80, 154, .24), transparent 70%),
+      linear-gradient(140deg, #3F4FE3 0%, #5B3FE0 55%, #7A2FCC 100%);
+    --res-shadow: 0 16px 34px rgba(52, 46, 150, .28), 0 2px 6px rgba(52, 46, 150, .12);
+    --hl: rgba(255, 224, 102, .85);
+    --track: #E6EBF2;
+    --shadow: 0 14px 34px rgba(70, 92, 128, .11), 0 2px 6px rgba(70, 92, 128, .05);
+    --shadow-soft: 0 6px 18px rgba(70, 92, 128, .08);
+    --radius: 24px;
+    --radius-s: 16px;
+    --toast-bg: #191F28;
+    --toast-ink: #FFFFFF;
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
-  body{
-    background:
-      radial-gradient(1200px 600px at 50% -10%, #FFFCF2 0%, rgba(255,252,242,0) 60%),
-      var(--cream);
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-    font-size:16px;line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-    padding-bottom:40px;
-  }
-  .wrap{max-width:520px;margin:0 auto;padding:0 18px}
-  .num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-
-  /* ── 헤더 ── */
-  header.hero{padding:34px 0 18px;text-align:left}
-  .brand{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--forest);letter-spacing:.02em}
-  .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
-  h1{
-    margin:14px 0 8px;font-size:29px;line-height:1.28;letter-spacing:-.03em;
-    font-weight:800;color:var(--forest);
-  }
-  h1 em{font-style:normal;position:relative;white-space:nowrap}
-  h1 em::after{
-    content:"";position:absolute;left:0;right:0;bottom:2px;height:9px;
-    background:rgba(217,155,38,.28);border-radius:3px;z-index:-1;
-  }
-  .hero p{margin:0;color:var(--muted);font-size:14.5px}
-  .hero .stamp{
-    display:inline-flex;align-items:center;gap:6px;margin-top:16px;
-    padding:6px 11px;border-radius:999px;background:rgba(27,59,43,.06);
-    color:var(--forest);font-size:12px;font-weight:700;
-  }
-
-  /* ── 안내 배너 ── */
-  .notice{
-    margin:6px 0 18px;padding:15px 16px;border-radius:16px;
-    background:linear-gradient(135deg,#FFF8E6,#FFFDF6);
-    border:1px solid rgba(217,155,38,.34);
-    font-size:13.5px;color:#5C4A1E;display:flex;gap:10px;align-items:flex-start;
-  }
-  .notice .ico{flex:none;font-size:16px;line-height:1.4}
-  .notice b{color:#8A5F0B}
-  .ghost{
-    display:inline-block;margin-top:8px;padding:0;border:0;background:none;cursor:pointer;
-    font-family:inherit;font-size:12.5px;font-weight:800;color:#8A5F0B;
-    text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;
-  }
-  .ghost:active{opacity:.6}
-
-  /* ── 카드 ── */
-  .card{
-    background:var(--paper);border:1px solid var(--line);border-radius:20px;
-    padding:20px 18px;margin-bottom:14px;
-    box-shadow:0 10px 26px rgba(27,59,43,.045);
-  }
-  .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
-  .sec-no{
-    flex:none;width:26px;height:26px;border-radius:9px;background:var(--forest);
-    color:var(--gold-soft);font-size:12.5px;font-weight:800;
-    display:flex;align-items:center;justify-content:center;letter-spacing:.02em;
-  }
-  .sec-title{font-size:16.5px;font-weight:800;color:var(--forest);letter-spacing:-.02em}
-  .sec-desc{margin:2px 0 16px 36px;font-size:12.8px;color:var(--muted)}
-
-  /* ── 입력 ── */
-  .field{margin-bottom:14px}
-  .field:last-child{margin-bottom:0}
-  .field label{display:block;font-size:13.5px;font-weight:700;color:var(--forest);margin-bottom:7px}
-  .field .hint{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
-  .input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .input-box{
-    flex:1 1 135px;min-width:0;display:flex;align-items:center;gap:6px;
-    background:#FFF;border:1.5px solid var(--line-strong);border-radius:13px;
-    padding:0 12px;transition:border-color .15s, box-shadow .15s;
-  }
-  .input-box:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,155,38,.16)}
-  .input-box input{
-    flex:1;min-width:0;border:0;outline:0;background:transparent;
-    font-size:17px;font-weight:700;color:var(--forest);
-    padding:12px 0;text-align:right;font-variant-numeric:tabular-nums;
-  }
-  .input-box input::placeholder{color:#C2C9C3;font-weight:600}
-  .input-box .unit{font-size:13px;font-weight:700;color:var(--muted);flex:none}
-  .chips{display:flex;gap:5px;flex:none;margin-left:auto}
-  .chip{
-    border:1px solid var(--line-strong);background:#FFF;color:var(--forest);
-    font-size:11.5px;font-weight:700;border-radius:9px;padding:8px 9px;cursor:pointer;
-    line-height:1;white-space:nowrap;transition:background .12s, transform .12s;
-  }
-  .chip:active{transform:scale(.96);background:var(--cream-deep)}
-  .conv{margin-top:6px;font-size:12px;color:var(--muted);text-align:right;min-height:17px}
-
-  /* ── 자녀 수 세그먼트 ── */
-  .seg{display:flex;gap:7px}
-  .seg button{
-    flex:1;padding:11px 4px;border-radius:12px;border:1.5px solid var(--line-strong);
-    background:#FFF;color:var(--forest-soft);font-size:13.5px;font-weight:700;cursor:pointer;
-    font-family:inherit;transition:all .13s;
-  }
-  .seg button[aria-pressed="true"]{
-    background:var(--forest);border-color:var(--forest);color:#FFF;box-shadow:0 6px 14px rgba(27,59,43,.16);
-  }
-  .check{
-    display:flex;align-items:center;gap:9px;padding:11px 13px;border-radius:12px;
-    border:1.5px solid var(--line-strong);background:#FFF;cursor:pointer;font-size:13.5px;
-    font-weight:700;color:var(--forest-soft);
-  }
-  .check input{appearance:none;width:19px;height:19px;border-radius:6px;border:1.5px solid var(--line-strong);
-    margin:0;flex:none;position:relative;cursor:pointer;background:#FFF;transition:all .13s}
-  .check input:checked{background:var(--forest);border-color:var(--forest)}
-  .check input:checked::after{content:"";position:absolute;left:6px;top:2.5px;width:5px;height:10px;
-    border:solid #FFF;border-width:0 2px 2px 0;transform:rotate(45deg)}
-
-  /* ── 결과 카드 ── */
-  .result{
-    background:linear-gradient(160deg,#20452F 0%,#1B3B2B 55%,#152F22 100%);
-    border-radius:22px;padding:24px 20px 20px;margin:4px 0 14px;color:#F4EFE2;
-    box-shadow:0 18px 40px rgba(21,47,34,.22);position:relative;overflow:hidden;
-  }
-  .result::after{
-    content:"";position:absolute;width:220px;height:220px;border-radius:50%;
-    right:-90px;top:-110px;background:radial-gradient(circle,rgba(217,155,38,.22),rgba(217,155,38,0) 70%);
-  }
-  .result .label{font-size:12.5px;font-weight:700;color:#B9C9BF;letter-spacing:.02em}
-  .big{
-    margin:8px 0 2px;font-size:37px;font-weight:800;letter-spacing:-.035em;
-    color:var(--gold-soft);font-variant-numeric:tabular-nums;line-height:1.15;
-  }
-  .big small{font-size:19px;font-weight:700;margin-left:2px;color:#E9D6A8}
-  .result .sub{font-size:12.5px;color:#9FB3A7}
-  .result hr{border:0;border-top:1px solid rgba(255,255,255,.13);margin:16px 0 14px}
-  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .stat{background:rgba(255,255,255,.06);border-radius:13px;padding:11px 12px}
-  .stat .k{font-size:11.5px;color:#A8BDB0;font-weight:600}
-  .stat .v{font-size:16px;font-weight:800;color:#F7F1E0;margin-top:3px;font-variant-numeric:tabular-nums}
-  .result .explain{
-    margin-top:14px;font-size:12px;line-height:1.6;color:#AEC2B6;
-    background:rgba(0,0,0,.14);border-radius:11px;padding:11px 12px;
-  }
-  .result .explain b{color:var(--gold-soft)}
-
-  /* ── 전략 ── */
-  .advice{
-    font-size:14.5px;line-height:1.72;color:#2C3F35;
-    background:#FFF9E9;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;
-    padding:14px 15px;margin:0 0 16px;
-  }
-  .advice b{color:var(--forest);font-weight:800}
-  .advice .hl{background:linear-gradient(transparent 58%, rgba(217,155,38,.32) 58%);font-weight:800;color:var(--forest)}
-  table.cmp{width:100%;border-collapse:collapse;font-size:13px}
-  table.cmp th{
-    text-align:right;font-weight:700;color:var(--muted);font-size:11.5px;
-    padding:0 8px 8px;border-bottom:1px solid var(--line);
-  }
-  table.cmp th:first-child{text-align:left}
-  table.cmp td{padding:10px 8px;border-bottom:1px solid rgba(27,59,43,.06);text-align:right;font-variant-numeric:tabular-nums;color:var(--forest)}
-  table.cmp td:first-child{text-align:left;font-weight:700}
-  table.cmp td .rate{font-size:11px;color:var(--muted);font-weight:600;margin-left:3px}
-  table.cmp tr.best td{background:rgba(217,155,38,.10)}
-  table.cmp tr.best td:first-child{border-radius:10px 0 0 10px}
-  table.cmp tr.best td:last-child{border-radius:0 10px 10px 0}
-  .best-flag{
-    display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;
-    background:var(--gold);color:#3A2800;font-size:10.5px;font-weight:800;vertical-align:1px;
-  }
-  .cmp-note{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
-  .bar{height:9px;background:rgba(27,59,43,.10);border-radius:99px;overflow:hidden;margin:16px 0 7px}
-  .bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#E8B45C);border-radius:99px;transition:width .25s ease}
-  .bar-fill.full{background:linear-gradient(90deg,#2C5340,#1B3B2B)}
-  .bar-label{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
-  .bar-label b{color:var(--forest)}
-
-  /* ── 보너스 ── */
-  .bonus-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
-  .bonus-row:last-of-type{border-bottom:0}
-  .bonus-row .bk{font-size:13px;color:var(--muted);font-weight:600}
-  .bonus-row .bv{font-size:15px;font-weight:800;color:var(--forest);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .bonus-total{
-    margin-top:6px;padding:14px 15px;border-radius:14px;background:var(--cream-deep);
-    display:flex;justify-content:space-between;align-items:center;gap:10px;
-  }
-  .bonus-total .k{font-size:12.5px;font-weight:700;color:#6B5A2E}
-  .bonus-total .v{font-size:19px;font-weight:800;color:var(--forest);font-variant-numeric:tabular-nums}
-  .warn{
-    margin-top:10px;font-size:12px;line-height:1.6;color:#8A3B2A;
-    background:#FFF1EC;border-radius:10px;padding:10px 12px;
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-solid: #171922;
+      --bg1: #2A1C2A;
+      --bg2: #25222C;
+      --bg3: #142238;
+      --dot: rgba(255, 255, 255, .06);
+      --card: #1E222B;
+      --card-soft: #262B35;
+      --ink: #F2F4F8;
+      --muted: #A9B2C0;
+      --faint: #929CAC; /* v2.2 대비 보정: 어두운 카드 위 5.7:1 */
+      --line: rgba(255, 255, 255, .08);
+      --line-2: rgba(255, 255, 255, .14);
+      --blue: #4C94FF;
+      --blue-deep: #8FB8FF;
+      --blue-soft: rgba(76, 148, 255, .16);
+      --blue-tint: rgba(76, 148, 255, .10);
+      --mint: #4CD3AE;
+      --mint-soft: rgba(76, 211, 174, .15);
+      --pink: #FF8FB8;
+      --pink-soft: rgba(255, 143, 184, .15);
+      --peach: #FFA57A;
+      --peach-soft: rgba(255, 165, 122, .15);
+      --amber: #F5C15B;
+      --amber-soft: rgba(245, 193, 91, .16);
+      /* v2.2 · 다크 활성 탭·미니 바·켜진 칩: 밝은 하늘색 바탕 + 진한 글씨 (대비 10:1) */
+      --accent-bg: #9CC2FF;
+      --accent-ink: #0E1420;
+      --num-ink: #FFFFFF;
+      --num-flash: #FFE08A;
+      --c-p: #4C94FF;
+      --c-h: #FFA57A;
+      --c-b: #FF8FB8;
+      --res-bg:
+        radial-gradient(260px 160px at 100% 0%, rgba(255, 255, 255, .08), transparent 70%),
+        radial-gradient(220px 170px at 0% 100%, rgba(240, 80, 154, .20), transparent 70%),
+        linear-gradient(140deg, #2B34A6 0%, #3A249C 55%, #4C1C84 100%);
+      --res-shadow: 0 16px 36px rgba(0, 0, 0, .45), 0 2px 6px rgba(0, 0, 0, .25);
+      --hl: rgba(255, 214, 90, .32);
+      --track: #343C48;
+      --shadow: 0 16px 36px rgba(0, 0, 0, .36), 0 2px 6px rgba(0, 0, 0, .22);
+      --shadow-soft: 0 8px 20px rgba(0, 0, 0, .28);
+      --toast-bg: #F2F4F8;
+      --toast-ink: #191F28;
+    }
   }
 
-  /* ── 근거 ── */
-  details.basis{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden}
-  details.basis summary{
-    cursor:pointer;padding:16px 18px;font-size:14px;font-weight:800;color:var(--forest);
-    list-style:none;display:flex;justify-content:space-between;align-items:center;
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 100vh;
+    background-color: var(--bg-solid);
+    background-image:
+      radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1.6px),
+      radial-gradient(900px 520px at 100% -80px, var(--bg1) 0%, rgba(255, 255, 255, 0) 68%),
+      radial-gradient(820px 560px at -12% 30%, var(--bg2) 0%, rgba(255, 255, 255, 0) 62%),
+      radial-gradient(920px 640px at 58% 108%, var(--bg3) 0%, rgba(255, 255, 255, 0) 68%),
+      linear-gradient(175deg, var(--bg1) 0%, var(--bg2) 48%, var(--bg3) 100%);
+    background-size: 22px 22px, auto, auto, auto, auto;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-attachment: fixed;
   }
-  details.basis summary::-webkit-details-marker{display:none}
-  details.basis summary .arw{color:var(--gold);font-size:12px;transition:transform .2s}
-  details.basis[open] summary .arw{transform:rotate(180deg)}
-  .basis-body{padding:0 18px 18px;font-size:12.8px;color:#43564B}
-  .basis-body dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 10px}
-  .basis-body dt{color:var(--muted)}
-  .basis-body dd{margin:0;text-align:right;font-weight:700;color:var(--forest);font-variant-numeric:tabular-nums}
-  .basis-body .divider{grid-column:1/-1;border-top:1px solid var(--line);margin:6px 0}
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+  input { font: inherit; }
+  h1, h2, h3, p, ul, ol { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  :focus-visible { outline: 3px solid rgba(49, 130, 246, .5); outline-offset: 3px; border-radius: 12px; }
+  svg { display: block; }
 
-  /* ── 푸터 ── */
-  footer{padding:22px 0 0;text-align:center}
-  .foot-links{display:flex;gap:9px;justify-content:center;margin-bottom:16px}
-  .foot-links a{
-    display:inline-flex;align-items:center;gap:6px;text-decoration:none;
-    padding:11px 15px;border-radius:13px;font-size:13px;font-weight:800;
-    border:1.5px solid var(--line-strong);color:var(--forest);background:var(--paper);
+  /* ───────────── 상단 번호 칩 (행동형) ───────────── */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(255, 247, 240, .82);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--line);
   }
-  .foot-links a.ig{background:var(--forest);color:#FFF;border-color:var(--forest)}
-  .disclaimer{font-size:11.5px;line-height:1.75;color:#8B978F;text-align:left;
-    background:rgba(27,59,43,.035);border-radius:12px;padding:13px 14px}
-  .liability{
-    margin-top:12px;text-align:left;border-radius:14px;padding:14px 15px 13px;
-    background:linear-gradient(135deg,#FFF8E6,#FFFDF6);
-    border:1px solid rgba(217,155,38,.45);
+  @media (prefers-color-scheme: dark) {
+    .topbar { background: rgba(22, 24, 32, .82); }
   }
-  .liability-head{
-    display:flex;align-items:center;gap:6px;margin-bottom:7px;
-    font-size:12.5px;font-weight:800;color:#8A5F0B;letter-spacing:-.01em;
+  .jumpbar {
+    max-width: 1040px; margin: 0 auto;
+    padding: 6px 10px;
+    display: flex; justify-content: center; align-items: center; gap: 8px;
   }
-  .liability-head .ico{flex:none;font-size:13px;line-height:1}
-  .liability p{margin:0 0 7px;font-size:11.8px;line-height:1.72;color:#5C4A1E;word-break:keep-all}
-  .liability p:last-child{margin-bottom:0}
-  .liability b{color:#8A5F0B;font-weight:800}
-  .copy{margin:14px 0 0;font-size:11.5px;color:#A2ACA5}
-  .empty-state{font-size:13px;color:var(--muted);text-align:center;padding:6px 0 2px}
-  @media (max-width:360px){
-    h1{font-size:25px}
-    .big{font-size:31px}
-    .chips{display:none}
+  .jump {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    height: 40px; padding: 0 13px;
+    border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line);
+    box-shadow: var(--shadow-soft);
+    color: var(--muted); font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
+    text-decoration: none; white-space: nowrap;
+    transition: background .15s ease, color .15s ease, box-shadow .15s ease, transform .08s ease, border-color .15s ease;
+  }
+  .jump:active { transform: scale(.97); }
+  .jump.on {
+    background: var(--accent-bg); border-color: var(--accent-bg); color: var(--accent-ink);
+    box-shadow: 0 8px 18px rgba(27, 100, 218, .30);
+  }
+  /* v2.2 · 상단 슬림 기준 strip: 기준일 · 공포 전 항목 계산 미반영 (첫 화면 예산 지키려 한 줄 콤팩트) */
+  .basis-strip {
+    max-width: 1040px; margin: 0 auto;
+    padding: 0 12px 5px;
+    display: flex; justify-content: center; align-items: center; gap: 5px; flex-wrap: wrap;
+    font-size: 11px; line-height: 1.35; font-weight: 700; color: var(--muted);
+    letter-spacing: -0.01em;
+  }
+  .basis-strip .b-date { color: var(--ink); font-weight: 800; }
+  .basis-strip .b-sep { opacity: .5; }
+  .basis-strip .b-warn { color: var(--warn); font-weight: 800; }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 10px 16px 44px;
+    padding-bottom: calc(44px + env(safe-area-inset-bottom));
+  }
+
+  /* ───────────── 히어로 ───────────── */
+  .hero { text-align: center; padding: 8px 4px 14px; }
+  .hero-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+  }
+  .pill-pink { background: var(--pink-soft); color: var(--pink); }
+  .pill-blue { background: var(--blue-soft); color: var(--blue-deep); }
+  .pill-mint { background: var(--mint-soft); color: var(--mint); }
+  .pill-peach { background: var(--peach-soft); color: var(--peach); }
+  .pill-amber { background: var(--amber-soft); color: var(--amber); }
+
+  .hero h1 {
+    font-size: 27px; line-height: 1.26; font-weight: 800; letter-spacing: -0.035em;
+    margin: 0 0 6px;
+  }
+  /* imdanimo 식 형광펜 — 제목 키워드 한 곳에만 절제 있게 */
+  .hl {
+    background: linear-gradient(180deg, transparent 10%, var(--hl) 10%, var(--hl) 90%, transparent 90%);
+    padding: 0 4px; border-radius: 6px;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  .hero .lead { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .hero .lead b { color: var(--ink); font-weight: 800; }
+  .hero .pc { display: none; }
+  /* v2.1 · 기간 안내 한 줄 (매년 1월 초에 문구 교체) */
+  .period-note {
+    display: inline-block; max-width: 100%;
+    margin-top: 9px; padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--blue-soft); color: var(--blue-deep);
+    font-size: 12px; line-height: 1.45; font-weight: 800; letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .period-note b { font-weight: 800; }
+  .period-note .pn-sub { font-weight: 700; color: var(--muted); }
+
+  /* ───────────── 카드 공통 ───────────── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 16px 14px;
+    min-width: 0;
+  }
+  .sec-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .sec-title { font-size: 20px; line-height: 1.3; font-weight: 800; letter-spacing: -0.025em; }
+  .sec-sub { color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .sec-sub b { color: var(--ink); font-weight: 800; }
+
+  .copy-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    height: 34px; padding: 0 11px; flex: 0 0 auto;
+    border-radius: 999px;
+    background: var(--blue-soft); color: var(--blue-deep);
+    border: 1px solid rgba(49, 130, 246, .18);
+    font-size: 12px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+    transition: transform .08s ease, background .15s ease, color .15s ease;
+  }
+  .copy-btn:active { transform: scale(.95); }
+  .copy-btn.done { background: var(--mint-soft); color: var(--mint); border-color: rgba(11, 138, 108, .22); }
+
+  /* ───────────── 신뢰 배지 (원문 확인 항목에만) ───────────── */
+  .badge-ok {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 8px; border-radius: 999px;
+    background: var(--mint-soft); color: var(--mint);
+    font-size: 11px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+  }
+
+  /* ───────────── 계산기 ───────────── */
+  .calc { padding-bottom: 16px; }
+  .calc .sec-sub { margin-bottom: 10px; }
+
+  /* v2.2 · 결과 카드 그라데이션 + 흰 큰 숫자 (라이트·다크 모두 흰 글씨 대비 6:1 이상) */
+  .result {
+    position: relative; overflow: hidden;
+    background: var(--res-bg);
+    border: 0;
+    border-radius: 20px;
+    padding: 14px 14px 12px;
+    color: #fff;
+    box-shadow: var(--res-shadow);
+  }
+  .result::after {
+    content: ""; position: absolute; right: -42px; top: -46px; width: 150px; height: 150px;
+    border-radius: 50%; border: 22px solid rgba(255, 255, 255, .07); pointer-events: none;
+  }
+  .result-label {
+    position: relative; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-size: 13px; font-weight: 800; color: #FFFFFF;
+  }
+  .result-label .result-sub {
+    font-weight: 700; font-size: 11px; line-height: 1.35;
+    padding: 2px 8px; border-radius: 999px;
+    background: rgba(10, 6, 44, .50); color: #FFFFFF;
+  }
+  .result-num {
+    position: relative;
+    display: flex; align-items: baseline; gap: 3px;
+    color: var(--num-ink);
+    font-size: 46px; line-height: 1.1; font-weight: 800; letter-spacing: -0.045em;
+    margin: 2px 0 2px;
+    text-shadow: 0 4px 16px rgba(12, 8, 60, .22);
+  }
+  .result-num .unit { font-size: 20px; font-weight: 800; letter-spacing: 0; margin-left: 2px; }
+  /* v2.2 · 숫자가 바뀌는 순간 노랑 → 흰색으로 250ms에 걸쳐 부드럽게 돌아옴 (깜빡임 없음) */
+  .result-num.pop { animation: pop .26s ease, numflash .25s ease-out; }
+  @keyframes pop { 0% { transform: scale(.985); } 60% { transform: scale(1.02); } 100% { transform: scale(1); } }
+  @keyframes numflash { 0% { color: var(--num-flash); } 100% { color: var(--num-ink); } }
+  .result-fine { position: relative; font-size: 11.5px; line-height: 1.45; font-weight: 700; color: #FFFFFF; margin: 0 0 9px; }
+  .breakdown { position: relative; display: grid; gap: 6px; }
+  .breakdown li {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 6px 12px;
+    font-size: 13px; font-weight: 700; color: var(--ink);
+  }
+  .breakdown li .k { display: inline-flex; align-items: center; min-width: 0; }
+  .breakdown li .sw { width: 9px; height: 9px; border-radius: 3px; flex: 0 0 9px; margin-right: 7px; }
+  .breakdown li .sw-p { background: var(--c-p); }
+  .breakdown li .sw-h { background: var(--c-h); }
+  .breakdown li .sw-b { background: var(--c-b); }
+  .breakdown li b { font-size: 14px; font-weight: 800; color: var(--blue-deep); letter-spacing: -0.01em; white-space: nowrap; }
+  .breakdown li.zero { opacity: .55; }
+  .result-note { position: relative; font-size: 12px; line-height: 1.5; font-weight: 600; color: #FFFFFF; margin-top: 8px; }
+
+  /* v2.2 · 결과 내역 비율 막대 — 결과 카드 바로 아래(첫 화면 슬라이더를 밀지 않는 얇은 높이) */
+  .stack {
+    display: flex; gap: 2px; height: 8px;
+    margin: 10px 2px 0;
+    border-radius: 999px; overflow: hidden; background: var(--track);
+  }
+  .stack span { display: block; height: 100%; width: 0; transition: width .35s ease; }
+  .stack .s-p { background: var(--c-p); }
+  .stack .s-h { background: var(--c-h); }
+  .stack .s-b { background: var(--c-b); }
+
+  .field { padding: 16px 0 4px; }
+  .field + .field { border-top: 1px dashed var(--line-2); margin-top: 14px; }
+  .field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .ft { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+  .field-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+  .field-val {
+    font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: var(--blue-deep);
+    white-space: nowrap;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 44px; margin: 2px 0 0;
+    background: transparent; cursor: pointer; touch-action: pan-y;
+    --p: 50%;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 14px; border-radius: 999px;
+    background: linear-gradient(to right, var(--blue) 0 var(--p), var(--track) var(--p) 100%);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 32px; height: 32px; margin-top: -9px;
+    border-radius: 50%; background: #fff; border: 4px solid var(--blue);
+    box-shadow: 0 4px 12px rgba(49, 130, 246, .38);
+  }
+  input[type="range"]::-moz-range-track { height: 14px; border-radius: 999px; background: var(--track); }
+  input[type="range"]::-moz-range-progress { height: 14px; border-radius: 999px; background: var(--blue); }
+  input[type="range"]::-moz-range-thumb {
+    width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 4px solid var(--blue);
+    box-shadow: 0 4px 12px rgba(49, 130, 246, .38);
+  }
+  input[type="range"]:focus-visible { outline: 3px solid rgba(49, 130, 246, .35); outline-offset: 2px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 2px; }
+  .chip {
+    min-height: 42px; padding: 0 14px; border-radius: 999px;
+    background: var(--card-soft); border: 1px solid var(--line);
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: transform .08s ease, background .15s ease, color .15s ease;
+  }
+  .chip:active { transform: scale(.96); }
+  .chip.on { background: var(--accent-bg); border-color: var(--accent-bg); color: var(--accent-ink); box-shadow: 0 6px 14px rgba(27, 100, 218, .26); }
+
+  .hint { font-size: 13px; color: var(--muted); line-height: 1.55; margin-top: 6px; }
+  .hint b { color: var(--ink); font-weight: 800; }
+  .hint .c-blue { color: var(--blue-deep); }
+  .hint .c-mint { color: var(--mint); }
+  .hint .c-peach { color: var(--peach); }
+  .hint + .hint { margin-top: 2px; }
+  /* v2.2 · 라이브 안내: 진한 민트 글씨 + 민트 소프트 배경 (대비 4.7:1) */
+  .hint.live { font-weight: 800; color: var(--mint); background: var(--mint-soft); border-radius: 12px; padding: 8px 11px; margin-top: 8px; }
+
+  .counter-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 10px; }
+  .counter {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--card-soft); border: 1px solid var(--line);
+    border-radius: var(--radius-s); padding: 8px 10px 8px 14px;
+  }
+  .counter .c-name { font-size: 15px; font-weight: 800; }
+  .counter .c-amt { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-left: 6px; }
+  .stepper { display: flex; align-items: center; gap: 6px; }
+  .step-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--card); border: 1px solid var(--line);
+    font-size: 22px; font-weight: 800; line-height: 1; color: var(--blue-deep);
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-soft);
+    transition: transform .08s ease;
+  }
+  .step-btn:active { transform: scale(.92); }
+  .step-btn:disabled { opacity: .35; box-shadow: none; color: var(--muted); }
+  .step-num { min-width: 26px; text-align: center; font-size: 18px; font-weight: 800; }
+
+  .mini-total {
+    position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 30;
+    margin-top: 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--accent-bg); color: var(--accent-ink);
+    border-radius: 999px; padding: 12px 20px;
+    box-shadow: 0 12px 26px rgba(27, 100, 218, .34);
+    font-size: 14px; font-weight: 700;
+    opacity: 0; transform: translateY(10px);
+    transition: opacity .18s ease, transform .18s ease;
+    pointer-events: none;
+  }
+  .mini-total.show { opacity: 1; transform: none; }
+  .mini-total b { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+
+  /* ───────────── 카드 사이 점선 연결선 (데스크톱 전용) ───────────── */
+  .conn { display: none; }
+
+  /* ───────────── 참고(공포 전) ───────────── */
+  .note-card { background: var(--card-soft); box-shadow: var(--shadow-soft); }
+  .note-card h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0 6px; }
+  .note-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+  .note-card p b { color: var(--ink); font-weight: 800; }
+  .note-card .tiny { font-size: 12px; color: var(--faint); margin-top: 8px; }
+
+  /* ───────────── 체크리스트 ───────────── */
+  /* v2.2 · 진행 바 + n / 5 완료 */
+  .check-prog { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .check-bar { flex: 1; height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
+  .check-bar span { display: block; height: 100%; width: 0; background: var(--mint); border-radius: 999px; transition: width .3s ease; }
+  .check-count { font-size: 12.5px; font-weight: 800; color: var(--mint); white-space: nowrap; }
+  .check-list { display: grid; gap: 8px; margin-top: 10px; }
+  .check-list label {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--card-soft); border: 1px solid var(--line);
+    border-radius: var(--radius-s); padding: 11px 13px;
+    min-height: 54px; cursor: pointer; font-size: 14px; line-height: 1.5;
+  }
+  .check-list label:has(input:checked) { background: var(--mint-soft); }
+  .check-list input {
+    -webkit-appearance: none; appearance: none;
+    width: 28px; height: 28px; flex: 0 0 28px; margin: 0;
+    border-radius: 10px; border: 2px solid #C9D3E0; background: var(--card);
+    display: inline-grid; place-content: center; cursor: pointer;
+  }
+  .check-list input::after {
+    content: "✓"; font-size: 18px; font-weight: 900; color: #fff;
+    transform: scale(0); transition: transform .12s ease;
+  }
+  .check-list input:checked { background: var(--blue); border-color: var(--blue); }
+  .check-list input:checked::after { transform: scale(1); }
+  .check-list input:checked + span { color: var(--faint); text-decoration: line-through; }
+  .check-list span b { font-weight: 800; }
+
+  /* ───────────── ③ 더 보기 · 아코디언 ───────────── */
+  .more { margin-top: 26px; }
+  .more-head { padding: 0 4px 10px; }
+  .more-title { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; }
+  .more-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  details.acc {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow-soft);
+    scroll-margin-top: 92px;
+  }
+  details.acc + details.acc { margin-top: 10px; }
+  details.acc summary {
+    list-style: none;
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 8px 10px 12px;
+    min-height: 64px;
+    cursor: pointer;
+    border-radius: 22px;
+  }
+  details.acc summary .copy-btn { height: 32px; padding: 0 9px; font-size: 11.5px; gap: 3px; }
+  details.acc summary::-webkit-details-marker { display: none; }
+  .acc-ico {
+    width: 38px; height: 38px; flex: 0 0 38px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 20px; border-radius: 12px;
+    background: var(--blue-soft); border: 1px solid var(--line);
+  }
+  .acc-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .acc-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acc-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acc-chev {
+    flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--card-soft); color: var(--muted);
+    transition: transform .2s ease, background .2s ease, color .2s ease;
+  }
+  details.acc[open] .acc-chev { transform: rotate(180deg); background: var(--ink); color: var(--card); }
+  details.acc[open] summary { border-bottom: 1px dashed var(--line-2); border-radius: 22px 22px 0 0; }
+  .acc-body { padding: 12px 14px 14px; }
+  .acc-lead { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+
+  .link-list { display: grid; gap: 9px; }
+  .link-card {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card-soft); border: 1px solid var(--line);
+    border-radius: var(--radius-s); padding: 11px 12px;
+    min-height: 62px; text-decoration: none;
+    transition: transform .1s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  a.link-card:hover { border-color: rgba(49, 130, 246, .35); box-shadow: var(--shadow-soft); }
+  a.link-card:active { transform: scale(.985); }
+  .link-ico {
+    width: 42px; height: 42px; flex: 0 0 42px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 22px; border-radius: 13px; background: var(--card);
+    border: 1px solid var(--line);
+  }
+  .link-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .link-body b { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+  .link-body small { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .link-go {
+    flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--blue-soft); color: var(--blue-deep); font-weight: 800; font-size: 14px;
+  }
+  /* 링크 없는 안내 카드 — 클릭 동선(CTA) 없음 */
+  .link-card.is-plain { background: transparent; border-style: dashed; }
+  .link-card.is-plain .link-ico { opacity: .78; }
+  .tag {
+    align-self: flex-start;
+    margin-top: 5px;
+    font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+    background: var(--amber-soft); color: var(--amber); white-space: normal;
+  }
+
+  .pickle-list { display: grid; gap: 8px; }
+  .pickle-list li {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--card-soft); border: 1px solid var(--line);
+    border-radius: 14px; padding: 10px 13px;
+    font-size: 14px; font-weight: 700;
+  }
+  .pickle-list li .dot {
+    margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--mint);
+    background: var(--mint-soft); padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+  }
+
+  .sns-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .sns-card {
+    display: flex; flex-direction: column; gap: 2px; text-decoration: none;
+    background: var(--card-soft); border: 1px solid var(--line);
+    border-radius: var(--radius-s); padding: 12px 12px; min-height: 74px;
+    transition: transform .1s ease, border-color .15s ease;
+  }
+  .sns-card:hover { border-color: rgba(49, 130, 246, .35); }
+  .sns-card:active { transform: scale(.985); }
+  .sns-card b { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; word-break: break-all; }
+  .sns-card small { font-size: 12px; color: var(--muted); }
+  .sns-card .s-ico { font-size: 20px; line-height: 1.2; }
+  .sns-card.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 10px; min-height: 56px; }
+  .sns-card.wide .s-body { display: flex; flex-direction: column; }
+
+  .foot {
+    margin-top: 26px; text-align: center;
+    font-size: 12.5px; color: var(--faint); line-height: 1.65; padding: 0 8px;
+  }
+  .foot b { color: var(--muted); font-weight: 700; }
+  .foot .dot { margin: 0 6px; opacity: .6; }
+
+  /* ───────────── 토스트 ───────────── */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    z-index: 100;
+    transform: translate(-50%, 14px);
+    opacity: 0; pointer-events: none;
+    background: var(--toast-bg); color: var(--toast-ink);
+    font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+    padding: 12px 18px; border-radius: 999px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
+    white-space: nowrap;
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* 접근성: 스크린리더 전용 */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  /* 앵커로 이동할 때 고정 상단바에 가리지 않게 (v2.2 상단 2줄 높이 반영) */
+  #calc, #checklist, #note, #more { scroll-margin-top: 92px; }
+
+  /* ───────────── 데스크톱 ───────────── */
+  @media (min-width: 880px) {
+    .page { max-width: 1040px; padding: 26px 28px 56px; }
+    .hero { padding: 12px 0 22px; }
+    .hero h1 { font-size: 44px; margin-bottom: 8px; }
+    .hero .lead { font-size: 16.5px; }
+    .hero .pc { display: inline; }
+    .period-note { font-size: 13px; margin-top: 11px; padding: 5px 14px; }
+    .jumpbar { padding: 8px 16px 6px; }
+    .jump { height: 42px; padding: 0 18px; font-size: 14.5px; }
+    .basis-strip { font-size: 12px; padding: 0 16px 7px; }
+
+    .card { padding: 26px 28px 24px; }
+    .sec-title { font-size: 23px; }
+    .calc .sec-sub { margin-bottom: 14px; font-size: 14px; }
+
+    .result { padding: 20px 22px 18px; border-radius: 22px; }
+    .result-num { font-size: 58px; }
+    .result-num .unit { font-size: 25px; }
+    .result-fine { font-size: 12.5px; margin-bottom: 12px; }
+    .stack { height: 10px; margin: 12px 2px 0; }
+    .breakdown { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .breakdown li { flex-direction: column; align-items: flex-start; gap: 1px; padding: 9px 14px; }
+    .breakdown li b { font-size: 17px; }
+    .result-note { font-size: 12.5px; }
+
+    .field { padding: 20px 2px 6px; }
+    .field + .field { margin-top: 18px; }
+    .field-val { font-size: 25px; }
+    .counter-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .counter { flex-direction: column; align-items: stretch; gap: 6px; padding: 12px; }
+    .counter .c-head { display: flex; align-items: baseline; justify-content: space-between; }
+    .stepper { justify-content: space-between; }
+
+    .more { margin-top: 0; }
+    .more-head { padding: 0 4px 12px; }
+    .more-title { font-size: 23px; }
+    .more-sub { font-size: 13px; }
+
+    .sns-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sns-card.wide { grid-column: auto; flex-direction: column; align-items: flex-start; min-height: 74px; }
+
+    .foot { margin-top: 30px; }
+
+    /* 카드 사이 점선 연결선 — 데스크톱에서만 (모바일은 생략, 클로드 #677) */
+    .conn {
+      display: flex; flex-direction: column; align-items: center;
+      height: 42px;
+    }
+    .conn .c-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+    .conn .c-a { background: #F472B6; }
+    .conn .c-b { background: var(--blue); }
+    .conn .c-line {
+      width: 0; flex: 1 1 auto;
+      border-left: 2px dotted rgba(49, 130, 246, .42);
+    }
+  }
+  @media (max-width: 520px) {
+    .acc-sub { display: none; }
+  }
+  @media (max-width: 370px) {
+    details.acc summary .copy-btn .cb-t { display: none; }
+    details.acc summary .copy-btn { padding: 0 8px; }
+  }
+  @media (max-width: 380px) {
+    /* v2.1 · 기간 안내 한 줄이 더해진 만큼 좁은 화면(360 이하)은 여백을 살짝 줄여 첫 화면에 슬라이더까지 유지 */
+    .page { padding: 6px 14px 44px; padding-bottom: calc(44px + env(safe-area-inset-bottom)); }
+    .basis-strip { font-size: 10.5px; padding: 0 8px 4px; gap: 4px; }
+    .stack { height: 7px; margin: 8px 2px 0; }
+    .hero { padding: 2px 2px 8px; }
+    .hero-tags { margin-bottom: 4px; }
+    .hero h1 { font-size: 24px; margin-bottom: 4px; }
+    .hero .lead { font-size: 12.5px; }
+    .period-note { font-size: 11px; margin-top: 5px; padding: 3px 9px; }
+    .card { padding: 12px 14px 12px; }
+    .calc .sec-sub { margin-bottom: 6px; }
+    .result { padding: 12px 12px 10px; }
+    .result-num { font-size: 40px; margin: 0 0 2px; }
+    .result-fine { margin-bottom: 7px; }
+    .breakdown { gap: 5px; }
+    .breakdown li { padding: 5px 10px; }
+    .result-note { margin-top: 6px; }
+    .field { padding: 12px 0 4px; }
+    .sns-grid { grid-template-columns: 1fr; }
+    .jump { padding: 0 10px; font-size: 12.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+  @media print {
+    .topbar, .copy-btn, .toast, .mini-total { display: none !important; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header class="hero">
-    <div class="brand"><span class="dot"></span>@tax_save_ai · 연말정산 카드 절약노트</div>
-    <h1>2026 연말정산<br><em>돌려받을 돈</em> 미리보기</h1>
-    <p>1~9월 카드 사용액만 넣으면, 올해 받을 소득공제와 12월에 쓸 카드까지 알려드려요.</p>
-    <div class="stamp">📌 2026년 1월 1일 이후 사용분 기준</div>
-  </header>
-
-  <div class="notice">
-    <span class="ico">💡</span>
-    <div>홈택스 <b>연말정산 미리보기</b>에서 <b>1~9월 사용액</b>을 그대로 보고 적으세요. 10~12월 예상 사용액은 넣지 않아도 돼요.
-      <button class="ghost" id="sampleBtn" type="button">예시 값으로 먼저 보기 →</button>
-    </div>
+<div class="topbar">
+  <nav class="jumpbar" aria-label="빠른 이동">
+    <a class="jump on" href="#calc" data-jump="calc" aria-current="true">① 계산하기</a>
+    <a class="jump" href="#checklist" data-jump="checklist">② 절세 체크</a>
+    <a class="jump" href="#more" data-jump="more">③ 더 보기</a>
+  </nav>
+  <!-- v2.2 · 상단 슬림 기준 strip (스크롤해도 계속 보임) -->
+  <div class="basis-strip" aria-label="기준 안내">
+    <span class="b-date">📅 기준일 2026.12.29</span><span class="b-sep" aria-hidden="true">·</span><span class="b-warn">⚠️ 공포 전 항목 계산 미반영</span>
   </div>
-
-  <!-- 01 내 정보 -->
-  <section class="card">
-    <div class="sec-head"><div class="sec-no">01</div><div class="sec-title">내 정보</div></div>
-    <p class="sec-desc">공제 한도와 세율 구간을 정하는 값이에요.</p>
-
-    <div class="field">
-      <label for="salary">올해 총급여 <span class="hint">연봉이 아니라 '총급여'예요. 원천징수영수증이나 급여명세서에서 확인하세요.</span></label>
-      <div class="input-row">
-        <div class="input-box">
-          <input id="salary" type="number" inputmode="numeric" min="0" step="10" placeholder="5,000" aria-describedby="salaryConv">
-          <span class="unit">만원</span>
-        </div>
-        <div class="chips">
-          <button class="chip" type="button" data-add="salary" data-amount="100">+100만</button>
-          <button class="chip" type="button" data-add="salary" data-amount="500">+500만</button>
-        </div>
-      </div>
-      <div class="conv" id="salaryConv"></div>
-    </div>
-
-    <div class="field">
-      <label>자녀 수 <span class="hint">카드 공제 한도가 늘어나요. 20세 이하(장애인은 나이 무관)이고 소득이 적은 자녀만 해당해요.</span></label>
-      <div class="seg" id="childSeg" role="group" aria-label="자녀 수">
-        <button type="button" data-child="0" aria-pressed="true">없어요</button>
-        <button type="button" data-child="1" aria-pressed="false">1명</button>
-        <button type="button" data-child="2" aria-pressed="false">2명 이상</button>
-      </div>
-    </div>
-
-    <div class="field">
-      <label>함께 공제받는 가족 <span class="hint">본인은 항상 포함돼요. 기본공제 1명당 150만 원.</span></label>
-      <label class="check" for="spouse" style="margin-bottom:8px">
-        <input id="spouse" type="checkbox">
-        <span>배우자 (소득 100만 원 이하)</span>
-      </label>
-      <div class="seg" id="otherSeg" role="group" aria-label="기타 부양가족 수">
-        <button type="button" data-other="0" aria-pressed="true">부모님 등 없음</button>
-        <button type="button" data-other="1" aria-pressed="false">1명</button>
-        <button type="button" data-other="2" aria-pressed="false">2명 이상</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 카드 사용액 -->
-  <section class="card">
-    <div class="sec-head"><div class="sec-no">02</div><div class="sec-title">카드 사용액</div></div>
-    <p class="sec-desc">1~9월까지 쓴 금액을 <b>만 원 단위</b>로 적어 주세요. 겹치지 않게 나눠 적는 게 중요해요.</p>
-
-    <div class="field">
-      <label for="credit">신용카드 <span class="hint">전통시장·대중교통에서 쓴 금액은 빼고 적어요.</span></label>
-      <div class="input-row">
-        <div class="input-box">
-          <input id="credit" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
-          <span class="unit">만원</span>
-        </div>
-        <div class="chips">
-          <button class="chip" type="button" data-add="credit" data-amount="100">+100만</button>
-          <button class="chip" type="button" data-add="credit" data-amount="500">+500만</button>
-          <button class="chip" type="button" data-reset="credit">초기화</button>
-        </div>
-      </div>
-      <div class="conv" id="creditConv"></div>
-    </div>
-
-    <div class="field">
-      <label for="debit">체크카드 · 현금영수증 <span class="hint">공제율 30%로 신용카드의 2배예요.</span></label>
-      <div class="input-row">
-        <div class="input-box">
-          <input id="debit" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
-          <span class="unit">만원</span>
-        </div>
-        <div class="chips">
-          <button class="chip" type="button" data-add="debit" data-amount="100">+100만</button>
-          <button class="chip" type="button" data-add="debit" data-amount="500">+500만</button>
-          <button class="chip" type="button" data-reset="debit">초기화</button>
-        </div>
-      </div>
-      <div class="conv" id="debitConv"></div>
-    </div>
-
-    <div class="field">
-      <label for="market">전통시장 <span class="hint">결제 수단과 상관없이 40% 공제예요.</span></label>
-      <div class="input-row">
-        <div class="input-box">
-          <input id="market" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
-          <span class="unit">만원</span>
-        </div>
-        <div class="chips">
-          <button class="chip" type="button" data-add="market" data-amount="100">+100만</button>
-          <button class="chip" type="button" data-reset="market">초기화</button>
-        </div>
-      </div>
-      <div class="conv" id="marketConv"></div>
-    </div>
-
-    <div class="field">
-      <label for="transit">대중교통 <span class="hint">버스·지하철·기차(일부) 40% 공제예요.</span></label>
-      <div class="input-row">
-        <div class="input-box">
-          <input id="transit" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
-          <span class="unit">만원</span>
-        </div>
-        <div class="chips">
-          <button class="chip" type="button" data-add="transit" data-amount="100">+100만</button>
-          <button class="chip" type="button" data-reset="transit">초기화</button>
-        </div>
-      </div>
-      <div class="conv" id="transitConv"></div>
-    </div>
-
-    <div class="field" id="cultureField">
-      <label for="culture">도서 · 공연 · 영화 · 헬스장 <span class="hint">총급여 7,000만 원 이하만 30% 공제. PT·회원 입회금은 빠져요.</span></label>
-      <div class="input-row">
-        <div class="input-box">
-          <input id="culture" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
-          <span class="unit">만원</span>
-        </div>
-        <div class="chips">
-          <button class="chip" type="button" data-add="culture" data-amount="100">+100만</button>
-          <button class="chip" type="button" data-reset="culture">초기화</button>
-        </div>
-      </div>
-      <div class="conv" id="cultureConv"></div>
-    </div>
-  </section>
-
-  <!-- 결과 -->
-  <section class="result" id="resultCard" aria-live="polite">
-    <div class="label">내 주머니에 남는 예상 세금 절감액</div>
-    <div class="big" id="savingBig">-</div>
-    <div class="sub" id="savingSub">총급여를 입력하면 계산돼요</div>
-    <hr>
-    <div class="stat-grid">
-      <div class="stat"><div class="k">카드 소득공제</div><div class="v" id="deductionV">-</div></div>
-      <div class="stat"><div class="k">내 세율(지방세 포함)</div><div class="v" id="rateV">-</div></div>
-    </div>
-    <div class="explain" id="explainBox">
-      소득공제는 <b>세금을 바로 깎아 주는 게 아니라</b>, 세금을 매기는 기준(과세표준)을 낮춰 줘요. 그래서 <b>공제액 × 내 세율</b>만큼 실제로 덜 내는 구조예요.
-    </div>
-  </section>
-
-  <!-- 03 전략 -->
-  <section class="card">
-    <div class="sec-head"><div class="sec-no">03</div><div class="sec-title">10~12월 카드 전략</div></div>
-    <p class="sec-desc">남은 석 달, 어느 카드로 쓰는 게 유리한지 알려드려요.</p>
-    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
-    <div class="bar-label"><span id="barLeft"></span><span id="barRight"></span></div>
-    <div class="advice" id="adviceBox" style="margin-top:16px">총급여와 카드 사용액을 입력하면 전략이 나와요.</div>
-    <table class="cmp" id="cmpTable" hidden>
-      <thead>
-        <tr><th>100만 원 더 쓸 때</th><th>공제 늘어남</th><th>세금 줄어듦</th></tr>
-      </thead>
-      <tbody id="cmpBody"></tbody>
-    </table>
-    <p class="cmp-note" id="cmpNote" hidden></p>
-  </section>
-
-  <!-- 04 보너스 -->
-  <section class="card">
-    <div class="sec-head"><div class="sec-no">04</div><div class="sec-title">연금 · 고향사랑 보너스</div></div>
-    <p class="sec-desc">12월 31일까지 넣으면 <b>세금을 바로 깎아 주는</b> 세액공제예요.</p>
-
-    <div class="field">
-      <label for="pension">연금저축 납입액 <span class="hint">연 600만 원까지 인정</span></label>
-      <div class="input-row">
-        <div class="input-box">
-          <input id="pension" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
-          <span class="unit">만원</span>
-        </div>
-        <div class="chips">
-          <button class="chip" type="button" data-add="pension" data-amount="100">+100만</button>
-          <button class="chip" type="button" data-reset="pension">초기화</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="field">
-      <label for="irp">IRP 납입액 <span class="hint">연금저축과 합쳐 900만 원까지 인정</span></label>
-      <div class="input-row">
-        <div class="input-box">
-          <input id="irp" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
-          <span class="unit">만원</span>
-        </div>
-        <div class="chips">
-          <button class="chip" type="button" data-add="irp" data-amount="100">+100만</button>
-          <button class="chip" type="button" data-reset="irp">초기화</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="field">
-      <label for="hometown">고향사랑기부금 <span class="hint">10만 원까지 100%, 10~20만 원 44%, 그 초과분 16.5% 공제</span></label>
-      <div class="input-row">
-        <div class="input-box">
-          <input id="hometown" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
-          <span class="unit">만원</span>
-        </div>
-        <div class="chips">
-          <button class="chip" type="button" data-add="hometown" data-amount="10">+10만</button>
-          <button class="chip" type="button" data-reset="hometown">초기화</button>
-        </div>
-      </div>
-    </div>
-
-    <div style="margin-top:16px">
-      <div class="bonus-row"><span class="bk">연금계좌 세액공제 <span id="pensionRateTag"></span></span><span class="bv" id="pensionCreditV">0원</span></div>
-      <div class="bonus-row"><span class="bk">고향사랑기부금 세액공제 <span id="giftTag"></span></span><span class="bv" id="hometownCreditV">0원</span></div>
-      <div class="bonus-total"><span class="k">최대 세금 절감 한도 <span style="font-weight:400;font-size:12px;color:#6b7280">(낼 세금 내)</span></span><span class="v" id="bonusTotalV">0원</span></div>
-      <div id="bonusNote" style="margin-top:10px;font-size:12.5px;color:#4b5563;background:#f7f4ea;border:1px solid #e6dfc8;border-radius:10px;padding:10px 12px;line-height:1.55">
-        💡 <strong>실제 환급은 내가 미리 낸 세금(기납부세액·결정세액)이 남아 있을 때만 가능해요!</strong><br>
-        이미 낼 세금이 0원이면 세액공제를 더 받아도 통장으로 추가로 들어오는 돈은 없어요.
-      </div>
-      <div class="warn" id="bonusWarn" hidden></div>
-    </div>
-  </section>
-
-  <!-- 근거 -->
-  <details class="basis">
-    <summary>계산 근거 자세히 보기 <span class="arw">▼</span></summary>
-    <div class="basis-body">
-      <dl id="basisList">
-        <dt>총급여</dt><dd id="bSalary">-</dd>
-        <dt>최저사용금액 (총급여 × 25%)</dt><dd id="bThreshold">-</dd>
-        <dt>신용카드 등 사용액 합계</dt><dd id="bTotal">-</dd>
-        <div class="divider"></div>
-        <dt>공제율 적용 합계</dt><dd id="bBase">-</dd>
-        <dt>최저사용금액 차감</dt><dd id="bFloor">-</dd>
-        <dt>한도 적용 전 공제액</dt><dd id="bCalc">-</dd>
-        <dt>기본한도</dt><dd id="bBasic">-</dd>
-        <dt>전통시장·대중교통·문화 추가공제</dt><dd id="bExtra">-</dd>
-        <div class="divider"></div>
-        <dt>카드 소득공제액</dt><dd id="bDeduction">-</dd>
-        <dt>근로소득공제</dt><dd id="bEarned">-</dd>
-        <dt>4대보험료(개략)</dt><dd id="bSocial">-</dd>
-        <dt>기본공제</dt><dd id="bPersonal">-</dd>
-        <dt>과세표준 (공제 전 → 후)</dt><dd id="bTaxBase">-</dd>
-        <dt>산출세액 (전 → 후)</dt><dd id="bTax">-</dd>
-      </dl>
-    </div>
-  </details>
-
-  <footer>
-    <div class="foot-links">
-      <a class="ig" href="https://www.instagram.com/tax_save_ai/" target="_blank" rel="noopener">인스타그램</a>
-      <a href="https://blog.naver.com/kimgutae1214" target="_blank" rel="noopener">네이버 블로그</a>
-    </div>
-    <div class="disclaimer">
-      2026년 귀속(2026년 1월 1일 이후 사용분) 기준이에요. 조세특례제한법 제126조의2, 소득세법 제47조·제55조·제59조의3, 고향사랑e음 안내를 근거로 계산했어요.<br>
-      4대보험료와 부양가족 공제는 개략치라 실제 과세표준·세액과 차이가 날 수 있어요. 카드 공제는 소득공제 종합한도(2,500만 원)에도 포함돼요.<br>
-      근로소득세액공제·표준세액공제는 반영하지 않아 실제 환급액은 조금 달라질 수 있어요.<br>
-      이 계산기는 참고용이며, 정확한 금액은 홈택스 연말정산 미리보기와 회사 정산에서 확인해 주세요.
-    </div>
-    <div class="liability">
-      <div class="liability-head"><span class="ico">※</span>유의사항 및 면책 안내</div>
-      <p>본 계산기는 2026년 귀속 세법 기준에 따른 <b>참고용 일반 시뮬레이션</b>입니다. 개인의 실제 소득 구성, 부양가족·공제 요건, 세법 개정 및 해석에 따라 실제 세액과 다를 수 있습니다.</p>
-      <p>최종 세무 신고 및 절세 의사결정 전에는 반드시 <b>세무 전문가와 상담</b>하시기 바라며, 본 계산기 이용 및 결과 활용에 따른 모든 판단과 책임은 <b>이용자 본인</b>에게 있습니다.</p>
-    </div>
-    <p class="copy">만든 사람 @tax_save_ai</p>
-  </footer>
 </div>
 
-<script src="calculator.js"></script>
+<div class="page">
+
+  <header class="hero">
+    <div class="hero-tags">
+      <span class="pill pill-pink">🧮 2026년 귀속</span>
+    </div>
+    <!-- ✏️ v2.1 · 제목은 데스크톱·모바일 모두 2줄 고정 -->
+    <h1>2026 연말정산<br><span class="hl">간이 절세 계산기</span></h1>
+    <p class="lead">연금저축·IRP · 고향사랑기부금 · 출산·입양 세액공제를 슬라이더로 <b>3초 만에</b> 계산해 봐요!</p>
+    <!-- 🗓️ 기간 안내 (매년 1월 초 교체용): 아래 문구를 새 연도 기준으로 바꿔 주세요.
+         예) "12/31까지 지출분이 2027년 정산 대상이에요 (항목별 예외 있음)" -->
+    <p class="period-note">📅 <b>12/31까지</b> 지출분이 올해 정산 대상이에요 <span class="pn-sub">(항목별 예외 있음)</span></p>
+  </header>
+
+  <main>
+
+    <!-- ══════════ ① 계산하기 ══════════ -->
+    <section class="card calc" id="calc" aria-labelledby="calc-title">
+      <div class="sec-top">
+        <span class="pill pill-peach">✨ 예시로 채워져 있어요</span>
+        <button type="button" class="copy-btn" data-copy="calc" aria-label="계산기 칸 링크 복사">
+          <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          이 칸 링크 복사
+        </button>
+      </div>
+      <h2 class="sec-title" id="calc-title">지금 바로 계산해 보기</h2>
+      <p class="sec-sub">슬라이더를 움직이면 <b>예상 절세액</b>이 실시간으로 바뀌어요</p>
+
+      <div class="result" role="status" aria-live="polite">
+        <div class="result-label">💸 내 예상 절세액 <span class="result-sub">지방소득세 포함</span></div>
+        <div class="result-num" id="result-num"><span id="total">1,433,999</span><span class="unit">원</span></div>
+        <p class="result-fine" id="result-fine">기준일 2026.12.29 · 공포 전 항목(생애최초 취득세 감면 등) 계산 미반영</p>
+        <ul class="breakdown">
+          <li id="bd-pension-row"><span class="k"><span class="sw sw-p" aria-hidden="true"></span>🏦 연금저축·IRP</span><b id="bd-pension">990,000원</b></li>
+          <li id="bd-hometown-row"><span class="k"><span class="sw sw-h" aria-hidden="true"></span>🏡 고향사랑기부금</span><b id="bd-hometown">143,999원</b></li>
+          <li id="bd-birth-row"><span class="k"><span class="sw sw-b" aria-hidden="true"></span>👶 출산·입양</span><b id="bd-birth">300,000원</b></li>
+        </ul>
+        <p class="result-note" id="result-note">총급여 4,800만 원 · 연금 공제율 16.5% 적용 중이에요.</p>
+      </div>
+      <!-- v2.2 · 결과 내역 비율 막대: 결과 카드 바로 아래, 얇게 — 첫 화면의 총급여 슬라이더를 밀지 않는 위치 -->
+      <div class="stack" aria-hidden="true">
+        <span class="s-p" id="st-p" style="width:69%"></span>
+        <span class="s-h" id="st-h" style="width:10%"></span>
+        <span class="s-b" id="st-b" style="width:21%"></span>
+      </div>
+
+      <!-- 1. 총급여 -->
+      <div class="field">
+        <div class="field-head">
+          <div class="ft"><label class="field-title" for="salary">💼 나의 총급여 (연봉)</label></div>
+          <output class="field-val" id="salary-out" for="salary">4,800만 원</output>
+        </div>
+        <input type="range" id="salary" min="2000" max="12000" step="100" value="4800" aria-describedby="salary-hint">
+        <div class="chips" role="group" aria-label="총급여 빠른 선택">
+          <button type="button" class="chip" data-salary="3000">3,000만</button>
+          <button type="button" class="chip" data-salary="4000">4,000만</button>
+          <button type="button" class="chip" data-salary="5500">5,500만</button>
+          <button type="button" class="chip" data-salary="7000">7,000만</button>
+          <button type="button" class="chip" data-salary="10000">1억</button>
+        </div>
+        <p class="hint" id="salary-hint">총급여 <b>5,500만 원 이하</b>면 연금 세액공제율 <b class="c-blue">16.5%</b>, 넘으면 <b>13.2%</b>예요.</p>
+      </div>
+
+      <!-- 2. 연금저축 · IRP -->
+      <div class="field">
+        <div class="field-head">
+          <div class="ft">
+            <label class="field-title" for="pension">🏦 연금저축 납입액</label>
+            <span class="badge-ok" title="근거: 소득세법 §59의3">✓ 2026.12.29 공식 확인</span>
+          </div>
+          <output class="field-val" id="pension-out" for="pension">400만 원</output>
+        </div>
+        <input type="range" id="pension" min="0" max="900" step="10" value="400" aria-describedby="pension-hint">
+        <div class="field-head" style="margin-top:6px">
+          <div class="ft"><label class="field-title" for="irp">📈 IRP 납입액</label></div>
+          <output class="field-val" id="irp-out" for="irp">200만 원</output>
+        </div>
+        <input type="range" id="irp" min="0" max="900" step="10" value="200" aria-describedby="pension-hint">
+        <div class="chips" role="group" aria-label="연금계좌 빠른 선택">
+          <button type="button" class="chip" id="btn-pension-600">연금저축만 600만</button>
+          <button type="button" class="chip" id="btn-pension-full">900만 풀 채우기 ✨</button>
+          <button type="button" class="chip" id="btn-pension-clear">비우기</button>
+        </div>
+        <p class="hint" id="pension-hint">연금계좌 세액공제 — 연금저축 연 600만 · IRP 합산 연 900만 원 한도 (소득세법 §59의3). <b>12월 31일 입금분까지</b> 인정!</p>
+        <p class="hint live" id="pension-live" hidden></p>
+      </div>
+
+      <!-- 3. 고향사랑기부금 -->
+      <div class="field">
+        <div class="field-head">
+          <div class="ft">
+            <label class="field-title" for="hometown">🏡 고향사랑기부금</label>
+            <span class="badge-ok" title="근거: 조세특례제한법 §58 (2026년 기부분)">✓ 2026.12.29 공식 확인</span>
+          </div>
+          <output class="field-val" id="hometown-out" for="hometown">20만 원</output>
+        </div>
+        <input type="range" id="hometown" min="0" max="2000" step="10" value="20" aria-describedby="hometown-hint">
+        <div class="chips" role="group" aria-label="고향사랑기부금 빠른 선택">
+          <button type="button" class="chip" data-hometown="0">0원</button>
+          <button type="button" class="chip" data-hometown="10">10만</button>
+          <button type="button" class="chip" data-hometown="20">20만</button>
+          <button type="button" class="chip" data-hometown="30">30만</button>
+          <button type="button" class="chip" data-hometown="50">50만</button>
+          <button type="button" class="chip" data-hometown="100">100만</button>
+        </div>
+        <p class="hint" id="hometown-hint">10만 원까지 <b>100%</b> · 10~20만 원 <b class="c-peach">44%</b> · 20만 원 초과 <b>16.5%</b> (조특법 §58, 2026년 기부분~). 답례품은 따로 최대 30%!</p>
+        <p class="hint live" id="hometown-live" hidden></p>
+        <p class="hint" id="hometown-floor-note">※ 국세·지방소득세 각각 원 미만 절사 기준(예: 10만 원 → 99,999원, 20만 원 → 143,999원)으로 계산됩니다.</p>
+      </div>
+
+      <!-- 4. 출산·입양 세액공제 -->
+      <div class="field">
+        <div class="field-head">
+          <div class="ft">
+            <span class="field-title">👶 출산·입양 세액공제</span>
+            <span class="badge-ok" title="근거: 소득세법 §59조의2③">✓ 2026.12.29 공식 확인</span>
+          </div>
+          <output class="field-val" id="birth-out">30만 원</output>
+        </div>
+        <p class="hint">2026년에 출산하거나 입양 신고한 자녀가 있을 때 (신고한 순서 기준)</p>
+        <div class="counter-list">
+          <div class="counter">
+            <div class="c-head">
+              <span class="c-name">👶 첫째</span><span class="c-amt">연 30만 원</span>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-birth="first" data-delta="-1" aria-label="첫째 수 줄이기">−</button>
+              <span class="step-num" id="birth-first">1</span>
+              <button type="button" class="step-btn" data-birth="first" data-delta="1" aria-label="첫째 수 늘리기">+</button>
+            </div>
+          </div>
+          <div class="counter">
+            <div class="c-head">
+              <span class="c-name">👶 둘째</span><span class="c-amt">연 50만 원</span>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-birth="second" data-delta="-1" aria-label="둘째 수 줄이기">−</button>
+              <span class="step-num" id="birth-second">0</span>
+              <button type="button" class="step-btn" data-birth="second" data-delta="1" aria-label="둘째 수 늘리기">+</button>
+            </div>
+          </div>
+          <div class="counter">
+            <div class="c-head">
+              <span class="c-name">👶 셋째 이상</span><span class="c-amt">연 70만 원</span>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-birth="third" data-delta="-1" aria-label="셋째 이상 수 줄이기">−</button>
+              <span class="step-num" id="birth-third">0</span>
+              <button type="button" class="step-btn" data-birth="third" data-delta="1" aria-label="셋째 이상 수 늘리기">+</button>
+            </div>
+          </div>
+        </div>
+        <p class="hint">소득세법 §59조의2③ — 낼 세금보다 공제가 크면 남는 금액은 환급되지 않아요.</p>
+      </div>
+
+      <div class="mini-total" aria-hidden="true">
+        <span>💸 예상 절세액</span>
+        <b id="mini-total">1,433,999원</b>
+      </div>
+    </section>
+
+    <div class="conn" aria-hidden="true"><span class="c-dot c-a"></span><span class="c-line"></span><span class="c-dot c-b"></span></div>
+
+    <!-- ══════════ ② 절세 체크 ══════════ -->
+    <section class="card" id="checklist" aria-labelledby="checklist-title">
+      <div class="sec-top">
+        <span class="badge-ok">✓ 2026.12.29 공식 확인</span>
+        <button type="button" class="copy-btn" data-copy="checklist" aria-label="절세 체크리스트 칸 링크 복사">
+          <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          이 칸 링크 복사
+        </button>
+      </div>
+      <h2 class="sec-title" id="checklist-title">✅ 연말정산 마감 체크리스트</h2>
+      <p class="sec-sub">눌러서 하나씩 체크해 봐요</p>
+      <!-- v2.2 · 체크리스트 진행 바 + n / 5 완료 -->
+      <div class="check-prog" aria-hidden="true">
+        <div class="check-bar"><span id="check-fill"></span></div>
+        <span class="check-count" id="check-count">0 / 5 완료</span>
+      </div>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-check="pension"><span>⏰ <b>12/31까지</b> 연금저축·IRP 납입 완료하기 (입금분까지 인정)</span></label></li>
+        <li><label><input type="checkbox" data-check="hometown"><span>🏡 고향사랑기부금, 20만 원까지는 <b>44%</b> 공제 (10만 → 20만 원 구간)</span></label></li>
+        <li><label><input type="checkbox" data-check="arts"><span>🎨 초등 2학년 이하·9세 미만 자녀 <b>예체능 학원비</b> 납입증명서 챙기기</span></label></li>
+        <li><label><input type="checkbox" data-check="child"><span>👧 자녀세액공제는 2026년 <b>9세 이상</b>부터 (2017년생은 제외)</span></label></li>
+        <li><label><input type="checkbox" data-check="jan"><span>🧾 2027년 1월, 홈택스 <b>간소화 자료</b> 열리면 꼭 확인하기</span></label></li>
+      </ul>
+    </section>
+
+    <div class="conn" aria-hidden="true"><span class="c-dot c-a"></span><span class="c-line"></span><span class="c-dot c-b"></span></div>
+
+    <!-- ══════════ 참고(공포 전) ══════════ -->
+    <section class="card note-card" id="note" aria-labelledby="note-title">
+      <div class="sec-top">
+        <span class="pill pill-peach">⚠️ 참고 · 공포 전</span>
+        <button type="button" class="copy-btn" data-copy="note" aria-label="참고(공포 전) 칸 링크 복사">
+          <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          이 칸 링크 복사
+        </button>
+      </div>
+      <h2 id="note-title">🏠 생애최초 주택 취득세 감면 개정안</h2>
+      <p>2026.12.29 국회 본회의를 통과했지만 <b>아직 공포되지 않았어요</b>. 2027.1.1 시행 예정으로 <b>오피스텔 포함</b> · <b>40세 미만 청년 감면 한도 200만 → 300만 원</b> 내용이 담겼어요. 공포 전 법안이라 <b>이 계산기에는 넣지 않았어요.</b></p>
+      <p class="tiny">근거: 지방세특례제한법 일부개정법률안 (2026.12.29 본회의 원안가결 · 공포 전)</p>
+    </section>
+
+    <div class="conn" aria-hidden="true"><span class="c-dot c-a"></span><span class="c-line"></span><span class="c-dot c-b"></span></div>
+
+    <!-- ══════════ ③ 더 보기 (아코디언) ══════════ -->
+    <div class="more" id="more">
+      <div class="more-head">
+        <h2 class="more-title">③ 더 보기</h2>
+        <p class="more-sub">공개 도구 · 토스 미니앱 · 피클 미니앱 · SNS — 누르면 펼쳐져요</p>
+      </div>
+
+      <!-- 공개 도구 -->
+      <details class="acc" id="tools">
+        <summary>
+          <span class="acc-ico" aria-hidden="true">🧰</span>
+          <span class="acc-txt">
+            <span class="acc-title">공개 도구</span>
+            <span class="acc-sub">브라우저에서 바로 쓰는 무료 계산기 4개</span>
+          </span>
+          <button type="button" class="copy-btn" data-copy="tools" aria-label="공개 도구 칸 링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span class="cb-t">이 칸 링크 복사</span>
+          </button>
+          <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="acc-body">
+          <p class="acc-lead">브라우저에서 바로 쓰는 무료 계산기예요</p>
+          <div class="link-list">
+            <a class="link-card" href="https://kimgutae1214.github.io/tax-save-ai-2026/" target="_blank" rel="noopener noreferrer">
+              <span class="link-ico" aria-hidden="true">💸</span>
+              <span class="link-body"><b>카드·월세까지 전체 계산기</b><small>2026 연말정산 · 카드·연금·기부금·월세 한 번에</small></span>
+              <span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-card" href="https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/" target="_blank" rel="noopener noreferrer">
+              <span class="link-ico" aria-hidden="true">📈</span>
+              <span class="link-body"><b>2026 통합고용증대세액공제 계산기</b><small>서류를 올리면 공제액을 자동 계산 · 사업자용</small></span>
+              <span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-card" href="https://kimgutae1214.github.io/tax-save-ai-2026/card-25/" target="_blank" rel="noopener noreferrer">
+              <span class="link-ico" aria-hidden="true">💳</span>
+              <span class="link-body"><b>연말정산 카드 25% 체커</b><small>내 카드 사용액, 얼마 돌려받을까?</small></span>
+              <span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <div class="link-card is-plain">
+              <span class="link-ico" aria-hidden="true">📅</span>
+              <span class="link-body"><b>2027 연차 황금연휴 조합기</b><small>연차 1일로 최고 6일 쉬는 조합 찾기</small><span class="tag">공개 주소 준비 중 · 피클 앱 미니앱 스토어</span></span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 토스 미니앱 -->
+      <details class="acc" id="toss">
+        <summary>
+          <span class="acc-ico" aria-hidden="true">📱</span>
+          <span class="acc-txt">
+            <span class="acc-title">토스 미니앱</span>
+            <span class="acc-sub">토스 앱에서도 바로 쓸 수 있어요 (앱인토스)</span>
+          </span>
+          <button type="button" class="copy-btn" data-copy="toss" aria-label="토스 미니앱 칸 링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span class="cb-t">이 칸 링크 복사</span>
+          </button>
+          <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="acc-body">
+          <p class="acc-lead">토스 앱에서도 바로 쓸 수 있어요 (앱인토스)</p>
+          <div class="link-list">
+            <a class="link-card" href="https://minion.toss.im/1Qe7nbsn" target="_blank" rel="noopener noreferrer">
+              <span class="link-ico" aria-hidden="true">🪙</span>
+              <span class="link-body"><b>오늘 얼마 쓸까</b><small>남은 예산으로 오늘 쓸 수 있는 딱 그만큼</small></span>
+              <span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-card" href="https://minion.toss.im/PiUcCFv8" target="_blank" rel="noopener noreferrer">
+              <span class="link-ico" aria-hidden="true">🍻</span>
+              <span class="link-body"><b>각자 낸 돈 N빵</b><small>1·2차 각자 낸 돈, 최소 송금으로 딱 N빵!</small></span>
+              <span class="link-go" aria-hidden="true">↗</span>
+            </a>
+            <div class="link-card is-plain">
+              <span class="link-ico" aria-hidden="true">⚖️</span>
+              <span class="link-body"><b>100g당 가성비 비교</b><small>토스 앱에서 ‘100g당 가성비 비교’를 검색해 주세요</small><span class="tag">검색 안내 · 공유 링크 준비 중</span></span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 피클 미니앱 스토어 -->
+      <details class="acc" id="pickle">
+        <summary>
+          <span class="acc-ico" aria-hidden="true">🛍️</span>
+          <span class="acc-txt">
+            <span class="acc-title">피클 미니앱 스토어</span>
+            <span class="acc-sub">피클 앱 → 미니앱 스토어에서 이름으로 찾아요</span>
+          </span>
+          <button type="button" class="copy-btn" data-copy="pickle" aria-label="피클 미니앱 스토어 칸 링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span class="cb-t">이 칸 링크 복사</span>
+          </button>
+          <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="acc-body">
+          <p class="acc-lead">피클 앱 → 미니앱 스토어에서 이름으로 찾아요 (공개 웹 주소는 아직 없어요)</p>
+          <ul class="pickle-list">
+            <li>💸 2026 연말정산 절세 계산기 <span class="dot">스토어</span></li>
+            <li>📈 2026 통합고용증대세액공제 계산기 <span class="dot">스토어</span></li>
+            <li>📅 2027 연차 황금연휴 조합기 <span class="dot">스토어</span></li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- SNS -->
+      <details class="acc" id="sns">
+        <summary>
+          <span class="acc-ico" aria-hidden="true">📣</span>
+          <span class="acc-txt">
+            <span class="acc-title">SNS 채널</span>
+            <span class="acc-sub">매일 생활 세법·절세 꿀팁을 올려요</span>
+          </span>
+          <button type="button" class="copy-btn" data-copy="sns" aria-label="SNS 채널 칸 링크 복사">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span class="cb-t">이 칸 링크 복사</span>
+          </button>
+          <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="acc-body">
+          <p class="acc-lead">매일 생활 세법·절세 꿀팁을 올려요</p>
+          <div class="sns-grid">
+            <a class="sns-card" href="https://www.instagram.com/tax_save_ai/" target="_blank" rel="noopener noreferrer">
+              <span class="s-ico" aria-hidden="true">📸</span><b>@tax_save_ai</b><small>인스타그램 · 생활 세법</small>
+            </a>
+            <a class="sns-card" href="https://www.youtube.com/@tax_save_ai" target="_blank" rel="noopener noreferrer">
+              <span class="s-ico" aria-hidden="true">▶️</span><b>@tax_save_ai</b><small>유튜브 쇼츠</small>
+            </a>
+            <a class="sns-card" href="https://www.instagram.com/today_ai_20sec/" target="_blank" rel="noopener noreferrer">
+              <span class="s-ico" aria-hidden="true">📸</span><b>@today_ai_20sec</b><small>인스타그램 · AI 20초</small>
+            </a>
+            <a class="sns-card" href="https://www.youtube.com/@today_ai_20sec" target="_blank" rel="noopener noreferrer">
+              <span class="s-ico" aria-hidden="true">▶️</span><b>@today_ai_20sec</b><small>유튜브 쇼츠</small>
+            </a>
+            <a class="sns-card wide" href="https://blog.naver.com/kimgutae1214" target="_blank" rel="noopener noreferrer">
+              <span class="s-ico" aria-hidden="true">📝</span><span class="s-body"><b>네이버 블로그</b><small>생활 세법과 AI 이야기</small></span>
+            </a>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <footer class="foot">
+      <p>ℹ️ <b>참고용 간이 계산</b>이며, 실제 연말정산 결과는 홈택스·세무 전문가 확인 기준입니다.</p>
+      <p>기준일 2026.12.29<span class="dot">·</span>2026년 귀속 세법 기준<span class="dot">·</span>@tax_save_ai</p>
+    </footer>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<noscript>
+  <p style="text-align:center;padding:16px;color:#5A6573">계산기를 사용하려면 브라우저의 자바스크립트를 켜 주세요.</p>
+</noscript>
+
 <script>
 (function () {
   'use strict';
-  var MAN = 10000;
-  var state = { children: 0, other: 0 };
-  var lastResult = null;
+
+  /* ─────────── 상수 (2026년 귀속) ─────────── */
+  var PENSION = { pensionCap: 6000000, combinedCap: 9000000, highRate: 0.165, lowRate: 0.132, threshold: 55000000 };
+  var HOMETOWN = { cap: 20000000, band1: 100000, band2: 100000, band2Rate: 0.40, band3Rate: 0.15, giftRate: 0.30, local: 0.10 };
+  var BIRTH = { first: 300000, second: 500000, third: 700000 };
+  var MAX_BIRTH_EACH = 5;
+
+  var state = { salaryMan: 4800, pensionMan: 400, irpMan: 200, hometownMan: 20, birth: { first: 1, second: 0, third: 0 } };
 
   var $ = function (id) { return document.getElementById(id); };
-  var inputs = ['salary', 'credit', 'debit', 'market', 'transit', 'culture', 'pension', 'irp', 'hometown'];
+  var salaryEl = $('salary'), pensionEl = $('pension'), irpEl = $('irp'), hometownEl = $('hometown');
 
-  function val(id) {
-    var el = $(id);
-    if (!el) return 0;
-    var v = parseFloat(el.value);
-    if (!isFinite(v) || v < 0) return 0;
-    return Math.round(v);
-  }
-  function wonText(w) {
-    var v = Math.round(w);
-    if (v === 0) return '0원';
-    return v.toLocaleString('ko-KR') + '원';
-  }
-  function manText(w) {
-    var man = Math.round(w / 100) / 100; // 만 원 단위(소수 둘째 자리)
+  function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function wonText(n) { return won(n) + '원'; }
+  function manText(man) {
+    if (man === 0) return '0원';
+    if (man % 10000 === 0) return (man / 10000).toLocaleString('ko-KR') + '억 원';
     return man.toLocaleString('ko-KR') + '만 원';
   }
-  function compact(w) {
-    var v = Math.round(w);
-    if (v >= MAN) {
-      var man = v / MAN;
-      var s = (Math.round(man * 10) / 10).toLocaleString('ko-KR');
-      return s + '만 원';
-    }
-    return v.toLocaleString('ko-KR') + '원';
-  }
-  function pct(r) { return (Math.round(r * 1000) / 10) + '%'; }
 
-  function readInputs() {
+  /* ─────────── 계산 로직 ─────────── */
+  function calcPension() {
+    var salary = state.salaryMan * 10000;
+    var pensionIn = state.pensionMan * 10000;
+    var irpIn = state.irpMan * 10000;
+    var pensionApplied = Math.min(pensionIn, PENSION.pensionCap);
+    var base = Math.min(pensionApplied + irpIn, PENSION.combinedCap);
+    var isHigh = salary > 0 && salary <= PENSION.threshold;
+    var rate = isHigh ? PENSION.highRate : PENSION.lowRate;
     return {
-      salary: val('salary') * MAN,
-      credit: val('credit') * MAN,
-      debit: val('debit') * MAN,
-      market: val('market') * MAN,
-      transit: val('transit') * MAN,
-      culture: val('culture') * MAN,
-      pension: val('pension') * MAN,
-      irp: val('irp') * MAN,
-      hometown: val('hometown') * MAN,
-      children: state.children,
-      spouse: $('spouse').checked ? 1 : 0,
-      otherDependents: state.other
+      credit: Math.round(base * rate),
+      base: base,
+      rate: rate,
+      ratePct: isHigh ? '16.5%' : '13.2%',
+      remaining: PENSION.combinedCap - base,
+      pensionOver: Math.max(0, pensionIn - PENSION.pensionCap),
+      over: Math.max(0, pensionApplied + irpIn - PENSION.combinedCap),
+      isHigh: isHigh
     };
   }
 
-  function renderConvs() {
-    ['salary', 'credit', 'debit', 'market', 'transit', 'culture'].forEach(function (id) {
-      var el = $(id + 'Conv');
-      if (!el) return;
-      var v = val(id) * MAN;
-      el.textContent = v > 0 ? '= ' + wonText(v) : '';
-    });
+  // 고향사랑기부금 세액공제 (조특법 §58) — 10만 원 이하 100/110, 10~20만 원 40%, 20만 초과 15% (지방소득세 포함)
+  function calcHometown() {
+    var amount = Math.min(state.hometownMan * 10000, HOMETOWN.cap);
+    var b1 = Math.min(amount, HOMETOWN.band1);
+    var t1 = Math.floor(b1 * 100 / 110), c1 = t1 + Math.floor(t1 * HOMETOWN.local);
+    var b2 = Math.max(0, Math.min(amount - HOMETOWN.band1, HOMETOWN.band2));
+    var t2 = Math.floor(b2 * HOMETOWN.band2Rate), c2 = t2 + Math.floor(t2 * HOMETOWN.local);
+    var b3 = Math.max(0, amount - HOMETOWN.band1 - HOMETOWN.band2);
+    var t3 = Math.floor(b3 * HOMETOWN.band3Rate), c3 = t3 + Math.floor(t3 * HOMETOWN.local);
+    return { credit: c1 + c2 + c3, amount: amount, gift: Math.floor(amount * HOMETOWN.giftRate) };
   }
 
-  function setChildren(k) {
-    state.children = k;
-    var btns = document.querySelectorAll('#childSeg button');
-    for (var i = 0; i < btns.length; i++) {
-      var b = btns[i];
-      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-child')) === k));
-    }
+  function calcBirth() {
+    var b = state.birth;
+    return b.first * BIRTH.first + b.second * BIRTH.second + b.third * BIRTH.third;
   }
 
-  function setOther(k) {
-    state.other = k;
-    var btns = document.querySelectorAll('#otherSeg button');
-    for (var i = 0; i < btns.length; i++) {
-      var b = btns[i];
-      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-other')) === k));
-    }
+  /* ─────────── 슬라이더 트랙 채움 ─────────── */
+  function paintRange(el) {
+    var min = Number(el.min), max = Number(el.max), val = Number(el.value);
+    var pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+    el.style.setProperty('--p', pct.toFixed(1) + '%');
   }
 
+  /* ─────────── 결과 내역 비율 막대 (시각 전용) ─────────── */
+  function paintStack(p, h, b, total) {
+    var sp = $('st-p'), sh = $('st-h'), sb = $('st-b');
+    if (!sp || !sh || !sb) return;
+    if (total <= 0) { sp.style.width = '0%'; sh.style.width = '0%'; sb.style.width = '0%'; return; }
+    sp.style.width = (p / total * 100).toFixed(2) + '%';
+    sh.style.width = (h / total * 100).toFixed(2) + '%';
+    sb.style.width = (b / total * 100).toFixed(2) + '%';
+  }
+
+  /* ─────────── 렌더 ─────────── */
+  var lastTotal = -1;
   function render() {
-    renderConvs();
-    var input = readInputs();
-    var salary = input.salary;
+    var p = calcPension(), h = calcHometown(), b = calcBirth();
+    var total = p.credit + h.credit + b;
 
-    // 문화체육 입력칸은 총급여 7,000만 원 초과면 숨긴다
-    var cultureField = $('cultureField');
-    if (salary > 70000000) {
-      cultureField.style.display = 'none';
-      $('culture').value = '';
+    $('total').textContent = won(total);
+    $('mini-total').textContent = wonText(total);
+    $('bd-pension').textContent = wonText(p.credit);
+    $('bd-hometown').textContent = wonText(h.credit);
+    $('bd-birth').textContent = wonText(b);
+    $('bd-pension-row').classList.toggle('zero', p.credit === 0);
+    $('bd-hometown-row').classList.toggle('zero', h.credit === 0);
+    $('bd-birth-row').classList.toggle('zero', b === 0);
+    paintStack(p.credit, h.credit, b, total);
+
+    var rn = $('result-num');
+    if (lastTotal !== -1 && total !== lastTotal) {
+      rn.classList.remove('pop');
+      void rn.offsetWidth;
+      rn.classList.add('pop');
+    }
+    lastTotal = total;
+
+    $('result-note').textContent = total === 0
+      ? '슬라이더를 움직이면 예상 절세액이 여기에 바로 나타나요 ✨'
+      : '총급여 ' + manText(state.salaryMan) + ' · 연금 공제율 ' + p.ratePct + ' 적용 중이에요. 낼 세금이 없으면 공제액도 0원이 될 수 있어요.';
+
+    $('salary-out').textContent = manText(state.salaryMan);
+    paintRange(salaryEl);
+
+    $('pension-out').textContent = manText(state.pensionMan);
+    $('irp-out').textContent = manText(state.irpMan);
+    paintRange(pensionEl); paintRange(irpEl);
+
+    var pl = $('pension-live');
+    var pMsg = '';
+    if (p.over > 0) {
+      pMsg = '⚠️ 합산 900만 원을 넘는 ' + manText(p.over / 10000) + '은 공제 대상이 아니에요.';
+    } else if (p.pensionOver > 0) {
+      pMsg = '💡 연금저축은 600만 원까지만 인정돼요. 남는 ' + manText(p.pensionOver / 10000) + '은 IRP로 채워 보세요!';
+    } else if (p.remaining > 0) {
+      var more = Math.round(p.remaining * p.rate);
+      pMsg = '✨ 한도가 ' + manText(p.remaining / 10000) + ' 남았어요 · 세액공제 최대 ' + wonText(more) + ' 더 받을 수 있어요!';
     } else {
-      cultureField.style.display = '';
+      pMsg = '🎉 900만 원 한도를 꽉 채웠어요!';
     }
-    input.culture = val('culture') * MAN;
+    pl.textContent = pMsg;
+    pl.hidden = false;
 
-    if (!salary) {
-      $('savingBig').textContent = '-';
-      $('savingSub').textContent = '총급여를 입력하면 계산돼요';
-      $('deductionV').textContent = '-';
-      $('rateV').textContent = '-';
-      $('adviceBox').textContent = '총급여와 카드 사용액을 입력하면 전략이 나와요.';
-      $('cmpTable').hidden = true;
-      $('cmpNote').hidden = true;
-      $('barFill').style.width = '0%';
-      $('barLeft').textContent = '';
-      $('barRight').textContent = '';
-      renderBonus(null, input);
-      renderBasis(null, input);
-      return;
-    }
-
-    var res = Calculator.calculate(input);
-    lastResult = res;
-
-    // 결과 카드
-    $('savingBig').textContent = wonText(res.tax.saving);
-    var sub;
-    if (!res.card.eligible) {
-      sub = '아직 25% 문턱(최저사용금액) 전이라 카드 공제가 0원이에요';
-    } else if (res.tax.saving === 0) {
-      sub = '카드 공제는 받지만 세금이 이미 0원이라 절감액이 없어요';
+    $('hometown-out').textContent = manText(state.hometownMan);
+    paintRange(hometownEl);
+    var hl = $('hometown-live');
+    var hMsg = '';
+    if (h.amount === 0) {
+      hMsg = '💡 10만 원까지는 100% 공제! 10~20만 원 구간은 44%로 가장 이득이에요.';
+    } else if (h.amount <= 100000) {
+      hMsg = '🏡 100% 공제 구간이에요! (소득세 + 지방소득세 포함)';
+    } else if (h.amount <= 200000) {
+      hMsg = '🎉 44% 공제 구간! 답례품·포인트 최대 ' + wonText(h.gift) + '(30%)은 별도 혜택이에요.';
     } else {
-      sub = '카드 소득공제 ' + compact(res.card.deduction) + ' × 내 세율 ' + pct(res.tax.marginalRate);
+      hMsg = '💡 20만 원을 넘는 금액은 16.5% 공제로 돌아가요 · 답례품·포인트 최대 ' + wonText(h.gift) + '(30%)은 별도!';
     }
-    $('savingSub').textContent = sub;
-    $('deductionV').textContent = wonText(res.card.deduction);
-    $('rateV').textContent = pct(res.tax.marginalRate);
+    hl.textContent = hMsg;
+    hl.hidden = false;
 
-    // 전략
-    renderBar(res);
-    renderAdvice(res);
+    $('birth-out').textContent = (b === 0 ? '0원' : manText(b / 10000));
+    $('birth-first').textContent = state.birth.first;
+    $('birth-second').textContent = state.birth.second;
+    $('birth-third').textContent = state.birth.third;
 
-    // 보너스
-    renderBonus(res, input);
-
-    // 근거
-    renderBasis(res, input);
-  }
-
-  function renderBar(res) {
-    var c = res.card;
-    var fill = $('barFill');
-    if (!c.threshold) {
-      fill.style.width = '0%';
-      $('barLeft').textContent = '';
-      $('barRight').textContent = '';
-      return;
-    }
-    var ratio = c.totalUsage / c.threshold;
-    fill.style.width = Math.min(100, ratio * 100) + '%';
-    fill.className = ratio >= 1 ? 'bar-fill full' : 'bar-fill';
-    $('barLeft').innerHTML = '25% 문턱 <b>' + compact(c.threshold) + '</b> 중 ' + compact(c.totalUsage) + ' 사용';
-    $('barRight').textContent = Math.round(ratio * 100) + '%';
-  }
-
-  function renderAdvice(res) {
-    var box = $('adviceBox');
-    var s = res.strategy;
-    var c = res.card;
-    var html = '';
-
-    if (s.caseName === 'before_threshold') {
-      html = '아직 <b>25% 문턱</b> 전이에요. 총급여의 25%인 ' + wonText(c.threshold) +
-        '까지 <span class="hl">' + wonText(s.gapToThreshold) + ' 남았어요.</span><br>' +
-        '문턱까지는 어떤 카드로 써도 공제 차이가 없어요. 그래서 이 구간은 <b>포인트·할인 혜택이 큰 신용카드</b>로 채우는 게 유리해요.';
-    } else if (s.caseName === 'maxed') {
-      html = '이미 <b>카드 공제 한도를 다 채우셨어요.</b> (최대 ' + wonText(c.maxDeduction) + ')<br>' +
-        '남은 기간엔 연말정산보다 <span class="hl">카드 자체 할인·적립 혜택이 큰 카드</span>를 쓰세요. 더 써도 공제는 늘지 않아요.';
-    } else {
-      html = '<b>25% 문턱을 넘었어요.</b> 지금부터는 <span class="hl">체크카드·현금영수증(30%)이나 전통시장·대중교통(40%)</span>이 신용카드(15%)보다 2배 이상 유리해요.<br>' +
-        '한도까지 <b>' + wonText(s.room) + '</b> 여유가 있어요.';
-    }
-
-    // 남은 여유가 있으면 제일 유리한 수단을 짚어 준다
-    if (s.caseName === 'over_threshold' && s.room > 0) {
-      var bestKey = null, bestVal = -1;
-      var order = ['market', 'transit', 'culture', 'debit', 'credit'];
-      for (var i = 0; i < order.length; i++) {
-        var k = order[i];
-        if (k === 'culture' && !c.cultureEligible) continue;
-        var v = s.trials[k].addedSaving;
-        if (v > bestVal) { bestVal = v; bestKey = k; }
-      }
-      var names = { market: '전통시장', transit: '대중교통', culture: '도서·공연', debit: '체크카드·현금영수증', credit: '신용카드' };
-      if (bestKey && bestVal > 0) {
-        html += '<br>지금 100만 원을 더 쓴다면 <b>' + names[bestKey] + '</b>이 가장 유리해요(세금 ' + wonText(bestVal) + ' 절감).';
-      }
-    }
-    box.innerHTML = html;
-
-    // 비교 표
-    var rows = [
-      { k: 'credit', name: '신용카드', rate: '15%' },
-      { k: 'debit', name: '체크카드·현금영수증', rate: '30%' },
-      { k: 'market', name: '전통시장', rate: '40%' },
-      { k: 'transit', name: '대중교통', rate: '40%' }
-    ];
-    if (c.cultureEligible) rows.push({ k: 'culture', name: '도서·공연·영화·헬스장', rate: '30%' });
-
-    var maxAdded = 0;
-    rows.forEach(function (r) { maxAdded = Math.max(maxAdded, res.strategy.trials[r.k].addedSaving); });
-
-    var body = $('cmpBody');
-    body.innerHTML = '';
-    rows.forEach(function (r) {
-      var t = res.strategy.trials[r.k];
-      var tr = document.createElement('tr');
-      var isBest = maxAdded > 0 && t.addedSaving === maxAdded;
-      if (isBest) tr.className = 'best';
-      tr.innerHTML = '<td>' + r.name + '<span class="rate">' + r.rate + '</span>' +
-        (isBest ? '<span class="best-flag">유리</span>' : '') + '</td>' +
-        '<td>' + wonText(t.addedDeduction) + '</td>' +
-        '<td>' + wonText(t.addedSaving) + '</td>';
-      body.appendChild(tr);
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-salary]'), function (c) {
+      c.classList.toggle('on', Number(c.getAttribute('data-salary')) === state.salaryMan);
     });
-    $('cmpTable').hidden = false;
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-hometown]'), function (c) {
+      c.classList.toggle('on', Number(c.getAttribute('data-hometown')) === state.hometownMan);
+    });
+    $('btn-pension-600').classList.toggle('on', state.pensionMan === 600 && state.irpMan === 0);
+    $('btn-pension-full').classList.toggle('on', state.pensionMan === 600 && state.irpMan === 300);
+    $('btn-pension-clear').classList.toggle('on', state.pensionMan === 0 && state.irpMan === 0);
 
-    var note = $('cmpNote');
-    note.hidden = false;
-    if (s.caseName === 'maxed') {
-      note.textContent = '한도를 다 채워서 어떤 카드로 써도 공제는 늘지 않아요. 표는 참고용이에요.';
-    } else if (s.caseName === 'before_threshold') {
-      note.textContent = '문턱을 넘기 전에는 어느 수단으로 써도 공제 차이가 거의 없어요. 문턱을 넘긴 뒤부터 표의 차이가 생겨요.';
-    } else {
-      note.textContent = '한도까지 남은 여유가 줄면 추가 공제가 0원이 될 수 있어요. 표는 지금 100만 원을 더 쓸 때의 차이예요.';
-    }
+    Array.prototype.forEach.call(document.querySelectorAll('.step-btn'), function (btn) {
+      var k = btn.getAttribute('data-birth'), d = Number(btn.getAttribute('data-delta'));
+      var v = state.birth[k];
+      btn.disabled = (d < 0 && v <= 0) || (d > 0 && v >= MAX_BIRTH_EACH);
+    });
   }
 
-  function renderBonus(res, input) {
-    if (!res) {
-      $('pensionCreditV').textContent = '0원';
-      $('hometownCreditV').textContent = '0원';
-      $('bonusTotalV').textContent = '0원';
-      $('pensionRateTag').textContent = '';
-      $('giftTag').textContent = '';
-      $('bonusWarn').hidden = true;
-      return;
-    }
-    $('pensionCreditV').textContent = wonText(res.pension.credit);
-    $('pensionRateTag').textContent = res.pension.base > 0 ? '(' + pct(res.pension.rate) + ')' : '';
-    $('hometownCreditV').textContent = wonText(res.hometown.credit);
-    $('giftTag').textContent = res.hometown.gift > 0 ? '(답례품 최대 ' + compact(res.hometown.gift) + ')' : '';
-    $('bonusTotalV').textContent = wonText(res.bonus.total);
+  /* ─────────── 계산기 이벤트 ─────────── */
+  salaryEl.addEventListener('input', function () { state.salaryMan = Number(salaryEl.value); render(); });
+  pensionEl.addEventListener('input', function () { state.pensionMan = Number(pensionEl.value); render(); });
+  irpEl.addEventListener('input', function () { state.irpMan = Number(irpEl.value); render(); });
+  hometownEl.addEventListener('input', function () { state.hometownMan = Number(hometownEl.value); render(); });
 
-    var warn = $('bonusWarn');
-    if (res.bonus.exceedsTax) {
-      warn.hidden = false;
-      warn.innerHTML = '예상 산출세액(' + wonText(res.bonus.availableTax) + ')보다 세액공제 합계가 커요. 세액공제는 낼 세금까지만 인정되니, 초과분은 돌려받지 못해요.';
-    } else {
-      warn.hidden = true;
-    }
-  }
-
-  function renderBasis(res, input) {
-    var ids = ['bSalary', 'bThreshold', 'bTotal', 'bBase', 'bFloor', 'bCalc', 'bBasic', 'bExtra',
-      'bDeduction', 'bEarned', 'bSocial', 'bPersonal', 'bTaxBase', 'bTax'];
-    if (!res) {
-      ids.forEach(function (id) { $(id).textContent = '-'; });
-      return;
-    }
-    var c = res.card, t = res.tax;
-    $('bSalary').textContent = wonText(input.salary);
-    $('bThreshold').textContent = wonText(c.threshold);
-    $('bTotal').textContent = wonText(c.totalUsage);
-    $('bBase').textContent = wonText(c.baseAmount);
-    $('bFloor').textContent = '− ' + wonText(c.thresholdDeduction);
-    $('bCalc').textContent = wonText(c.calculated);
-    $('bBasic').textContent = wonText(c.basicLimit) + (state.children >= 2 ? ' (자녀 2명 이상)' : state.children === 1 ? ' (자녀 1명)' : '');
-    $('bExtra').textContent = '+' + wonText(c.extraApplied) + ' / 한도 ' + wonText(c.extraCap);
-    $('bDeduction').textContent = wonText(c.deduction);
-    $('bEarned').textContent = '− ' + wonText(t.earnedDeduction);
-    $('bSocial').textContent = '− ' + wonText(t.socialInsurance);
-    $('bPersonal').textContent = '− ' + wonText(t.personalDeduction);
-    $('bTaxBase').textContent = compact(t.taxBaseBefore) + ' → ' + compact(t.taxBaseAfter);
-    $('bTax').textContent = compact(t.taxBefore) + ' → ' + compact(t.taxAfter);
-  }
-
-  /* ── 이벤트 ── */
-  inputs.forEach(function (id) {
-    var el = $(id);
-    if (!el) return;
-    el.addEventListener('input', render);
-    el.addEventListener('change', render);
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-salary]'), function (c) {
+    c.addEventListener('click', function () { salaryEl.value = c.getAttribute('data-salary'); state.salaryMan = Number(salaryEl.value); render(); });
   });
-  $('spouse').addEventListener('change', render);
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-hometown]'), function (c) {
+    c.addEventListener('click', function () { hometownEl.value = c.getAttribute('data-hometown'); state.hometownMan = Number(hometownEl.value); render(); });
+  });
+  $('btn-pension-600').addEventListener('click', function () { pensionEl.value = 600; irpEl.value = 0; state.pensionMan = 600; state.irpMan = 0; render(); });
+  $('btn-pension-full').addEventListener('click', function () { pensionEl.value = 600; irpEl.value = 300; state.pensionMan = 600; state.irpMan = 300; render(); });
+  $('btn-pension-clear').addEventListener('click', function () { pensionEl.value = 0; irpEl.value = 0; state.pensionMan = 0; state.irpMan = 0; render(); });
 
-  document.querySelectorAll('#childSeg button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      setChildren(Number(b.getAttribute('data-child')));
+  Array.prototype.forEach.call(document.querySelectorAll('.step-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-birth'), d = Number(btn.getAttribute('data-delta'));
+      var v = state.birth[k] + d;
+      state.birth[k] = Math.max(0, Math.min(MAX_BIRTH_EACH, v));
       render();
     });
   });
 
-  document.querySelectorAll('#otherSeg button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      setOther(Number(b.getAttribute('data-other')));
-      render();
+  /* ─────────── 체크리스트 저장 + 진행도 ─────────── */
+  var checkEls = Array.prototype.slice.call(document.querySelectorAll('.check-list input[data-check]'));
+  function updateCheckProgress() {
+    var done = checkEls.filter(function (c) { return c.checked; }).length;
+    var fill = $('check-fill'), cnt = $('check-count');
+    if (fill) fill.style.width = (checkEls.length ? done / checkEls.length * 100 : 0) + '%';
+    if (cnt) cnt.textContent = done === checkEls.length && done > 0 ? '🎉 ' + done + ' / ' + checkEls.length + ' 완료' : done + ' / ' + checkEls.length + ' 완료';
+  }
+  try {
+    checkEls.forEach(function (cb) {
+      var key = 'taxsave2026_check_' + cb.getAttribute('data-check');
+      try { if (localStorage.getItem(key) === '1') cb.checked = true; } catch (e) {}
+      cb.addEventListener('change', function () {
+        try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+        updateCheckProgress();
+      });
     });
-  });
+  } catch (e) {}
+  updateCheckProgress();
 
-  // 예시 값 (일반적인 직장인 + 아이 1명)
-  $('sampleBtn').addEventListener('click', function () {
-    $('salary').value = '4800';
-    $('credit').value = '1800';
-    $('debit').value = '600';
-    $('market').value = '120';
-    $('transit').value = '60';
-    $('culture').value = '30';
-    $('pension').value = '300';
-    $('irp').value = '0';
-    $('hometown').value = '20';
-    $('spouse').checked = true;
-    setChildren(1);
-    setOther(0);
-    render();
-    document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
+  /* ─────────── 토스트 ─────────── */
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
 
-  document.querySelectorAll('.chip').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var addTo = b.getAttribute('data-add');
-      var reset = b.getAttribute('data-reset');
-      if (addTo) {
-        var el = $(addTo);
-        var cur = parseFloat(el.value);
-        if (!isFinite(cur) || cur < 0) cur = 0;
-        el.value = String(Math.round(cur + Number(b.getAttribute('data-amount'))));
-        el.dispatchEvent(new Event('input', { bubbles: true }));
-      } else if (reset) {
-        var r = $(reset);
-        r.value = '';
-        r.dispatchEvent(new Event('input', { bubbles: true }));
+  /* ─────────── 이 칸 링크 복사 ─────────── */
+  function copyText(text, done) {
+    var finished = false;
+    function finish(ok) { if (finished) return; finished = true; done(ok); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { legacyCopy(); });
+        return;
       }
+    } catch (e) {}
+    legacyCopy();
+
+    function legacyCopy() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, text.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        finish(ok);
+      } catch (e) { finish(false); }
+    }
+  }
+
+  function copySectionLink(id, btn) {
+    var url = location.href.split('#')[0] + '#' + id;
+    copyText(url, function () {});
+    showToast('링크를 복사했어요 ✓');
+    if (btn) {
+      btn.classList.add('done');
+      setTimeout(function () { btn.classList.remove('done'); }, 1400);
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.copy-btn[data-copy]'), function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      copySectionLink(btn.getAttribute('data-copy'), btn);
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); copySectionLink(btn.getAttribute('data-copy'), btn); }
     });
   });
 
-  // 처음 상태
-  setChildren(0);
-  setOther(0);
+  /* ─────────── 아코디언(해시 진입 시 자동 펼침) ─────────── */
+  function openForHash(scroll) {
+    var id = '';
+    try { id = decodeURIComponent(location.hash.replace(/^#/, '')); } catch (e) { id = location.hash.replace(/^#/, ''); }
+    if (!id) return false;
+    var el = document.getElementById(id);
+    if (!el) return false;
+    var d = (el.tagName === 'DETAILS') ? el : el.querySelector('details');
+    if (d && d.tagName === 'DETAILS') {
+      if (!d.open) d.open = true;
+      if (scroll) {
+        setTimeout(function () { el.scrollIntoView({ behavior: 'instant', block: 'start' }); }, 40);
+      }
+      return true;
+    }
+    return false;
+  }
+  window.addEventListener('hashchange', function () { openForHash(true); });
+  if (location.hash) openForHash(true);
+
+  /* ─────────── 상단 번호 칩: 현재 섹션 하이라이트 ─────────── */
+  var jumpEls = Array.prototype.slice.call(document.querySelectorAll('.jump[data-jump]'));
+  var SEC_IDS = ['calc', 'checklist', 'more'];
+
+  function secTop(id) {
+    var el = document.getElementById(id);
+    if (!el) return Infinity;
+    return el.getBoundingClientRect().top + window.scrollY;
+  }
+  var topbarEl = document.querySelector('.topbar');
+  function updateActive() {
+    if (!jumpEls.length) return;
+    var probe = window.scrollY + (topbarEl ? topbarEl.offsetHeight : 60) + 96;
+    var cur = SEC_IDS[0];
+    for (var i = 0; i < SEC_IDS.length; i++) {
+      if (secTop(SEC_IDS[i]) <= probe) cur = SEC_IDS[i];
+    }
+    var docH = document.documentElement.scrollHeight;
+    if (window.innerHeight + window.scrollY >= docH - 4) cur = SEC_IDS[SEC_IDS.length - 1];
+    jumpEls.forEach(function (a) {
+      var on = a.getAttribute('data-jump') === cur;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () { ticking = false; updateActive(); });
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateActive);
+  window.addEventListener('load', updateActive);
+
+  jumpEls.forEach(function (a) {
+    a.addEventListener('click', function () {
+      var id = a.getAttribute('data-jump');
+      var el = document.getElementById(id);
+      if (el) {
+        var d = (el.tagName === 'DETAILS') ? el : el.querySelector('details');
+        if (d && d.tagName === 'DETAILS') d.open = true;
+      }
+      jumpEls.forEach(function (x) { x.classList.toggle('on', x === a); if (x === a) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+    });
+  });
+
+  /* ─────────── 결과 카드가 화면 밖으로 내려가면 하단 미니 합계 바 ─────────── */
+  try {
+    var resultEl = document.querySelector('.result');
+    var miniEl = document.querySelector('.mini-total');
+    if ('IntersectionObserver' in window && resultEl && miniEl) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          miniEl.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < window.innerHeight);
+        });
+      }, { threshold: 0.15 }).observe(resultEl);
+    } else if (miniEl) {
+      miniEl.classList.add('show');
+    }
+  } catch (e) {}
+
   render();
+  updateActive();
 })();
 </script>
 </body>
