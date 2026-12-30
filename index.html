@@ -199,12 +199,12 @@
   .page {
     max-width: 760px;
     margin: 0 auto;
-    padding: 10px 16px 44px;
+    padding: 8px 16px 44px;
     padding-bottom: calc(44px + env(safe-area-inset-bottom));
   }
 
   /* ───────────── 히어로 ───────────── */
-  .hero { text-align: center; padding: 8px 4px 14px; }
+  .hero { text-align: center; padding: 6px 4px 10px; }
   .hero-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
   .pill {
     display: inline-flex; align-items: center; gap: 4px;
@@ -219,7 +219,7 @@
 
   .hero h1 {
     font-size: 27px; line-height: 1.26; font-weight: 800; letter-spacing: -0.035em;
-    margin: 0 0 6px;
+    margin: 0 0 4px;
   }
   /* imdanimo 식 형광펜 — 제목 키워드 한 곳에만 절제 있게 */
   .hl {
@@ -233,7 +233,7 @@
   /* v2.1 · 기간 안내 한 줄 (매년 1월 초에 문구 교체) */
   .period-note {
     display: inline-block; max-width: 100%;
-    margin-top: 9px; padding: 4px 11px;
+    margin-top: 7px; padding: 4px 11px;
     border-radius: 999px;
     background: var(--blue-soft); color: var(--blue-deep);
     font-size: 12px; line-height: 1.45; font-weight: 800; letter-spacing: -0.015em;
@@ -248,10 +248,10 @@
     border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    padding: 16px 16px 14px;
+    padding: 14px 16px 12px;
     min-width: 0;
   }
-  .sec-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .sec-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
   .sec-title { font-size: 20px; line-height: 1.3; font-weight: 800; letter-spacing: -0.025em; }
   .sec-sub { color: var(--muted); font-size: 13px; line-height: 1.5; }
   .sec-sub b { color: var(--ink); font-weight: 800; }
@@ -278,8 +278,8 @@
 
   /* ───────────── 계산기 ───────────── */
   .calc { padding-bottom: 16px; }
-  .calc .sec-sub { margin-bottom: 8px; }
-  .stack + .field { padding-top: 13px; }
+  .calc .sec-sub { margin-bottom: 6px; }
+  .stack + .field { padding-top: 9px; }
 
   /* v2.2 · 결과 카드 그라데이션 + 흰 큰 숫자 (라이트·다크 모두 흰 글씨 대비 6:1 이상) */
   .result {
@@ -287,7 +287,7 @@
     background: var(--res-bg);
     border: 0;
     border-radius: 20px;
-    padding: 12px 14px 10px;
+    padding: 10px 14px 9px;
     color: #fff;
     box-shadow: var(--res-shadow);
   }
@@ -308,8 +308,8 @@
     position: relative;
     display: flex; align-items: baseline; gap: 3px;
     color: var(--num-ink);
-    font-size: 46px; line-height: 1.1; font-weight: 800; letter-spacing: -0.045em;
-    margin: 0 0 1px;
+    font-size: 46px; line-height: 1.2; font-weight: 800; letter-spacing: -0.045em;
+    margin: 0 0 2px;
     text-shadow: 0 4px 16px rgba(12, 8, 60, .22);
   }
   .result-num .unit { font-size: 20px; font-weight: 800; letter-spacing: 0; margin-left: 2px; }
@@ -317,20 +317,23 @@
   .result-num.pop { animation: pop .26s ease, numflash .25s ease-out; }
   @keyframes pop { 0% { transform: scale(.985); } 60% { transform: scale(1.02); } 100% { transform: scale(1); } }
   @keyframes numflash { 0% { color: var(--num-flash); } 100% { color: var(--num-ink); } }
-  /* v2.3 · 큰 숫자 바로 아래 '실제 환급액 아님' 안내 — 흰 글씨 + 진한 알약 배경으로 한눈에 */
+  /* v2.3 · 큰 숫자 바로 아래 '실제 환급액 아님' 안내 — 고대비 노란/앰버 경고 배지 (진보라 배경 위에서도 한눈에) */
   .result-warn {
     position: relative; display: inline-block; max-width: 100%;
     font-size: 12.5px; line-height: 1.35; font-weight: 800; letter-spacing: -0.01em;
-    color: #FFFFFF; background: rgba(10, 6, 44, .46);
-    border-radius: 10px; padding: 3px 9px; margin: 1px 0 5px;
+    color: #78350F; background: #FEF3C7;
+    border: 2px solid #F59E0B;
+    border-radius: 10px; padding: 3px 9px; margin: 8px 0 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
     word-break: keep-all;
   }
-  .result-fine { position: relative; font-size: 11.5px; line-height: 1.38; font-weight: 700; color: #FFFFFF; margin: 0 0 7px; }
-  .breakdown { position: relative; display: grid; gap: 5px; }
+  .result-fine { position: relative; font-size: 11.5px; line-height: 1.38; font-weight: 700; color: #FFFFFF; margin: 0 0 6px; }
+  .breakdown { position: relative; display: grid; gap: 4px; }
   .breakdown li {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     background: var(--card); border: 1px solid var(--line);
-    border-radius: 12px; padding: 5px 12px;
+    border-radius: 12px; padding: 4px 12px;
+    line-height: 1.35;
     font-size: 13px; font-weight: 700; color: var(--ink);
   }
   .breakdown li .k { display: inline-flex; align-items: center; min-width: 0; }
@@ -348,7 +351,7 @@
   /* v2.2 · 결과 내역 비율 막대 — 결과 카드 바로 아래(첫 화면 슬라이더를 밀지 않는 얇은 높이) */
   .stack {
     display: flex; gap: 2px; height: 8px;
-    margin: 6px 2px 0;
+    margin: 5px 2px 0;
     border-radius: 999px; overflow: hidden; background: var(--track);
   }
   .stack span { display: block; height: 100%; width: 0; transition: width .35s ease; }
@@ -367,6 +370,23 @@
     font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: var(--blue-deep);
     white-space: nowrap;
   }
+  /* v2.3 · 총급여 직접 입력 칸 (만 원 단위 · 1억 2천만 원 초과도 숫자로 입력) */
+  .salary-edit {
+    display: inline-flex; align-items: baseline; gap: 4px; flex: 0 0 auto;
+    background: var(--card-soft); border: 1.5px solid var(--line-2);
+    border-radius: 12px; padding: 2px 9px;
+  }
+  .salary-edit:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(49, 130, 246, .18); }
+  .salary-edit input {
+    width: 70px; border: 0; background: transparent; padding: 0; margin: 0;
+    font-size: 19px; line-height: 1.35; font-weight: 800; letter-spacing: -0.02em;
+    color: var(--blue-deep); text-align: right; font-variant-numeric: tabular-nums;
+    -webkit-appearance: none; appearance: textfield; -moz-appearance: textfield;
+  }
+  .salary-edit input::-webkit-outer-spin-button,
+  .salary-edit input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .salary-edit input:focus { outline: none; }
+  .salary-unit { font-size: 14px; font-weight: 800; color: var(--blue-deep); white-space: nowrap; }
 
   input[type="range"] {
     -webkit-appearance: none; appearance: none;
@@ -667,10 +687,11 @@
     .result { padding: 20px 22px 18px; border-radius: 22px; }
     .result-num { font-size: 58px; }
     .result-num .unit { font-size: 25px; }
-    .result-warn { font-size: 13px; }
+    .result-warn { font-size: 13px; margin-top: 10px; }
     .result-fine { font-size: 12.5px; margin-bottom: 12px; }
     .stack { height: 10px; margin: 12px 2px 0; }
-    .breakdown { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    /* v2.3 · 데스크톱 결과 내역은 카드 수에 맞춰 균형 배치 (3+1 홀수 줄로 떨어지지 않게) */
+    .breakdown { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
     .breakdown li { flex-direction: column; align-items: flex-start; gap: 1px; padding: 9px 14px; }
     .breakdown li b { font-size: 17px; }
     .result-note { font-size: 12.5px; }
@@ -678,6 +699,9 @@
     .field { padding: 20px 2px 6px; }
     .field + .field { margin-top: 18px; }
     .field-val { font-size: 25px; }
+    .salary-edit { padding: 3px 11px; }
+    .salary-edit input { width: 92px; font-size: 24px; }
+    .salary-unit { font-size: 16px; }
     .counter-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .counter { flex-direction: column; align-items: stretch; gap: 6px; padding: 12px; }
     .counter .c-head { display: flex; align-items: baseline; justify-content: space-between; }
@@ -724,7 +748,7 @@
     .hero .lead { font-size: 12.5px; }
     .period-note { font-size: 11px; margin-top: 5px; padding: 3px 9px; }
     .card { padding: 12px 14px 12px; }
-    .calc .sec-sub { margin-bottom: 6px; }
+    .calc .sec-sub { margin-bottom: 6px; font-size: 12.3px; }
     .result { padding: 12px 12px 10px; }
     .result-num { font-size: 40px; margin: 0 0 2px; }
     .result-warn { font-size: 11.5px; padding: 3px 8px; margin-bottom: 4px; }
@@ -794,7 +818,7 @@
       <div class="result" role="status" aria-live="polite">
         <div class="result-label">💸 공제·절세 효과 단순 합계 <span class="result-sub">지방소득세 포함</span></div>
         <div class="result-num" id="result-num"><span id="total">1,433,999</span><span class="unit">원</span></div>
-        <p class="result-warn" id="result-warn">실제 환급액 아님 · 기납부세액·남은 세금에 따라 추가납부·환급액이 달라지며 줄거나 0원일 수 있어요</p>
+        <p class="result-warn" id="result-warn">⚠️ 실제 환급액 아님 · 기납부세액에 따라 추가납부·환급액이 달라지며, 절세 효과는 남은 세금에 따라 줄거나 0원일 수 있어요</p>
         <p class="result-fine" id="result-fine">기준일 2026.12.29 · 공포 전 항목(생애최초 취득세 감면 등) 계산 미반영</p>
         <ul class="breakdown">
           <li id="bd-pension-row"><span class="k"><span class="sw sw-p" aria-hidden="true"></span>🏦 연금저축·IRP</span><b id="bd-pension">990,000원</b></li>
@@ -820,7 +844,12 @@
       <div class="field">
         <div class="field-head">
           <div class="ft"><label class="field-title" for="salary">💼 나의 총급여 (연봉)</label></div>
-          <output class="field-val" id="salary-out" for="salary">4,800만 원</output>
+          <output class="sr-only" id="salary-out" for="salary">4,800만 원</output>
+          <!-- v2.3 · 총급여 직접 입력 칸(만 원 단위) — 1억 2천만 원 초과도 입력 가능, 슬라이더는 최대 12,000에 유지 -->
+          <span class="salary-edit">
+            <input type="number" id="salary-input" min="0" max="100000" step="100" value="4800" inputmode="numeric" aria-label="총급여 직접 입력 (만 원 단위)" aria-describedby="salary-hint">
+            <span class="salary-unit" aria-hidden="true">만 원</span>
+          </span>
         </div>
         <input type="range" id="salary" min="2000" max="12000" step="100" value="4800" aria-describedby="salary-hint">
         <div class="chips" role="group" aria-label="총급여 빠른 선택">
@@ -830,7 +859,7 @@
           <button type="button" class="chip" data-salary="7000">7,000만</button>
           <button type="button" class="chip" data-salary="10000">1억</button>
         </div>
-        <p class="hint" id="salary-hint">총급여 <b>5,500만 원 이하</b>면 연금 세액공제율 <b class="c-blue">16.5%</b>, 넘으면 <b>13.2%</b>예요.</p>
+        <p class="hint" id="salary-hint">총급여에 따라 공제율·세율 구간이 달라져요. 1억 2천만 원 초과도 숫자 칸에 직접 입력할 수 있어요.</p>
       </div>
 
       <!-- 2. 연금저축 · IRP -->
@@ -853,7 +882,7 @@
           <button type="button" class="chip" id="btn-pension-full">900만 풀 채우기 ✨</button>
           <button type="button" class="chip" id="btn-pension-clear">비우기</button>
         </div>
-        <p class="hint" id="pension-hint">연금계좌 세액공제 — 연금저축 연 600만 · IRP 합산 연 900만 원 한도 (소득세법 §59의3). <b>12월 31일 입금분까지</b> 인정!</p>
+        <p class="hint" id="pension-hint">연금계좌 세액공제 — 연금저축 연 600만 · IRP 합산 연 900만 원 한도 (소득세법 §59의3). 총급여 <b>5,500만 원 이하 16.5%</b> · <b>초과 13.2%</b>, <b>12월 31일 입금분까지</b> 인정!</p>
         <p class="hint live" id="pension-live" hidden></p>
       </div>
 
@@ -1203,7 +1232,7 @@
   var state = { salaryMan: 4800, pensionMan: 400, irpMan: 200, hometownMan: 20, birth: { first: 1, second: 0, third: 0 }, marriage: false, growthMan: 0 };
 
   var $ = function (id) { return document.getElementById(id); };
-  var salaryEl = $('salary'), pensionEl = $('pension'), irpEl = $('irp'), hometownEl = $('hometown'), growthEl = $('growth'), marriageEl = $('marriage');
+  var salaryEl = $('salary'), salaryInput = $('salary-input'), pensionEl = $('pension'), irpEl = $('irp'), hometownEl = $('hometown'), growthEl = $('growth'), marriageEl = $('marriage');
 
   function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
   function wonText(n) { return won(n) + '원'; }
@@ -1343,7 +1372,7 @@
     $('bd-growth').textContent = wonText(g.saving);
     $('bd-pension-row').classList.toggle('zero', p.credit === 0);
     $('bd-hometown-row').classList.toggle('zero', h.credit === 0);
-    $('bd-birth-row').classList.toggle('zero', b === 0);
+    $('bd-birth-row').hidden = b === 0;
     $('bd-marriage-row').hidden = m === 0;
     $('bd-growth-row').hidden = g.amount === 0;
     paintStack(p.credit, h.credit, b, m, g.saving, total);
@@ -1361,6 +1390,7 @@
       : '총급여 ' + manText(state.salaryMan) + ' · 연금 공제율 ' + p.ratePct + ' 적용 중이에요. 낼 세금이 없으면 공제액도 0원이 될 수 있어요.';
 
     $('salary-out').textContent = manText(state.salaryMan);
+    if (document.activeElement !== salaryInput) salaryInput.value = String(state.salaryMan);
     paintRange(salaryEl);
 
     $('pension-out').textContent = manText(state.pensionMan);
@@ -1440,13 +1470,32 @@
   }
 
   /* ─────────── 계산기 이벤트 ─────────── */
-  salaryEl.addEventListener('input', function () { state.salaryMan = Number(salaryEl.value); render(); });
+  var SALARY_MAX_MAN = 100000;
+  function setSalaryMan(man) {
+    state.salaryMan = Math.max(0, Math.min(SALARY_MAX_MAN, Math.round(man)));
+    salaryEl.value = String(Math.max(2000, Math.min(12000, state.salaryMan)));
+    render();
+  }
+  salaryEl.addEventListener('input', function () { state.salaryMan = Number(salaryEl.value); salaryInput.value = String(state.salaryMan); render(); });
+  // v2.3 · 총급여 직접 입력 — 슬라이더 범위(2,000~12,000만) 밖 금액도 숫자로 입력 가능 (슬라이더는 가까운 끝에 붙음)
+  salaryInput.addEventListener('input', function () {
+    var raw = salaryInput.value.trim();
+    if (raw === '') { state.salaryMan = 0; salaryEl.value = '2000'; render(); return; }
+    var v = Number(raw);
+    if (!isFinite(v)) return;
+    setSalaryMan(v);
+  });
+  salaryInput.addEventListener('blur', function () {
+    if (salaryInput.value.trim() === '') state.salaryMan = 0;
+    salaryInput.value = String(state.salaryMan);
+    render();
+  });
   pensionEl.addEventListener('input', function () { state.pensionMan = Number(pensionEl.value); render(); });
   irpEl.addEventListener('input', function () { state.irpMan = Number(irpEl.value); render(); });
   hometownEl.addEventListener('input', function () { state.hometownMan = Number(hometownEl.value); render(); });
 
   Array.prototype.forEach.call(document.querySelectorAll('.chip[data-salary]'), function (c) {
-    c.addEventListener('click', function () { salaryEl.value = c.getAttribute('data-salary'); state.salaryMan = Number(salaryEl.value); render(); });
+    c.addEventListener('click', function () { salaryEl.value = c.getAttribute('data-salary'); state.salaryMan = Number(salaryEl.value); salaryInput.value = String(state.salaryMan); render(); });
   });
   Array.prototype.forEach.call(document.querySelectorAll('.chip[data-hometown]'), function (c) {
     c.addEventListener('click', function () { hometownEl.value = c.getAttribute('data-hometown'); state.hometownMan = Number(hometownEl.value); render(); });
