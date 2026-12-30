@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://kimgutae1214.github.io/tax-save-ai-2026/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="2026 연말정산 간이 절세 계산기 결과 화면 — 내 예상 절세액 1,433,999원">
+<meta property="og:image:alt" content="2026 연말정산 간이 절세 계산기 결과 화면 — 공제·절세 효과 단순 합계 1,433,999원 (실제 환급액 아님)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kimgutae1214.github.io/tax-save-ai-2026/og-image.png">
 <style>
@@ -278,7 +278,8 @@
 
   /* ───────────── 계산기 ───────────── */
   .calc { padding-bottom: 16px; }
-  .calc .sec-sub { margin-bottom: 10px; }
+  .calc .sec-sub { margin-bottom: 8px; }
+  .stack + .field { padding-top: 13px; }
 
   /* v2.2 · 결과 카드 그라데이션 + 흰 큰 숫자 (라이트·다크 모두 흰 글씨 대비 6:1 이상) */
   .result {
@@ -286,7 +287,7 @@
     background: var(--res-bg);
     border: 0;
     border-radius: 20px;
-    padding: 14px 14px 12px;
+    padding: 12px 14px 10px;
     color: #fff;
     box-shadow: var(--res-shadow);
   }
@@ -308,7 +309,7 @@
     display: flex; align-items: baseline; gap: 3px;
     color: var(--num-ink);
     font-size: 46px; line-height: 1.1; font-weight: 800; letter-spacing: -0.045em;
-    margin: 2px 0 2px;
+    margin: 0 0 1px;
     text-shadow: 0 4px 16px rgba(12, 8, 60, .22);
   }
   .result-num .unit { font-size: 20px; font-weight: 800; letter-spacing: 0; margin-left: 2px; }
@@ -316,12 +317,20 @@
   .result-num.pop { animation: pop .26s ease, numflash .25s ease-out; }
   @keyframes pop { 0% { transform: scale(.985); } 60% { transform: scale(1.02); } 100% { transform: scale(1); } }
   @keyframes numflash { 0% { color: var(--num-flash); } 100% { color: var(--num-ink); } }
-  .result-fine { position: relative; font-size: 11.5px; line-height: 1.45; font-weight: 700; color: #FFFFFF; margin: 0 0 9px; }
-  .breakdown { position: relative; display: grid; gap: 6px; }
+  /* v2.3 · 큰 숫자 바로 아래 '실제 환급액 아님' 안내 — 흰 글씨 + 진한 알약 배경으로 한눈에 */
+  .result-warn {
+    position: relative; display: inline-block; max-width: 100%;
+    font-size: 12.5px; line-height: 1.35; font-weight: 800; letter-spacing: -0.01em;
+    color: #FFFFFF; background: rgba(10, 6, 44, .46);
+    border-radius: 10px; padding: 3px 9px; margin: 1px 0 5px;
+    word-break: keep-all;
+  }
+  .result-fine { position: relative; font-size: 11.5px; line-height: 1.38; font-weight: 700; color: #FFFFFF; margin: 0 0 7px; }
+  .breakdown { position: relative; display: grid; gap: 5px; }
   .breakdown li {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     background: var(--card); border: 1px solid var(--line);
-    border-radius: 12px; padding: 6px 12px;
+    border-radius: 12px; padding: 5px 12px;
     font-size: 13px; font-weight: 700; color: var(--ink);
   }
   .breakdown li .k { display: inline-flex; align-items: center; min-width: 0; }
@@ -334,12 +343,12 @@
   .breakdown li[hidden] { display: none; } /* v2.3 · 0원인 새 항목 줄은 숨겨 기존 결과 카드를 그대로 유지 */
   .breakdown li b { font-size: 14px; font-weight: 800; color: var(--blue-deep); letter-spacing: -0.01em; white-space: nowrap; }
   .breakdown li.zero { opacity: .55; }
-  .result-note { position: relative; font-size: 12px; line-height: 1.5; font-weight: 600; color: #FFFFFF; margin-top: 8px; }
+  .result-note { position: relative; font-size: 12px; line-height: 1.5; font-weight: 600; color: #FFFFFF; margin-top: 4px; }
 
   /* v2.2 · 결과 내역 비율 막대 — 결과 카드 바로 아래(첫 화면 슬라이더를 밀지 않는 얇은 높이) */
   .stack {
     display: flex; gap: 2px; height: 8px;
-    margin: 10px 2px 0;
+    margin: 6px 2px 0;
     border-radius: 999px; overflow: hidden; background: var(--track);
   }
   .stack span { display: block; height: 100%; width: 0; transition: width .35s ease; }
@@ -460,7 +469,9 @@
     pointer-events: none;
   }
   .mini-total.show { opacity: 1; transform: none; }
-  .mini-total b { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .mini-total b { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+  .mini-total .mini-label { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; letter-spacing: -0.01em; font-size: 13px; }
+  .mini-total .mini-label small { font-size: 11px; font-weight: 800; }
 
   /* ───────────── 카드 사이 점선 연결선 (데스크톱 전용) ───────────── */
   .conn { display: none; }
@@ -656,6 +667,7 @@
     .result { padding: 20px 22px 18px; border-radius: 22px; }
     .result-num { font-size: 58px; }
     .result-num .unit { font-size: 25px; }
+    .result-warn { font-size: 13px; }
     .result-fine { font-size: 12.5px; margin-bottom: 12px; }
     .stack { height: 10px; margin: 12px 2px 0; }
     .breakdown { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -705,7 +717,7 @@
     /* v2.1 · 기간 안내 한 줄이 더해진 만큼 좁은 화면(360 이하)은 여백을 살짝 줄여 첫 화면에 슬라이더까지 유지 */
     .page { padding: 6px 14px 44px; padding-bottom: calc(44px + env(safe-area-inset-bottom)); }
     .basis-strip { font-size: 10.5px; padding: 0 8px 4px; gap: 4px; }
-    .stack { height: 7px; margin: 8px 2px 0; }
+    .stack { height: 7px; margin: 6px 2px 0; }
     .hero { padding: 2px 2px 8px; }
     .hero-tags { margin-bottom: 4px; }
     .hero h1 { font-size: 24px; margin-bottom: 4px; }
@@ -715,10 +727,16 @@
     .calc .sec-sub { margin-bottom: 6px; }
     .result { padding: 12px 12px 10px; }
     .result-num { font-size: 40px; margin: 0 0 2px; }
-    .result-fine { margin-bottom: 7px; }
+    .result-warn { font-size: 11.5px; padding: 3px 8px; margin-bottom: 4px; }
+    .result-fine { margin-bottom: 5px; }
+    .stack + .field { padding-top: 10px; }
+    .mini-total { padding: 10px 16px; gap: 8px; }
+    .mini-total .mini-label { font-size: 12.5px; }
+    .mini-total .mini-label small { font-size: 10.5px; }
+    .mini-total b { font-size: 18px; }
     .breakdown { gap: 5px; }
     .breakdown li { padding: 5px 10px; }
-    .result-note { margin-top: 6px; }
+    .result-note { margin-top: 4px; }
     .field { padding: 12px 0 4px; }
     .sns-grid { grid-template-columns: 1fr; }
     .jump { padding: 0 10px; font-size: 12.5px; }
@@ -771,11 +789,12 @@
         </button>
       </div>
       <h2 class="sec-title" id="calc-title">지금 바로 계산해 보기</h2>
-      <p class="sec-sub">슬라이더를 움직이면 <b>예상 절세액</b>이 실시간으로 바뀌어요</p>
+      <p class="sec-sub">슬라이더를 움직이면 <b>공제·절세 효과 단순 합계</b>가 바뀌어요</p>
 
       <div class="result" role="status" aria-live="polite">
-        <div class="result-label">💸 내 예상 절세액 <span class="result-sub">지방소득세 포함</span></div>
+        <div class="result-label">💸 공제·절세 효과 단순 합계 <span class="result-sub">지방소득세 포함</span></div>
         <div class="result-num" id="result-num"><span id="total">1,433,999</span><span class="unit">원</span></div>
+        <p class="result-warn" id="result-warn">실제 환급액 아님 · 기납부세액·남은 세금에 따라 추가납부·환급액이 달라지며 줄거나 0원일 수 있어요</p>
         <p class="result-fine" id="result-fine">기준일 2026.12.29 · 공포 전 항목(생애최초 취득세 감면 등) 계산 미반영</p>
         <ul class="breakdown">
           <li id="bd-pension-row"><span class="k"><span class="sw sw-p" aria-hidden="true"></span>🏦 연금저축·IRP</span><b id="bd-pension">990,000원</b></li>
@@ -942,11 +961,11 @@
         </div>
         <p class="hint" id="growth-hint">2026-05-12 이후 가입분 · 3년 내 환매 시 환매액 14% 추징 주의 — 3천만 원까지 <b class="c-blue">40%</b> · 3~5천만 원 20% · 5~7천만 원 10% · 최대 <b>1,800만 원</b> 소득공제 (1인당 투자한도 2억 원 · 소득공제 종합한도 연 2,500만 원 대상).</p>
         <p class="hint live" id="growth-live" hidden></p>
-        <p class="hint" id="growth-est-note">※ 예상 절세액은 총급여에서 근로소득공제·4대보험료·본인 기본공제만 뺀 간이 과세표준에 소득세법 §55 기본세율(지방소득세 10% 포함)을 적용한 추정치예요. 다른 소득·세액공제에 따라 실제 절감액은 달라질 수 있어요.</p>
+        <p class="hint" id="growth-est-note">※ 국민성장저축 예상 절세 효과는 총급여에서 근로소득공제·4대보험료·본인 기본공제만 뺀 간이 과세표준에 소득세법 §55 기본세율(지방소득세 10% 포함)을 적용한 추정치예요. 실제 환급액이 아니며 다른 소득·세액공제와 남은 세금에 따라 줄거나 0원일 수 있어요.</p>
       </div>
 
       <div class="mini-total" aria-hidden="true">
-        <span>💸 예상 절세액</span>
+        <span class="mini-label">💸 공제·절세 효과 단순 합계<small>실제 환급액 아님</small></span>
         <b id="mini-total">1,433,999원</b>
       </div>
     </section>
@@ -1338,7 +1357,7 @@
     lastTotal = total;
 
     $('result-note').textContent = total === 0
-      ? '슬라이더를 움직이면 예상 절세액이 여기에 바로 나타나요 ✨'
+      ? '슬라이더를 움직이면 공제·절세 효과 단순 합계가 여기에 바로 나타나요 ✨'
       : '총급여 ' + manText(state.salaryMan) + ' · 연금 공제율 ' + p.ratePct + ' 적용 중이에요. 낼 세금이 없으면 공제액도 0원이 될 수 있어요.';
 
     $('salary-out').textContent = manText(state.salaryMan);
@@ -1392,10 +1411,10 @@
     var gl = $('growth-live');
     var gMsg;
     if (g.amount === 0) {
-      gMsg = '💡 3,000만 원까지 40% 소득공제 — 투자액을 넣으면 예상 절세액이 바로 계산돼요.';
+      gMsg = '💡 3,000만 원까지 40% 소득공제 — 투자액을 넣으면 예상 절세 효과가 바로 계산돼요.';
     } else {
       gMsg = '📈 투자 ' + manText(g.amount / 10000) + ' → 소득공제 ' + manText(g.deduction / 10000) +
-        ' · 예상 절세 ' + wonText(g.saving) + ' (지방소득세 포함)';
+        ' · 예상 절세 효과 ' + wonText(g.saving) + ' (지방소득세 포함 · 실제 환급액 아님)';
     }
     gl.textContent = gMsg;
     gl.hidden = false;
