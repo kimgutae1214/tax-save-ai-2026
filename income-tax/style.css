@@ -607,8 +607,9 @@ background: var(--card);
 border: 1px solid var(--line);
 border-radius: 22px;
 box-shadow: var(--shadow-soft);
-scroll-margin-top: 92px;
+scroll-margin-top: 150px;
 }
+@media (min-width: 880px) { details.acc { scroll-margin-top: 128px; } }
 details.acc + details.acc { margin-top: 10px; }
 details.acc summary {
 list-style: none;
@@ -660,7 +661,8 @@ white-space: nowrap;
 transition: opacity .18s ease, transform .18s ease;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
-#calc, #checklist, #more { scroll-margin-top: 96px; }
+#calc, #checklist, #more { scroll-margin-top: 150px; }
+@media (min-width: 880px) { #calc, #checklist, #more { scroll-margin-top: 128px; } }
 @media (min-width: 880px) {
 .page { max-width: 1040px; padding: 26px 28px 56px; }
 .hero { padding: 12px 0 22px; }
@@ -724,7 +726,76 @@ transition: opacity .18s ease, transform .18s ease;
 .job-empty{padding:14px 12px;text-align:center;font-size:12.5px;color:var(--muted)}
 .job-count-bar{padding:6px 12px;font-size:11px;font-weight:700;color:var(--faint);background:var(--card-soft);border-bottom:1px solid var(--line);position:sticky;top:0}
 
-.hub-nav{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 14px 0;max-width:1040px;margin:0 auto;flex-wrap:wrap}
-.hub-tab{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;text-decoration:none;border:1px solid var(--line-2);background:var(--card-soft);color:var(--muted);transition:all .15s}
-.hub-tab:hover{color:var(--ink);border-color:var(--blue);background:var(--blue-tint)}
+/* ───────────── v2.5 · 상단 서비스 스위처 (허브 index.html과 동일 규칙) ───────────── */
+.hub-nav{max-width:1040px;margin:0 auto;padding:8px 14px 0;display:flex;align-items:center;justify-content:center;gap:8px}
+.hub-tab{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:6px 15px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;border:1px solid var(--line-2);background:var(--card-soft);color:var(--muted);transition:color .15s ease,background .15s ease,border-color .15s ease,transform .08s ease}
+a.hub-tab:hover{color:var(--ink);border-color:var(--blue);background:var(--blue-tint)}
+a.hub-tab:active{transform:scale(.97)}
 .hub-tab.is-active{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-deep);cursor:default}
+
+/* ───────────── v2.5 · 함께 쓰면 좋은 무료 도구 (허브 ③ 더 보기와 같은 카드 스타일) ───────────── */
+.promo{margin-top:26px}
+.more-head{padding:0 4px 10px}
+.more-title{font-size:20px;font-weight:800;letter-spacing:-.025em}
+.more-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.acc-lead{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.promo details.acc summary{padding:10px 8px 10px 12px;gap:8px;min-height:64px}
+.promo .acc-title,.promo .acc-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.promo details.acc summary .copy-btn{height:32px;padding:0 9px;font-size:11.5px;gap:3px}
+.promo .acc-body{overflow-x:visible}
+.link-list{display:grid;gap:9px}
+.link-card{display:flex;align-items:center;gap:12px;background:var(--card-soft);border:1px solid var(--line);border-radius:var(--radius-s);padding:11px 12px;min-height:62px;text-decoration:none;transition:transform .1s ease,box-shadow .15s ease,border-color .15s ease}
+a.link-card:hover{border-color:rgba(49,130,246,.35);box-shadow:var(--shadow-soft)}
+a.link-card:active{transform:scale(.985)}
+.link-ico{width:42px;height:42px;flex:0 0 42px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;border-radius:13px;background:var(--card);border:1px solid var(--line)}
+.link-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.link-body b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.link-body small{font-size:12.5px;color:var(--muted);line-height:1.4}
+.link-go{flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--blue-soft);color:var(--blue-deep);font-weight:800;font-size:14px}
+.link-card.is-plain{background:transparent;border-style:dashed}
+.link-card.is-plain .link-ico{opacity:.78}
+.tag{align-self:flex-start;margin-top:5px;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--amber-soft);color:var(--amber);white-space:normal}
+.pickle-list{display:grid;gap:8px}
+.pickle-list li{display:flex;align-items:center;gap:8px;background:var(--card-soft);border:1px solid var(--line);border-radius:14px;padding:10px 13px;font-size:14px;font-weight:700}
+.pickle-list li .dot{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--mint);background:var(--mint-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.sns-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sns-card{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--card-soft);border:1px solid var(--line);border-radius:var(--radius-s);padding:12px;min-height:74px;transition:transform .1s ease,border-color .15s ease}
+.sns-card:hover{border-color:rgba(49,130,246,.35)}
+.sns-card:active{transform:scale(.985)}
+.sns-card b{font-size:14px;font-weight:800;letter-spacing:-.01em;word-break:break-all}
+.sns-card small{font-size:12px;color:var(--muted)}
+.sns-card .s-ico{font-size:20px;line-height:1.2}
+.sns-card.wide{grid-column:1 / -1;flex-direction:row;align-items:center;gap:10px;min-height:56px}
+.sns-card.wide .s-body{display:flex;flex-direction:column}
+@media (max-width:520px){.promo .acc-sub{display:none}}
+@media (max-width:370px){.promo details.acc summary .copy-btn .cb-t{display:none}.promo details.acc summary .copy-btn{padding:0 8px}}
+@media (min-width:880px){
+.more-head{padding:0 4px 12px}
+.more-title{font-size:23px}
+.more-sub{font-size:13px}
+.sns-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sns-card.wide{grid-column:auto;flex-direction:column;align-items:flex-start;min-height:74px}
+}
+
+/* ───────────── v2.5 · 결과 카드 바로 아래 1줄 추천 배너 (허브와 동일 규칙) ───────────── */
+.result-tip {
+display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px;
+margin: 10px 2px 0; padding: 6px 10px;
+border-radius: 12px;
+background: var(--card-soft); border: 1px solid var(--line);
+font-size: 11.5px; line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; color: var(--muted);
+}
+.result-tip .rt-label { white-space: nowrap; }
+.result-tip .rt-chip {
+display: inline-flex; align-items: center; gap: 3px;
+padding: 3px 9px; border-radius: 999px;
+background: var(--card); border: 1px solid var(--line-2);
+color: var(--blue-deep); font-size: 11.5px; font-weight: 800; text-decoration: none; white-space: nowrap;
+transition: border-color .15s ease, background .15s ease, transform .08s ease;
+}
+.result-tip .rt-chip:hover { border-color: var(--blue); background: var(--blue-tint); }
+.result-tip .rt-chip:active { transform: scale(.97); }
+.result-tip .rt-go { font-size: 10px; opacity: .75; }
+@media (max-width: 420px) {
+.result-tip { margin-top: 8px; padding: 5px 9px; gap: 5px; }
+}

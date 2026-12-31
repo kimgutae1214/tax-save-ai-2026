@@ -934,7 +934,26 @@
       btn.classList.add('done');
       setTimeout(function () { btn.classList.remove('done'); }, 1400);
     });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); btn.click(); }
+    });
   });
+
+  /* ─────────── 아코디언(해시 진입 시 자동 펼침) ─────────── */
+  function openForHash(scroll) {
+    var id = '';
+    try { id = decodeURIComponent(location.hash.replace(/^#/, '')); } catch (e) { id = location.hash.replace(/^#/, ''); }
+    if (!id) return false;
+    var el = document.getElementById(id);
+    if (!el || el.tagName !== 'DETAILS') return false;
+    if (!el.open) el.open = true;
+    if (scroll) {
+      setTimeout(function () { el.scrollIntoView({ behavior: 'instant', block: 'start' }); }, 40);
+    }
+    return true;
+  }
+  window.addEventListener('hashchange', function () { openForHash(true); });
+  if (location.hash) openForHash(true);
 
   /* ─────────── 상단 번호 칩 스크롤 연동 ─────────── */
   var jumpEls = Array.prototype.slice.call(document.querySelectorAll('.jump[data-jump]'));
