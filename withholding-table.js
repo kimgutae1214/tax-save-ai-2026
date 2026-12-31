@@ -1,5 +1,5 @@
 /*!
- * 2026년 근로소득 간이세액표 (소득세법 시행령 [별표 2]) + 기납부세액·간이 결정세액 추정 — 허브 v2.4
+ * 2026년 근로소득 간이세액표 (소득세법 시행령 [별표 2]) + 기납부세액·간이 결정세액 추정 — 허브 v2.5 보완
  *
  * ■ 데이터 출처 (2026-12-31 직접 내려받아 대조)
  *   - 소득세법 시행령 [별표 2] <개정 2026. 2. 27.> 근로소득 간이세액표(제189조제1항 관련)
@@ -874,6 +874,8 @@
   }
 
   // 자녀세액공제 (소득세법 §59조의2①, 금액은 2026년 귀속 기준: 1명 25만·2명 55만·3명부터 1명당 40만 추가)
+  // 대상: 2026년 귀속은 9세 이상 자녀(2017년생 제외 — 법률 제21548호 부칙 제2조②③).
+  // 월 원천징수 차감 대상(8세 이상 20세 이하, 별표 2 비고 3)과 나이 범위가 다르므로 입력을 섞지 않는다.
   function childTaxCredit(children) {
     var n = Math.max(0, Math.floor(Number(children) || 0));
     if (n <= 0) return 0;
@@ -887,10 +889,12 @@
    * opts: {
    *   grossSalary: 총급여(원),
    *   family: 공제대상 가족 수(본인 포함 1~11, 기본공제 1명당 150만 원),
-   *   children: 8세 이상 20세 이하 자녀 수(자녀세액공제),
+   *   creditChildren: 연간 자녀세액공제 대상 자녀 수(2026년 귀속: 9세 이상, 2017년생 제외),
    *   growthDeduction: 국민성장저축 소득공제액(원),
    *   incomeCredits: { pension, hometown, birth, marriage } — 각각 국세 세액공제액(원)
    * }
+   * ※ opts.children(월 원천징수용 8~20세 자녀 수)은 여기서 절대 쓰지 않는다 — 2017년생이
+   *    월 원천징수에서는 1명으로 차감되지만 연말정산 자녀세액공제에서는 0명이기 때문.
    * 반영: 근로소득공제·4대보험료(개략)·기본공제(가족 수)·국민성장저축 소득공제 → 산출세액 →
    *       근로소득세액공제·표준세액공제 13만·자녀세액공제·연금/고향/출산/혼인 세액공제(국세분).
    * 미반영: 의료비·교육비·신용카드·월세·주택자금·기부금(고향 외) 등 특별소득공제·특별세액공제.
@@ -899,7 +903,8 @@
     opts = opts || {};
     var gross = Math.max(0, Math.round(Number(opts.grossSalary) || 0));
     var family = clampInt(opts.family, 1, 11, 1);
-    var children = clampInt(opts.children, 0, Math.max(0, family - 1), 0);
+    // 연간 자녀세액공제 대상은 별도 입력(opts.creditChildren)만 쓴다. opts.children(월 8~20세)은 읽지 않음.
+    var creditChildren = clampInt(opts.creditChildren, 0, Math.max(0, family - 1), 0);
     var growthDed = Math.max(0, Math.round(Number(opts.growthDeduction) || 0));
     var ic = opts.incomeCredits || {};
 
@@ -911,7 +916,7 @@
 
     var earnedCredit = earnedTaxCredit(computed, gross);
     var standardCredit = RULES.standardCredit;
-    var childCredit = childTaxCredit(children);
+    var childCredit = childTaxCredit(creditChildren);
     var otherCredit = Math.max(0, Math.floor(
       (Number(ic.pension) || 0) + (Number(ic.hometown) || 0) + (Number(ic.birth) || 0) + (Number(ic.marriage) || 0)
     ));
@@ -920,7 +925,7 @@
     var decisionLocalTax = floor10(decisionIncomeTax * RULES.localRate);
 
     return {
-      grossSalary: gross, family: family, children: children, growthDeduction: growthDed,
+      grossSalary: gross, family: family, creditChildren: creditChildren, growthDeduction: growthDed,
       earnedIncomeDeduction: earned, socialInsurance: si, basicDeduction: basic,
       taxBase: taxBase, computedTax: computed,
       earnedTaxCredit: earnedCredit, standardCredit: standardCredit,

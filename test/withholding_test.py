@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-v2.4 · 근로소득 간이세액표(2026.2.27. 개정) + 기납부세액·간이 결정세액 추정 검증
+v2.4 · 근로소득 간이세액표(2026.2.27. 개정) + 기납부세액·간이 결정세액 추정 검증 (v2.5 보완: 자녀세액공제 월·연 분리 포함)
 실행: python3 test/withholding_test.py
 
 - 이 환경에는 Node가 없어 QuickJS(Python quickjs 패키지)로 withholding-table.js를 그대로 실행해 검증한다.
@@ -13,6 +13,8 @@ v2.4 · 근로소득 간이세액표(2026.2.27. 개정) + 기납부세액·간�
   · 80%·120% 처리: 국세청 예시(20,180 → 80% 16,140 · 120% 24,210)와 같은 10원 미만 절사
     (국고금 관리법 §47①), 1천원 미만 소액부징수(소득세법 §86 1호)
   · 간이 예상 결정세액: 아래 각 케이스 주석에 손계산 과정을 적음.
+  · v2.5 보완 회귀: 연간 자녀세액공제 대상(2026 귀속 9세 이상, 2017년생 제외)은 월 원천징수
+    8~20세 자녀 수(opts.children)와 별개 입력(opts.creditChildren)만 쓴다.
 """
 import json
 import os
@@ -173,7 +175,7 @@ a = j(f"{W}.annualEstimate({{wage:4000000,family:1,children:0,ratioPct:120}})")
 eq("4,000천원·1명 120% 연간 국세(×12)", a["annualIncomeTax"], 2821800)
 eq("4,000천원·1명 120% 연간 지방(×12)", a["annualLocalTax"], 282120)
 # 자동 추정의 연간 지방소득세와 settlement의 기납부 지방소득세가 같은 규칙인지 확인
-s_chk = j(f"{W}.settlement(2821800, {W}.decisionEstimate({{grossSalary:48000000,family:1,children:0,growthDeduction:0,incomeCredits:{{}}}}))")
+s_chk = j(f"{W}.settlement(2821800, {W}.decisionEstimate({{grossSalary:48000000,family:1,creditChildren:0,growthDeduction:0,incomeCredits:{{}}}}))")
 eq("자동 추정 연간 지방 = 정산 계산 기납부 지방(일치)", a["annualLocalTax"], s_chk["prepaidLocal"])
 
 # 음수 방지 0원: 1,340천원·공제대상가족 2명·자녀 1명 → 표 1,060 − 20,830 < 0 → 0원
@@ -197,7 +199,7 @@ section("4 · 간이 예상 결정세액 (기본공제 가족수·근로소득�
 #   기본공제 1,500,000 → 과세표준 29,685,648
 #   산출세액 3,192,847 (×15% − 1,260,000) → 근로소득세액공제 660,000(한도: 74만−1,500만×0.008=62만 → 66만)
 #   표준세액공제 130,000 → 결정 국세 2,402,847 · 지방 240,280
-d = j(f"{W}.decisionEstimate({{grossSalary:48000000,family:1,children:0,growthDeduction:0,incomeCredits:{{}}}})")
+d = j(f"{W}.decisionEstimate({{grossSalary:48000000,family:1,creditChildren:0,growthDeduction:0,incomeCredits:{{}}}})")
 eq("A 근로소득공제", d["earnedIncomeDeduction"], 12150000)
 eq("A 4대보험료(개략)", d["socialInsurance"], 4664352)
 eq("A 기본공제(1명×150만)", d["basicDeduction"], 1500000)
@@ -209,11 +211,11 @@ eq("A 결정세액 국세", d["decisionIncomeTax"], 2402847)
 eq("A 결정세액 지방(10%, 10원 절사)", d["decisionLocalTax"], 240280)
 eq("A 결정세액 합계", d["decisionTotalTax"], 2643127)
 
-# 케이스 B: 총급여 6,000만 · 가족 2명 · 자녀 1명
+# 케이스 B: 총급여 6,000만 · 가족 2명 · 자녀세액공제 대상 1명 (creditChildren — 월 children 아님)
 #   근로소득공제 12,750,000 · 4대보험 5,830,440 · 기본공제 3,000,000
 #   과세표준 38,419,560 → 산출세액 4,502,934 · 근로소득세액공제 660,000(한도 66만)
 #   표준 130,000 · 자녀세액공제 250,000(1명) → 결정 국세 3,462,934 · 지방 346,290
-d = j(f"{W}.decisionEstimate({{grossSalary:60000000,family:2,children:1,growthDeduction:0,incomeCredits:{{}}}})")
+d = j(f"{W}.decisionEstimate({{grossSalary:60000000,family:2,creditChildren:1,growthDeduction:0,incomeCredits:{{}}}})")
 eq("B 기본공제(2명×150만)", d["basicDeduction"], 3000000)
 eq("B 과세표준", d["taxBase"], 38419560)
 eq("B 산출세액", d["computedTax"], 4502934)
@@ -225,15 +227,15 @@ eq("B 결정세액 지방", d["decisionLocalTax"], 346290)
 # 케이스 C: 총급여 3,000만 · 가족 1명 — 산출세액 130만 원 이하 구간(55%)
 #   근로소득공제 9,750,000 · 4대보험 2,915,220 · 기본공제 1,500,000 → 과세표준 15,834,780
 #   산출세액 1,115,217(×6%) · 근로소득세액공제 1,115,217×55% = 613,369 (한도 74만 이내)
-d = j(f"{W}.decisionEstimate({{grossSalary:30000000,family:1,children:0,growthDeduction:0,incomeCredits:{{}}}})")
+d = j(f"{W}.decisionEstimate({{grossSalary:30000000,family:1,creditChildren:0,growthDeduction:0,incomeCredits:{{}}}})")
 eq("C 산출세액(130만 이하)", d["computedTax"], 1115217)
 eq("C 근로소득세액공제(55%)", d["earnedTaxCredit"], 613369)
 eq("C 결정세액 국세", d["decisionIncomeTax"], 371848)
 eq("C 결정세액 지방", d["decisionLocalTax"], 37180)
 
 # 케이스 D: 세액공제가 산출세액을 넘으면 0원 (음수 방지)
-#   총급여 2,000만 · 가족 2명 · 자녀 1명 · 연금 200만·고향 99,999·출산 30만·혼인 50만
-d = j(f"{W}.decisionEstimate({{grossSalary:20000000,family:2,children:1,growthDeduction:0,"
+#   총급여 2,000만 · 가족 2명 · 자녀세액공제 대상 1명 · 연금 200만·고향 99,999·출산 30만·혼인 50만
+d = j(f"{W}.decisionEstimate({{grossSalary:20000000,family:2,creditChildren:1,growthDeduction:0,"
       f"incomeCredits:{{pension:2000000,hometown:99999,birth:300000,marriage:500000}}}})")
 eq("D 세액공제 합계가 산출세액 초과", d["creditsTotal"] > d["computedTax"], True)
 eq("D 결정세액 국세 0원", d["decisionIncomeTax"], 0)
@@ -256,15 +258,15 @@ eq("자녀세액공제 4명 135만", j(f"{W}.childTaxCredit(4)"), 1350000)
 
 # ───────────────────────────── 6. 기납부 vs 결정세액 → 환급/추가납부 ─────────────────────────────
 section("6 · 기납부세액(국세)과 간이 예상 결정세액 비교 (국세/지방 구분)")
-d48 = j(f"{W}.decisionEstimate({{grossSalary:48000000,family:1,children:0,growthDeduction:0,incomeCredits:{{}}}})")
-s = j(f"{W}.settlement(2351520, {W}.decisionEstimate({{grossSalary:48000000,family:1,children:0,growthDeduction:0,incomeCredits:{{}}}}))")
+d48 = j(f"{W}.decisionEstimate({{grossSalary:48000000,family:1,creditChildren:0,growthDeduction:0,incomeCredits:{{}}}})")
+s = j(f"{W}.settlement(2351520, {W}.decisionEstimate({{grossSalary:48000000,family:1,creditChildren:0,growthDeduction:0,incomeCredits:{{}}}}))")
 eq("기납부 지방 = 12 × floor10(월 환산 국세×10%) (2,351,520→235,080)", s["prepaidLocal"], 235080)
 eq("차이 국세 (기납부 2,351,520 − 결정 2,402,847)", s["incomeDelta"], -51327)
 eq("차이 지방 (235,080 − 240,280)", s["localDelta"], -5200)
 eq("합계 차이", s["totalDelta"], -56527)
 eq("부호 규약: 음수 = 추가납부", s["result"], "due")
 
-s = j(f"{W}.settlement(3000000, {W}.decisionEstimate({{grossSalary:48000000,family:1,children:0,growthDeduction:0,incomeCredits:{{}}}}))")
+s = j(f"{W}.settlement(3000000, {W}.decisionEstimate({{grossSalary:48000000,family:1,creditChildren:0,growthDeduction:0,incomeCredits:{{}}}}))")
 eq("환급 케이스 국세 차이", s["incomeDelta"], 597153)
 eq("환급 케이스 지방 차이", s["localDelta"], 59720)
 eq("환급 케이스 합계", s["totalDelta"], 656873)
@@ -295,6 +297,62 @@ for sal in (0, 10000000, 30000000, 48000000, 65000000, 100000000, 130000000):
 # 고향사랑기부금 44% 구간·원 미만 절사 안내(20만 원 → 143,999원)가 기존 그대로인지 계산기 상수로 확인
 h = json.loads(CTX2.eval("JSON.stringify(module.exports.hometownCredit({amount:200000}))"))
 eq("기존 고향사랑 20만 원 세액공제(지방 포함) 143,999원 유지", h["credit"], 143999)
+
+
+# ───────────────────────────── 8. 자녀세액공제 월·연 분리 (2026 귀속 9세 이상 · 2017년생 제외) ─────────────────────────────
+section("8 · 자녀세액공제 월 원천징수(8~20세) ≠ 연간 세액공제(9세 이상) 분리 — 2017년생 과다공제 회귀")
+# 공통 조건: 총급여 6,000만 원 · 기본공제 2명(family=2) · 기납부 국세 300만 원(지방 300,000 자동) · 기타 0
+#   근로소득공제 12,750,000 · 4대보험 5,830,440 · 기본공제 3,000,000 → 과세표준 38,419,560
+#   산출세액 4,502,934 · 근로소득세액공제 660,000 · 표준세액공제 130,000
+#
+# ① 2017년생 케이스 (월 자녀 1명 / 연 자녀세액공제 0명): 자녀세액공제 0원
+#    결정 국세 4,502,934 − 790,000 = 3,712,934 · 지방 371,290 → 결정 합계 4,084,224
+#    기납부 합계 3,300,000 → 차이 −784,224 = 추가납부 784,224원
+d_2017 = j(f"{W}.decisionEstimate({{grossSalary:60000000,family:2,creditChildren:0,growthDeduction:0,incomeCredits:{{}}}})")
+eq("2017년생(연 0명) 자녀세액공제 0원", d_2017["childTaxCredit"], 0)
+eq("2017년생(연 0명) 결정 국세", d_2017["decisionIncomeTax"], 3712934)
+eq("2017년생(연 0명) 결정 지방(10%, 10원 절사)", d_2017["decisionLocalTax"], 371290)
+eq("2017년생(연 0명) 결정 합계", d_2017["decisionTotalTax"], 4084224)
+s_2017 = j(f"{W}.settlement(3000000, {W}.decisionEstimate({{grossSalary:60000000,family:2,creditChildren:0,growthDeduction:0,incomeCredits:{{}}}}))")
+eq("2017년생(연 0명) 기납부 지방", s_2017["prepaidLocal"], 300000)
+eq("2017년생(연 0명) 차이 합계", s_2017["totalDelta"], -784224)
+eq("2017년생(연 0명) 결과 = 추가납부(due)", s_2017["result"], "due")
+eq("2017년생(연 0명) 화면 표시 추가납부액", -s_2017["totalDelta"], 784224)
+#    월 원천징수는 자녀 1명 차감 유지: 월 500만·가족 2명 표 306,710 − 20,830 = 285,880 (국세), 지방 28,580
+mw = j(f"{W}.monthlyWithholding({{wage:5000000,family:2,children:1,ratioPct:100}})")
+eq("월 원천징수 5,000천원·2명 표 세액", mw["tableAmount"], 306710)
+eq("월 원천징수 자녀 1명 차감액", mw["childDeduction"], 20830)
+eq("월 원천징수 자녀 1명 차감 후 국세", mw["incomeTax"], 285880)
+eq("월 원천징수 지방", mw["localTax"], 28580)
+
+# ② 2016년생 적격 케이스 (월 자녀 1명 / 연 1명): 자녀세액공제 250,000 (지방 포함 275,000)
+#    결정 국세 4,502,934 − 1,040,000 = 3,462,934 · 지방 346,290 → 결정 합계 3,809,224 → 추가납부 509,224원
+d_2016 = j(f"{W}.decisionEstimate({{grossSalary:60000000,family:2,creditChildren:1,growthDeduction:0,incomeCredits:{{}}}})")
+eq("2016년생(연 1명) 자녀세액공제 25만", d_2016["childTaxCredit"], 250000)
+eq("2016년생(연 1명) 결정 국세", d_2016["decisionIncomeTax"], 3462934)
+eq("2016년생(연 1명) 결정 지방", d_2016["decisionLocalTax"], 346290)
+eq("2016년생(연 1명) 결정 합계", d_2016["decisionTotalTax"], 3809224)
+s_2016 = j(f"{W}.settlement(3000000, {W}.decisionEstimate({{grossSalary:60000000,family:2,creditChildren:1,growthDeduction:0,incomeCredits:{{}}}}))")
+eq("2016년생(연 1명) 차이 합계", s_2016["totalDelta"], -509224)
+eq("2016년생(연 1명) 화면 표시 추가납부액", -s_2016["totalDelta"], 509224)
+eq("두 케이스 차이 = 자녀세액공제 25만 + 지방 2.5만", s_2016["totalDelta"] - s_2017["totalDelta"], 275000)
+eq("2016년생(연 1명) creditChildren 반환", d_2016["creditChildren"], 1)
+eq("2017년생(연 0명) creditChildren 반환", d_2017["creditChildren"], 0)
+
+# ③ 월자녀(opts.children)는 연간 자녀세액공제에 절대 쓰이지 않는다 (섞임 방지)
+d_mix = j(f"{W}.decisionEstimate({{grossSalary:60000000,family:2,children:1,growthDeduction:0,incomeCredits:{{}}}})")
+eq("children(월 8~20세)만 넘기면 자녀세액공제 0원", d_mix["childTaxCredit"], 0)
+eq("children만 넘기면 creditChildren 0", d_mix["creditChildren"], 0)
+eq("children만 넘기면 결정 국세 3,712,934 (과다공제 없음)", d_mix["decisionIncomeTax"], 3712934)
+#   반대로 creditChildren은 월 원천징수 차감에 쓰이지 않는다
+mw2 = j(f"{W}.monthlyWithholding({{wage:5000000,family:2,children:0,creditChildren:1,ratioPct:100}})")
+eq("creditChildren은 월 차감에 미사용(차감 0)", mw2["childDeduction"], 0)
+eq("월 국세 = 표 세액 306,710 그대로", mw2["incomeTax"], 306710)
+
+# ④ 상한: 자녀세액공제 대상은 기본공제 대상 자녀(가족 수−1)를 넘을 수 없다
+d_clamp = j(f"{W}.decisionEstimate({{grossSalary:60000000,family:2,creditChildren:3,growthDeduction:0,incomeCredits:{{}}}})")
+eq("creditChildren 상한(가족 2명 → 1명) 클램프", d_clamp["creditChildren"], 1)
+eq("클램프 후 자녀세액공제 25만", d_clamp["childTaxCredit"], 250000)
 
 print(f"\n결과: {passed} 통과 · {failed} 실패")
 sys.exit(0 if failed == 0 else 1)

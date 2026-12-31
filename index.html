@@ -578,6 +578,7 @@
     font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
   }
   .est-field .est-val { color: var(--blue-deep); font-weight: 800; white-space: nowrap; }
+  .est-field .est-sub { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
   .est-num {
     display: inline-flex; align-items: baseline; gap: 4px;
     background: var(--card); border: 1.5px solid var(--line-2); border-radius: 12px; padding: 2px 9px;
@@ -1200,7 +1201,7 @@
             </div>
 
             <div class="est-field">
-              <span class="est-label"><span>공제대상 가족 수 · 8세 이상 20세 이하 자녀 수</span></span>
+              <span class="est-label"><span>공제대상 가족 수 · 월 원천징수용 자녀 수 <small class="est-sub">(월 차감 전용)</small></span></span>
               <div class="counter-list two">
                 <div class="counter">
                   <span class="c-name">👨‍👩‍👧 공제대상 가족 <small class="c-amt">본인 포함 1~11명</small></span>
@@ -1211,7 +1212,7 @@
                   </div>
                 </div>
                 <div class="counter">
-                  <span class="c-name">👧 자녀 (8~20세) <small class="c-amt">별표 2 자녀 공제</small></span>
+                  <span class="c-name">👧 자녀 (8~20세) <small class="c-amt">월 차감</small></span>
                   <div class="stepper">
                     <button type="button" class="est-step-btn" data-est="children" data-delta="-1" aria-label="8세 이상 20세 이하 자녀 수 줄이기">−</button>
                     <span class="step-num" id="est-children">0</span>
@@ -1219,7 +1220,23 @@
                   </div>
                 </div>
               </div>
-              <p class="hint">공제대상 가족 수는 본인·배우자도 각 1명으로 세요(별표 2 비고 2). 자녀 수는 공제대상가족 중 <b>8세 이상 20세 이하 자녀</b>만 세요(별표 2 비고 3 · 2026.3.1 시행).</p>
+              <p class="hint">공제대상 가족 수는 본인·배우자도 각 1명으로 세요(별표 2 비고 2). 자녀 수는 공제대상가족 중 <b>8세 이상 20세 이하 자녀</b>만 — <b>매달 원천징수 세액에서 차감(별표 2 비고 3 · 2026.3.1 시행)</b>할 때만 쓰는 값이에요. 연말정산 자녀세액공제에는 이 값을 쓰지 않아요.</p>
+            </div>
+
+            <!-- v2.5 보완 · 연간 자녀세액공제(2026 귀속 9세 이상 · 2017년생 제외) 전용 입력: 월 8~20세 자녀 수와 분리 -->
+            <div class="est-field" id="est-credit-child-field">
+              <span class="est-label"><span>연간 자녀세액공제 대상 자녀 수 <small class="est-sub">(2026년 귀속 · 9세 이상, 2017년생 제외)</small></span></span>
+              <div class="counter-list two">
+                <div class="counter">
+                  <span class="c-name">🧾 자녀세액공제 대상</span>
+                  <div class="stepper">
+                    <button type="button" class="est-step-btn" data-est="creditChildren" data-delta="-1" aria-label="연간 자녀세액공제 대상 자녀 수 줄이기">−</button>
+                    <span class="step-num" id="est-credit-children">0</span>
+                    <button type="button" class="est-step-btn" data-est="creditChildren" data-delta="1" aria-label="연간 자녀세액공제 대상 자녀 수 늘리기">+</button>
+                  </div>
+                </div>
+              </div>
+              <p class="hint">간이 예상 결정세액(2027년 2월 정산)의 자녀세액공제(1명 25만 원·지방 포함 27.5만 원)에만 반영돼요. <b>2017년생은 월 1명이어도 연 0명</b> — 2026년 귀속부터 9세 이상(소득세법 §59조의2①, 법률 제21548호 부칙 제2조②③)이에요.</p>
             </div>
 
             <div class="est-field">
@@ -1285,7 +1302,7 @@
                 <li><span>+ 지방소득세 (국세 × 10%)</span><b id="dec-local">0원</b></li>
                 <li class="sum"><span>= 간이 예상 결정세액 (국세+지방)</span><b id="dec-total">0원</b></li>
               </ul>
-              <p class="hint">기본공제 가족 수·자녀 수는 위 「자동 추정」 칸의 값을 그대로 써요. 자녀세액공제는 2026년 귀속 기준(9세 이상, 2017년생 제외)이라, 만 8세 자녀가 있으면 실제와 조금 달라질 수 있어요. 4대보험료는 개략치(국민연금 4.75%·건강 3.595%·고용 0.9%)이고, 연금·고향·출산·혼인 세액공제는 국세분만 반영했어요. 표준세액공제 13만 원은 의료비·교육비 등 특별세액공제를 신청하지 않은 경우에 적용돼요.</p>
+              <p class="hint">기본공제 가족 수는 위 「자동 추정」 칸, 자녀세액공제 대상 자녀 수는 그 아래 <b>「연간 자녀세액공제 대상 자녀 수」</b> 칸의 값을 써요. 자녀세액공제는 2026년 귀속 기준(9세 이상, 2017년생 제외)이라 월 원천징수용 「자녀 (8~20세)」와 따로 세요 — 2017년생은 월 1명이어도 연 0명이에요. 4대보험료는 개략치(국민연금 4.75%·건강 3.595%·고용 0.9%)이고, 연금·고향·출산·혼인 세액공제는 국세분만 반영했어요. 표준세액공제 13만 원은 의료비·교육비 등 특별세액공제를 신청하지 않은 경우에 적용돼요.</p>
             </div>
           </details>
         </div>
@@ -1501,7 +1518,7 @@
 </noscript>
 
 <!-- v2.4 · 근로소득 간이세액표(소득세법 시행령 별표 2, 개정 2026.2.27.) 데이터·계산 모듈 -->
-<script src="withholding-table.js?v=2.4"></script>
+<script src="withholding-table.js?v=2.5"></script>
 <script>
 (function () {
   'use strict';
@@ -1541,7 +1558,8 @@
     birth: { first: 1, second: 0, third: 0 }, marriage: false, growthMan: 0,
     // v2.4 · 기납부세액(국세, 원) + 간이세액표 자동 추정 입력값
     prepaid: 0,
-    est: { wageMan: 400, family: 1, children: 0, ratioPct: 100, wageAuto: true, filled: false, lastFill: 0 }
+    // v2.5 보완 · children = 월 원천징수 차감용 8~20세 자녀 수 / creditChildren = 연간 자녀세액공제 대상(9세 이상, 2017년생 제외)
+    est: { wageMan: 400, family: 1, children: 0, creditChildren: 0, ratioPct: 100, wageAuto: true, filled: false, lastFill: 0 }
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -1676,7 +1694,7 @@
     return WH.decisionEstimate({
       grossSalary: state.salaryMan * 10000,
       family: state.est.family,
-      children: state.est.children,
+      creditChildren: state.est.creditChildren, // v2.5 보완 · 연간 자녀세액공제 대상만 (월 children 넘기지 않음)
       growthDeduction: calcGrowth().deduction,
       incomeCredits: estIncomeCredits()
     });
@@ -1723,6 +1741,7 @@
     $('est-y-loc').textContent = wonText(est.annualLocalTax);
     $('est-family').textContent = String(e.family);
     $('est-children').textContent = String(e.children);
+    $('est-credit-children').textContent = String(e.creditChildren);
     $('est-ratio-out').textContent = e.ratioPct + '%';
 
     // '추정값을 넣기'로 연동된 뒤 입력이 바뀌면 기납부세액도 따라 갱신
@@ -1764,7 +1783,7 @@
     $('dec-computed').textContent = wonText(dec.computedTax);
     $('dec-earned-credit').textContent = wonText(dec.earnedTaxCredit);
     $('dec-std-credit').textContent = wonText(dec.standardCredit);
-    $('dec-child-label').textContent = '− 자녀세액공제 (' + dec.children + '명)';
+    $('dec-child-label').textContent = '− 자녀세액공제 (' + dec.creditChildren + '명)';
     $('dec-child-credit').textContent = wonText(dec.childTaxCredit);
     $('dec-other-label').textContent = '− 연금 ' + won(dec.creditsBreakdown.pension) + ' · 고향 ' + won(dec.creditsBreakdown.hometown) +
       ' · 출산 ' + won(dec.creditsBreakdown.birth) + ' · 혼인 ' + won(dec.creditsBreakdown.marriage) + ' (국세분)';
@@ -2040,9 +2059,10 @@
       if (k === 'family') {
         state.est.family = Math.max(1, Math.min(11, state.est.family + d));
         if (state.est.children > state.est.family - 1) state.est.children = state.est.family - 1;
+        if (state.est.creditChildren > state.est.family - 1) state.est.creditChildren = state.est.family - 1;
       } else {
         var max = Math.min(11, state.est.family - 1);
-        state.est.children = Math.max(0, Math.min(max, state.est.children + d));
+        state.est[k] = Math.max(0, Math.min(max, state.est[k] + d));
       }
       render();
     });
