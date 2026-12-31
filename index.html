@@ -441,7 +441,7 @@
   .counter .c-name { font-size: 15px; font-weight: 800; }
   .counter .c-amt { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-left: 6px; }
   .stepper { display: flex; align-items: center; gap: 6px; }
-  .step-btn {
+  .step-btn, .est-step-btn {
     width: 44px; height: 44px; border-radius: 50%;
     background: var(--card); border: 1px solid var(--line);
     font-size: 22px; font-weight: 800; line-height: 1; color: var(--blue-deep);
@@ -449,8 +449,8 @@
     box-shadow: var(--shadow-soft);
     transition: transform .08s ease;
   }
-  .step-btn:active { transform: scale(.92); }
-  .step-btn:disabled { opacity: .35; box-shadow: none; color: var(--muted); }
+  .step-btn:active, .est-step-btn:active { transform: scale(.92); }
+  .step-btn:disabled, .est-step-btn:disabled { opacity: .35; box-shadow: none; color: var(--muted); }
   .step-num { min-width: 26px; text-align: center; font-size: 18px; font-weight: 800; }
 
   /* v2.3 · 혼인세액공제 토글 (체크리스트 체크박스와 같은 모양) */
@@ -492,6 +492,131 @@
   .mini-total b { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
   .mini-total .mini-label { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; letter-spacing: -0.01em; font-size: 13px; }
   .mini-total .mini-label small { font-size: 11px; font-weight: 800; }
+
+  /* ───────────── v2.4 · 종합소득세 계산기 연결 버튼 (허브 상단) ───────────── */
+  .hub-cta-row { margin-top: 9px; }
+  .hub-cta {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 8px 15px; border-radius: 999px; text-decoration: none;
+    background: var(--accent-bg); color: var(--accent-ink);
+    border: 1px solid var(--accent-bg);
+    font-size: 13px; font-weight: 800; letter-spacing: -0.01em;
+    box-shadow: 0 8px 18px rgba(27, 100, 218, .26);
+    transition: transform .08s ease, opacity .15s ease;
+  }
+  .hub-cta:hover { opacity: .93; }
+  .hub-cta:active { transform: scale(.97); }
+  .hub-cta b { font-weight: 800; }
+
+  /* ───────────── v2.4 · 기납부세액 · 간이세액표 자동 추정 · 2월 정산 ───────────── */
+  .prepaid-box {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--card-soft); border: 1.5px solid var(--line-2);
+    border-radius: 14px; padding: 4px 12px; margin-top: 8px;
+  }
+  .prepaid-box:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(49, 130, 246, .18); }
+  .prepaid-box input {
+    flex: 1 1 auto; min-width: 0; border: 0; background: transparent; padding: 6px 0; margin: 0;
+    font-size: 21px; line-height: 1.35; font-weight: 800; letter-spacing: -0.02em;
+    color: var(--blue-deep); text-align: right; font-variant-numeric: tabular-nums;
+    -webkit-appearance: none; appearance: textfield; -moz-appearance: textfield;
+  }
+  .prepaid-box input::-webkit-outer-spin-button,
+  .prepaid-box input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .prepaid-box input:focus { outline: none; }
+  .prepaid-box input::placeholder { font-size: 14px; font-weight: 700; color: var(--faint); letter-spacing: -0.01em; }
+  .prepaid-box .unit { font-size: 15px; font-weight: 800; color: var(--blue-deep); white-space: nowrap; }
+
+  details.est {
+    margin-top: 10px; border: 1px solid var(--line); border-radius: 16px;
+    background: var(--card-soft);
+  }
+  details.est summary {
+    list-style: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 11px 12px; min-height: 48px; border-radius: 16px;
+    font-size: 14px; line-height: 1.4; font-weight: 800; letter-spacing: -0.01em;
+  }
+  details.est summary::-webkit-details-marker { display: none; }
+  details.est summary .est-chev {
+    flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--card); color: var(--muted); transition: transform .2s ease;
+  }
+  details.est[open] summary { border-bottom: 1px dashed var(--line-2); border-radius: 16px 16px 0 0; }
+  details.est[open] summary .est-chev { transform: rotate(180deg); }
+  details.est summary .sum-sub { font-weight: 700; color: var(--muted); }
+  .est-body { padding: 12px 12px 14px; display: grid; gap: 12px; }
+  .est-field .est-label {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+  }
+  .est-field .est-val { color: var(--blue-deep); font-weight: 800; white-space: nowrap; }
+  .est-num {
+    display: inline-flex; align-items: baseline; gap: 4px;
+    background: var(--card); border: 1.5px solid var(--line-2); border-radius: 12px; padding: 2px 9px;
+  }
+  .est-num:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(49, 130, 246, .18); }
+  .est-num input {
+    width: 64px; border: 0; background: transparent; padding: 0; margin: 0;
+    font-size: 18px; line-height: 1.35; font-weight: 800; color: var(--blue-deep);
+    text-align: right; font-variant-numeric: tabular-nums;
+    -webkit-appearance: none; appearance: textfield; -moz-appearance: textfield;
+  }
+  .est-num input::-webkit-outer-spin-button,
+  .est-num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .est-num input:focus { outline: none; }
+  .est-num .unit { font-size: 13px; font-weight: 800; color: var(--blue-deep); white-space: nowrap; }
+  .est-inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .est-inline .chips { margin: 0; }
+  .counter-list.two .est-step-btn { width: 38px; height: 38px; font-size: 20px; }
+  .counter-list.two .step-num { font-size: 16px; min-width: 20px; }
+  .counter-list.two .counter { padding: 8px 10px 8px 12px; }
+  .counter-list.two .c-name { font-size: 13.5px; }
+  @media (min-width: 880px) {
+    .counter-list.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .counter-list.two .counter { flex-direction: row; align-items: center; }
+  }
+  .est-out { background: var(--blue-tint); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; }
+  .est-out .settle-rows { margin-top: 0; }
+  .est-fill-btn {
+    justify-content: center; width: 100%; min-height: 46px; font-size: 14px;
+    box-shadow: 0 8px 18px rgba(27, 100, 218, .22);
+  }
+  .est-source { margin-top: 0; font-size: 11.5px; line-height: 1.55; }
+  .est-source a { color: var(--blue-deep); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+
+  .settle {
+    margin-top: 12px; padding: 12px 14px 12px;
+    border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+  }
+  .settle[hidden], .hint[hidden] { display: none; }
+  .settle-head { font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: -0.01em; }
+  .settle-big {
+    font-size: 28px; line-height: 1.25; font-weight: 800; letter-spacing: -0.035em;
+    color: var(--blue-deep); margin: 1px 0 2px;
+  }
+  .settle-big.due { color: var(--peach); }
+  .settle-sign-note { font-size: 11.5px; font-weight: 700; color: var(--faint); }
+  .settle-rows { display: grid; gap: 4px; margin-top: 8px; }
+  .settle-rows li {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    font-size: 13px; line-height: 1.45; font-weight: 700; color: var(--muted);
+  }
+  .settle-rows li b { color: var(--ink); font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .settle-rows li.sum { border-top: 1px dashed var(--line-2); padding-top: 5px; margin-top: 2px; color: var(--ink); }
+  .settle-rows li.sum b { color: var(--blue-deep); }
+  .settle-caution {
+    margin-top: 9px; padding: 7px 10px; border-radius: 10px;
+    background: var(--amber-soft); color: var(--amber);
+    font-size: 12px; line-height: 1.5; font-weight: 800; letter-spacing: -0.01em;
+  }
+  .settle-more { margin-top: 6px; font-size: 12px; line-height: 1.5; font-weight: 700; color: var(--muted); }
+  .settle-more b { color: var(--ink); font-weight: 800; }
+  @media (max-width: 380px) {
+    .settle-big { font-size: 24px; }
+    .counter-list.two .c-name { font-size: 12.5px; }
+  }
 
   /* ───────────── 카드 사이 점선 연결선 (데스크톱 전용) ───────────── */
   .conn { display: none; }
@@ -799,6 +924,8 @@
     <!-- 🗓️ 기간 안내 (매년 1월 초 교체용): 아래 문구를 새 연도 기준으로 바꿔 주세요.
          예) "12/31까지 지출분이 2027년 정산 대상이에요 (항목별 예외 있음)" -->
     <p class="period-note">📅 <b>12/31까지</b> 지출분이 올해 정산 대상이에요 <span class="pn-sub">(항목별 예외 있음)</span></p>
+    <!-- v2.4 · 종합소득세 계산기 연결 (개인사업자·프리랜서용, 같은 저장소 ./income-tax/) -->
+    <p class="hub-cta-row"><a class="hub-cta" href="./income-tax/">🧾 개인사업자·프리랜서 <b>종합소득세 계산기</b> →</a></p>
   </header>
 
   <main>
@@ -993,6 +1120,138 @@
         <p class="hint" id="growth-est-note">※ 국민성장저축 예상 절세 효과는 총급여에서 근로소득공제·4대보험료·본인 기본공제만 뺀 간이 과세표준에 소득세법 §55 기본세율(지방소득세 10% 포함)을 적용한 추정치예요. 실제 환급액이 아니며 다른 소득·세액공제와 남은 세금에 따라 줄거나 0원일 수 있어요.</p>
       </div>
 
+      <!-- 7. 내 기납부세액 + 간이세액표 자동 추정 + 2월 정산 (v2.4) -->
+      <div class="field" id="field-prepaid">
+        <div class="field-head">
+          <div class="ft">
+            <span class="field-title">🧾 내 기납부세액</span>
+            <span class="badge-ok" title="소득세법 시행령 별표 2 (개정 2026.2.27. · 2026.3.1. 시행)">✓ 2026.2.27 개정 별표 2</span>
+          </div>
+          <output class="field-val" id="prepaid-out">0원</output>
+        </div>
+        <label class="sr-only" for="prepaid-input">기납부 소득세 (국세, 원)</label>
+        <div class="prepaid-box">
+          <input type="number" id="prepaid-input" min="0" step="10" inputmode="numeric" placeholder="원천징수영수증의 기납부 소득세" aria-describedby="prepaid-hint">
+          <span class="unit" aria-hidden="true">원</span>
+        </div>
+        <p class="hint" id="prepaid-hint">원천징수영수증·급여명세서의 <b>기납부 소득세(국세) 연간 합계</b>를 그대로 넣으면 돼요. 지방소득세는 10%로 자동 계산해요. 모르면 아래 <b>자동 추정</b>을 펼쳐 보세요.</p>
+
+        <details class="est" id="prepaid-est">
+          <summary>
+            <span>내 기납부세액 자동 추정 <span class="sum-sub">(원천징수영수증 없을 때)</span></span>
+            <span class="est-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+          <div class="est-body">
+            <div class="est-field">
+              <label class="est-label" for="est-wage"><span>월 과세급여</span> <span class="est-val" id="est-wage-out">400만 원</span></label>
+              <div class="est-inline">
+                <span class="est-num">
+                  <input type="number" id="est-wage" min="0" step="1" inputmode="numeric" value="400" aria-describedby="est-wage-hint">
+                  <span class="unit" aria-hidden="true">만 원</span>
+                </span>
+                <div class="chips" role="group" aria-label="월 과세급여 빠른 선택">
+                  <button type="button" class="chip" data-est-wage="300">300만</button>
+                  <button type="button" class="chip" data-est-wage="400">400만</button>
+                  <button type="button" class="chip" data-est-wage="500">500만</button>
+                  <button type="button" class="chip" data-est-wage="700">700만</button>
+                  <button type="button" class="chip" id="est-wage-sync">총급여÷12</button>
+                </div>
+              </div>
+              <p class="hint" id="est-wage-hint">비과세 식대·차량지원금 등은 빼고, 상여를 뺀 <b>월 과세급여</b>예요 (만 원 단위).</p>
+            </div>
+
+            <div class="est-field">
+              <span class="est-label"><span>공제대상 가족 수 · 8세 이상 20세 이하 자녀 수</span></span>
+              <div class="counter-list two">
+                <div class="counter">
+                  <span class="c-name">👨‍👩‍👧 공제대상 가족 <small class="c-amt">본인 포함 1~11명</small></span>
+                  <div class="stepper">
+                    <button type="button" class="est-step-btn" data-est="family" data-delta="-1" aria-label="공제대상 가족 수 줄이기">−</button>
+                    <span class="step-num" id="est-family">1</span>
+                    <button type="button" class="est-step-btn" data-est="family" data-delta="1" aria-label="공제대상 가족 수 늘리기">+</button>
+                  </div>
+                </div>
+                <div class="counter">
+                  <span class="c-name">👧 자녀 (8~20세) <small class="c-amt">별표 2 자녀 공제</small></span>
+                  <div class="stepper">
+                    <button type="button" class="est-step-btn" data-est="children" data-delta="-1" aria-label="8세 이상 20세 이하 자녀 수 줄이기">−</button>
+                    <span class="step-num" id="est-children">0</span>
+                    <button type="button" class="est-step-btn" data-est="children" data-delta="1" aria-label="8세 이상 20세 이하 자녀 수 늘리기">+</button>
+                  </div>
+                </div>
+              </div>
+              <p class="hint">공제대상 가족 수는 본인·배우자도 각 1명으로 세요(별표 2 비고 2). 자녀 수는 공제대상가족 중 <b>8세 이상 20세 이하 자녀</b>만 세요(별표 2 비고 3 · 2026.3.1 시행).</p>
+            </div>
+
+            <div class="est-field">
+              <span class="est-label"><span>원천징수 선택비율</span> <span class="est-val" id="est-ratio-out">100%</span></span>
+              <div class="chips" role="group" aria-label="원천징수 선택비율">
+                <button type="button" class="chip" data-est-ratio="80">80%</button>
+                <button type="button" class="chip on" data-est-ratio="100">100% (기본)</button>
+                <button type="button" class="chip" data-est-ratio="120">120%</button>
+              </div>
+              <p class="hint">회사에 「소득세 원천징수세액 조정신청서」를 내 80%·120%로 바꾼 경우에만 달라져요 (소득세법 시행령 §194①). 신청 안 했으면 100%예요.</p>
+            </div>
+
+            <div class="est-out" aria-live="polite">
+              <ul class="settle-rows">
+                <li><span>월 예상 원천징수세액 — 국세</span><b id="est-m-inc">0원</b></li>
+                <li><span>월 지방소득세 (국세 × 10%)</span><b id="est-m-loc">0원</b></li>
+                <li class="sum"><span>연간 추정 기납부세액 (×12개월) — 국세</span><b id="est-y-inc">0원</b></li>
+                <li><span>연간 지방소득세 (×12개월)</span><b id="est-y-loc">0원</b></li>
+              </ul>
+            </div>
+
+            <button type="button" class="chip on est-fill-btn" id="est-fill">이 추정값을 기납부세액 칸에 넣기</button>
+            <p class="hint est-source">기준: <b>소득세법 시행령 [별표 2] 근로소득 간이세액표</b> — 개정 2026.2.27.(대통령령 제36129호), 2026.3.1. 이후 원천징수분부터 적용. 출처: <a href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=169798151&amp;gubun=" target="_blank" rel="noopener noreferrer">국가법령정보센터 별표 2 원문(PDF)</a>. 2026년 1~2월 급여는 직전 표(2024.2.29. 개정) 적용분이라 ×12 추정과 조금 다를 수 있어요.</p>
+          </div>
+        </details>
+
+        <p class="hint" id="prepaid-empty">기납부세액을 입력하거나 자동 추정으로 채우면 <b>2027년 2월 예상 환급액·추가납부액</b>이 여기에 나타나요.</p>
+
+        <div class="settle" id="settle" hidden>
+          <div class="settle-head" id="settle-head">2027년 2월 예상 환급액 (국세+지방)</div>
+          <div class="settle-big" id="settle-big">0원</div>
+          <div class="settle-sign-note">(+) 환급 · (−) 추가납부 · 두 값 모두 간이 추정이에요</div>
+          <ul class="settle-rows">
+            <li><span>간이 예상 결정세액 — 국세</span><b id="settle-dec-inc">0원</b></li>
+            <li><span>기납부세액 — 국세</span><b id="settle-pre-inc">0원</b></li>
+            <li><span>차이 — 국세 (기납부 − 결정세액)</span><b id="settle-diff-inc">0원</b></li>
+            <li><span>간이 예상 결정세액 — 지방소득세 (10%)</span><b id="settle-dec-loc">0원</b></li>
+            <li><span>기납부세액 — 지방소득세 (10%)</span><b id="settle-pre-loc">0원</b></li>
+            <li class="sum"><span>차이 — 지방소득세</span><b id="settle-diff-loc">0원</b></li>
+          </ul>
+          <p class="settle-caution">⚠️ 상여·성과급, 월별 급여 변동에 따라 실제 기납부세액과 다를 수 있으며 단순 참고용 추정치입니다.</p>
+          <p class="settle-more">※ 이 간이 추정은 <b>의료비·교육비·신용카드·월세·주택자금 등은 아직 미반영</b>이에요 (2027년 1월 상세 입력 확장 예정).</p>
+
+          <details class="est" id="decision-detail">
+            <summary>
+              <span>간이 예상 결정세액 계산 내역</span>
+              <span class="est-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </summary>
+            <div class="est-body">
+              <ul class="settle-rows" id="decision-rows">
+                <li><span>총급여 (연)</span><b id="dec-gross">0원</b></li>
+                <li><span>− 근로소득공제</span><b id="dec-earned">0원</b></li>
+                <li><span>− 4대보험료 (개략)</span><b id="dec-si">0원</b></li>
+                <li><span id="dec-basic-label">− 기본공제 (1명 × 150만 원)</span><b id="dec-basic">0원</b></li>
+                <li><span>− 국민성장저축 소득공제</span><b id="dec-growth">0원</b></li>
+                <li class="sum"><span>= 과세표준</span><b id="dec-taxbase">0원</b></li>
+                <li class="sum"><span>산출세액</span><b id="dec-computed">0원</b></li>
+                <li><span>− 근로소득세액공제</span><b id="dec-earned-credit">0원</b></li>
+                <li><span>− 표준세액공제</span><b id="dec-std-credit">0원</b></li>
+                <li><span id="dec-child-label">− 자녀세액공제 (0명)</span><b id="dec-child-credit">0원</b></li>
+                <li><span id="dec-other-label">− 연금·고향·출산·혼인 세액공제 (국세분)</span><b id="dec-other-credit">0원</b></li>
+                <li class="sum"><span>= 간이 예상 결정세액 (국세)</span><b id="dec-income">0원</b></li>
+                <li><span>+ 지방소득세 (국세 × 10%)</span><b id="dec-local">0원</b></li>
+                <li class="sum"><span>= 간이 예상 결정세액 (국세+지방)</span><b id="dec-total">0원</b></li>
+              </ul>
+              <p class="hint">기본공제 가족 수·자녀 수는 위 「자동 추정」 칸의 값을 그대로 써요. 자녀세액공제는 2026년 귀속 기준(9세 이상, 2017년생 제외)이라, 만 8세 자녀가 있으면 실제와 조금 달라질 수 있어요. 4대보험료는 개략치(국민연금 4.75%·건강 3.595%·고용 0.9%)이고, 연금·고향·출산·혼인 세액공제는 국세분만 반영했어요. 표준세액공제 13만 원은 의료비·교육비 등 특별세액공제를 신청하지 않은 경우에 적용돼요.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
       <div class="mini-total" aria-hidden="true">
         <span class="mini-label">💸 공제·절세 효과 단순 합계<small>실제 환급액 아님</small></span>
         <b id="mini-total">1,433,999원</b>
@@ -1058,7 +1317,7 @@
           <span class="acc-ico" aria-hidden="true">🧰</span>
           <span class="acc-txt">
             <span class="acc-title">공개 도구</span>
-            <span class="acc-sub">브라우저에서 바로 쓰는 무료 계산기 3개</span>
+            <span class="acc-sub">브라우저에서 바로 쓰는 무료 계산기 4개</span>
           </span>
           <button type="button" class="copy-btn" data-copy="tools" aria-label="공개 도구 칸 링크 복사">
             <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -1069,6 +1328,11 @@
         <div class="acc-body">
           <p class="acc-lead">브라우저에서 바로 쓰는 무료 계산기예요</p>
           <div class="link-list">
+            <a class="link-card" href="./income-tax/">
+              <span class="link-ico" aria-hidden="true">🧾</span>
+              <span class="link-body"><b>2026 종합소득세 간이 절세 계산기</b><small>개인사업자·프리랜서 · 신고 유형 4종 전환</small></span>
+              <span class="link-go" aria-hidden="true">↗</span>
+            </a>
             <a class="link-card" href="https://kimgutae1214.github.io/tax-save-ai-2026/employment-tax-credit-2026/" target="_blank" rel="noopener noreferrer">
               <span class="link-ico" aria-hidden="true">📈</span>
               <span class="link-body"><b>2026 통합고용증대세액공제 계산기</b><small>서류를 올리면 공제액을 자동 계산 · 사업자용</small></span>
@@ -1197,9 +1461,13 @@
   <p style="text-align:center;padding:16px;color:#5A6573">계산기를 사용하려면 브라우저의 자바스크립트를 켜 주세요.</p>
 </noscript>
 
+<!-- v2.4 · 근로소득 간이세액표(소득세법 시행령 별표 2, 개정 2026.2.27.) 데이터·계산 모듈 -->
+<script src="withholding-table.js?v=2.4"></script>
 <script>
 (function () {
   'use strict';
+
+  var WH = window.Withholding; // v2.4 · 간이세액표 모듈 (withholding-table.js)
 
   /* ─────────── 상수 (2026년 귀속) ─────────── */
   var PENSION = { pensionCap: 6000000, combinedCap: 9000000, highRate: 0.165, lowRate: 0.132, threshold: 55000000 };
@@ -1229,10 +1497,17 @@
     healthRate: 0.03595, ltcRatio: 9448 / 71900, employmentRate: 0.009
   };
 
-  var state = { salaryMan: 4800, pensionMan: 400, irpMan: 200, hometownMan: 20, birth: { first: 1, second: 0, third: 0 }, marriage: false, growthMan: 0 };
+  var state = {
+    salaryMan: 4800, pensionMan: 400, irpMan: 200, hometownMan: 20,
+    birth: { first: 1, second: 0, third: 0 }, marriage: false, growthMan: 0,
+    // v2.4 · 기납부세액(국세, 원) + 간이세액표 자동 추정 입력값
+    prepaid: 0,
+    est: { wageMan: 400, family: 1, children: 0, ratioPct: 100, wageAuto: true, filled: false, lastFill: 0 }
+  };
 
   var $ = function (id) { return document.getElementById(id); };
   var salaryEl = $('salary'), salaryInput = $('salary-input'), pensionEl = $('pension'), irpEl = $('irp'), hometownEl = $('hometown'), growthEl = $('growth'), marriageEl = $('marriage');
+  var prepaidInput = $('prepaid-input'), estWageInput = $('est-wage');
 
   function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
   function wonText(n) { return won(n) + '원'; }
@@ -1267,12 +1542,13 @@
   function calcHometown() {
     var amount = Math.min(state.hometownMan * 10000, HOMETOWN.cap);
     var b1 = Math.min(amount, HOMETOWN.band1);
-    var t1 = Math.floor(b1 * 100 / 110), c1 = t1 + Math.floor(t1 * HOMETOWN.local);
+    var t1 = Math.floor(b1 * 100 / 110), l1 = Math.floor(t1 * HOMETOWN.local), c1 = t1 + l1;
     var b2 = Math.max(0, Math.min(amount - HOMETOWN.band1, HOMETOWN.band2));
-    var t2 = Math.floor(b2 * HOMETOWN.band2Rate), c2 = t2 + Math.floor(t2 * HOMETOWN.local);
+    var t2 = Math.floor(b2 * HOMETOWN.band2Rate), l2 = Math.floor(t2 * HOMETOWN.local), c2 = t2 + l2;
     var b3 = Math.max(0, amount - HOMETOWN.band1 - HOMETOWN.band2);
-    var t3 = Math.floor(b3 * HOMETOWN.band3Rate), c3 = t3 + Math.floor(t3 * HOMETOWN.local);
-    return { credit: c1 + c2 + c3, amount: amount, gift: Math.floor(amount * HOMETOWN.giftRate) };
+    var t3 = Math.floor(b3 * HOMETOWN.band3Rate), l3 = Math.floor(t3 * HOMETOWN.local), c3 = t3 + l3;
+    // v2.4 · 기존 credit(합계)는 그대로 두고, 국세분 incomeCredit·지방분 localCredit도 반환
+    return { credit: c1 + c2 + c3, incomeCredit: t1 + t2 + t3, localCredit: l1 + l2 + l3, amount: amount, gift: Math.floor(amount * HOMETOWN.giftRate) };
   }
 
   function calcBirth() {
@@ -1333,6 +1609,149 @@
     var after = incomeTax(Math.max(0, taxBase - deduction));
     var saving = deduction > 0 ? Math.round((before - after) * (1 + TAX_RULES.local)) : 0;
     return { amount: amount, deduction: deduction, saving: saving, taxBase: taxBase };
+  }
+
+  /* ─────────── v2.4 · 기납부세액 자동 추정 · 간이 예상 결정세액 · 2월 정산 ─────────── */
+  function estIncomeCredits() {
+    var p = calcPension(), h = calcHometown(), b = calcBirth();
+    return {
+      pension: Math.floor(p.base * (p.isHigh ? 0.15 : 0.12)), // 연금계좌 세액공제 국세분
+      hometown: h.incomeCredit || 0,                            // 고향사랑기부금 세액공제 국세분
+      birth: b,                                                 // 출산·입양 세액공제(국세)
+      marriage: state.marriage ? 500000 : 0                     // 혼인세액공제 국세분 50만
+    };
+  }
+
+  function estWithholding() {
+    if (!WH) return null;
+    return WH.annualEstimate({
+      wage: state.est.wageMan * 10000,
+      family: state.est.family,
+      children: state.est.children,
+      ratioPct: state.est.ratioPct
+    });
+  }
+
+  function estDecision() {
+    if (!WH) return null;
+    return WH.decisionEstimate({
+      grossSalary: state.salaryMan * 10000,
+      family: state.est.family,
+      children: state.est.children,
+      growthDeduction: calcGrowth().deduction,
+      incomeCredits: estIncomeCredits()
+    });
+  }
+
+  function readPrepaid() {
+    var raw = (prepaidInput.value || '').replace(/[^0-9]/g, '');
+    var v = Number(raw);
+    return isFinite(v) && v > 0 ? Math.floor(v) : 0;
+  }
+
+  function signedWonText(n) {
+    if (n > 0) return '+' + won(n) + '원';
+    if (n < 0) return '−' + won(-n) + '원';
+    return '0원';
+  }
+
+  function renderPrepaid() {
+    if (!WH) return;
+    var e = state.est;
+
+    // 총급여 ÷ 12 자동 (사용자가 월 과세급여를 직접 고치기 전까지)
+    if (e.wageAuto) e.wageMan = Math.max(0, Math.round(state.salaryMan / 12));
+    if (document.activeElement !== estWageInput) estWageInput.value = String(e.wageMan);
+    $('est-wage-out').textContent = manText(e.wageMan);
+
+    // 간이세액표 자동 추정
+    var est = estWithholding();
+    $('est-m-inc').textContent = wonText(est.monthly.incomeTax);
+    $('est-m-loc').textContent = wonText(est.monthly.localTax);
+    $('est-y-inc').textContent = wonText(est.annualIncomeTax);
+    $('est-y-loc').textContent = wonText(est.annualLocalTax);
+    $('est-family').textContent = String(e.family);
+    $('est-children').textContent = String(e.children);
+    $('est-ratio-out').textContent = e.ratioPct + '%';
+
+    // '추정값을 넣기'로 연동된 뒤 입력이 바뀌면 기납부세액도 따라 갱신
+    if (e.filled) {
+      if (state.prepaid === e.lastFill) {
+        state.prepaid = est.annualIncomeTax;
+        e.lastFill = state.prepaid;
+        if (document.activeElement !== prepaidInput) prepaidInput.value = state.prepaid ? String(state.prepaid) : '';
+      } else {
+        e.filled = false;
+      }
+    }
+    $('prepaid-out').textContent = wonText(state.prepaid);
+
+    // 칩·스텝퍼 상태
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-est-wage]'), function (c) {
+      c.classList.toggle('on', e.wageAuto && Number(c.getAttribute('data-est-wage')) === e.wageMan);
+    });
+    $('est-wage-sync').classList.toggle('on', e.wageAuto);
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-est-ratio]'), function (c) {
+      c.classList.toggle('on', Number(c.getAttribute('data-est-ratio')) === e.ratioPct);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.est-step-btn'), function (btn) {
+      var k = btn.getAttribute('data-est'), d = Number(btn.getAttribute('data-delta'));
+      var v = e[k];
+      var max = k === 'family' ? 11 : Math.min(11, e.family - 1);
+      btn.disabled = (d < 0 && v <= (k === 'family' ? 1 : 0)) || (d > 0 && v >= max);
+    });
+
+    // 간이 예상 결정세액 내역
+    var dec = estDecision();
+    $('dec-gross').textContent = wonText(dec.grossSalary);
+    $('dec-earned').textContent = wonText(dec.earnedIncomeDeduction);
+    $('dec-si').textContent = wonText(dec.socialInsurance);
+    $('dec-basic-label').textContent = '− 기본공제 (' + dec.family + '명 × 150만 원)';
+    $('dec-basic').textContent = wonText(dec.basicDeduction);
+    $('dec-growth').textContent = wonText(dec.growthDeduction);
+    $('dec-taxbase').textContent = wonText(dec.taxBase);
+    $('dec-computed').textContent = wonText(dec.computedTax);
+    $('dec-earned-credit').textContent = wonText(dec.earnedTaxCredit);
+    $('dec-std-credit').textContent = wonText(dec.standardCredit);
+    $('dec-child-label').textContent = '− 자녀세액공제 (' + dec.children + '명)';
+    $('dec-child-credit').textContent = wonText(dec.childTaxCredit);
+    $('dec-other-label').textContent = '− 연금 ' + won(dec.creditsBreakdown.pension) + ' · 고향 ' + won(dec.creditsBreakdown.hometown) +
+      ' · 출산 ' + won(dec.creditsBreakdown.birth) + ' · 혼인 ' + won(dec.creditsBreakdown.marriage) + ' (국세분)';
+    $('dec-other-credit').textContent = wonText(dec.otherTaxCredits);
+    $('dec-income').textContent = wonText(dec.decisionIncomeTax);
+    $('dec-local').textContent = wonText(dec.decisionLocalTax);
+    $('dec-total').textContent = wonText(dec.decisionTotalTax);
+
+    // 2027년 2월 환급·추가납부 비교 (기납부세액이 있을 때만)
+    var settleEl = $('settle');
+    if (state.prepaid > 0) {
+      var s = WH.settlement(state.prepaid, dec);
+      var head = $('settle-head'), big = $('settle-big');
+      if (s.result === 'refund') {
+        head.textContent = '2027년 2월 예상 환급액 (국세+지방)';
+        big.textContent = '+' + won(s.totalDelta) + '원';
+        big.classList.remove('due');
+      } else if (s.result === 'due') {
+        head.textContent = '2027년 2월 예상 추가납부액 (국세+지방)';
+        big.textContent = won(-s.totalDelta) + '원';
+        big.classList.add('due');
+      } else {
+        head.textContent = '2027년 2월 예상 환급·추가납부 없음';
+        big.textContent = '0원';
+        big.classList.remove('due');
+      }
+      $('settle-dec-inc').textContent = wonText(s.decisionIncome);
+      $('settle-pre-inc').textContent = wonText(s.prepaidIncome);
+      $('settle-diff-inc').textContent = signedWonText(s.incomeDelta);
+      $('settle-dec-loc').textContent = wonText(s.decisionLocal);
+      $('settle-pre-loc').textContent = wonText(s.prepaidLocal);
+      $('settle-diff-loc').textContent = signedWonText(s.localDelta);
+      settleEl.hidden = false;
+      $('prepaid-empty').hidden = true;
+    } else {
+      settleEl.hidden = true;
+      $('prepaid-empty').hidden = false;
+    }
   }
 
   /* ─────────── 슬라이더 트랙 채움 ─────────── */
@@ -1467,6 +1886,8 @@
       var v = state.birth[k];
       btn.disabled = (d < 0 && v <= 0) || (d > 0 && v >= MAX_BIRTH_EACH);
     });
+
+    renderPrepaid();
   }
 
   /* ─────────── 계산기 이벤트 ─────────── */
@@ -1518,6 +1939,72 @@
   growthEl.addEventListener('input', function () { state.growthMan = Number(growthEl.value); render(); });
   Array.prototype.forEach.call(document.querySelectorAll('.chip[data-growth]'), function (c) {
     c.addEventListener('click', function () { growthEl.value = c.getAttribute('data-growth'); state.growthMan = Number(growthEl.value); render(); });
+  });
+
+  /* v2.4 · 기납부세액 직접 입력 (기본 경로) */
+  prepaidInput.addEventListener('input', function () {
+    state.prepaid = readPrepaid();
+    if (state.est.filled && state.prepaid !== state.est.lastFill) state.est.filled = false;
+    render();
+  });
+  prepaidInput.addEventListener('blur', function () {
+    state.prepaid = readPrepaid();
+    prepaidInput.value = state.prepaid ? String(state.prepaid) : '';
+    render();
+  });
+
+  /* v2.4 · 간이세액표 자동 추정 (접이식) 입력 */
+  estWageInput.addEventListener('input', function () {
+    var raw = estWageInput.value.trim();
+    var v = Number(raw);
+    if (raw === '' || !isFinite(v) || v < 0) v = 0;
+    state.est.wageMan = Math.min(100000, Math.round(v));
+    state.est.wageAuto = false;
+    render();
+  });
+  estWageInput.addEventListener('blur', function () {
+    estWageInput.value = String(state.est.wageMan);
+    render();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-est-wage]'), function (c) {
+    c.addEventListener('click', function () {
+      state.est.wageMan = Number(c.getAttribute('data-est-wage'));
+      state.est.wageAuto = false;
+      render();
+    });
+  });
+  $('est-wage-sync').addEventListener('click', function () {
+    state.est.wageAuto = true;
+    render();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-est-ratio]'), function (c) {
+    c.addEventListener('click', function () {
+      state.est.ratioPct = Number(c.getAttribute('data-est-ratio'));
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.est-step-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-est'), d = Number(btn.getAttribute('data-delta'));
+      if (k === 'family') {
+        state.est.family = Math.max(1, Math.min(11, state.est.family + d));
+        if (state.est.children > state.est.family - 1) state.est.children = state.est.family - 1;
+      } else {
+        var max = Math.min(11, state.est.family - 1);
+        state.est.children = Math.max(0, Math.min(max, state.est.children + d));
+      }
+      render();
+    });
+  });
+  $('est-fill').addEventListener('click', function () {
+    var est = estWithholding();
+    if (!est) return;
+    state.prepaid = est.annualIncomeTax;
+    state.est.filled = true;
+    state.est.lastFill = state.prepaid;
+    prepaidInput.value = state.prepaid ? String(state.prepaid) : '';
+    render();
+    showToast(state.prepaid > 0 ? '연간 추정 기납부세액을 넣었어요 ✓' : '추정 기납부세액이 0원이에요');
   });
 
   /* ─────────── 체크리스트 저장 + 진행도 ─────────── */
