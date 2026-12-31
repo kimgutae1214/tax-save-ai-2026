@@ -530,8 +530,6 @@
     pointer-events: none;
   }
   .mini-total.show { opacity: 1; transform: none; }
-  /* v2.4 · '내 기납부세액' 칸이 화면에 들어오면 하단 미니 바가 자동 추정 버튼을 가리지 않게 잠시 숨김 */
-  .mini-total.prepaid-hold { opacity: 0; transform: translateY(10px); pointer-events: none; }
   .mini-total b { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
   .mini-total .mini-label { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; letter-spacing: -0.01em; font-size: 13px; }
   .mini-total .mini-label small { font-size: 11px; font-weight: 800; }
@@ -2219,13 +2217,6 @@
       }, { threshold: 0.15 }).observe(resultEl);
     } else if (miniEl) {
       miniEl.classList.add('show');
-    }
-    // v2.4 · 기납부세액 칸(자동 추정·정산)이 화면에 보이는 동안은 하단 미니 바를 숨긴다
-    var prepaidEl = document.getElementById('field-prepaid');
-    if ('IntersectionObserver' in window && prepaidEl && miniEl) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { miniEl.classList.toggle('prepaid-hold', e.isIntersecting); });
-      }, { threshold: 0.02 }).observe(prepaidEl);
     }
   } catch (e) {}
 
