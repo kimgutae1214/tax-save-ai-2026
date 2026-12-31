@@ -1160,6 +1160,7 @@
                 </div>
               </div>
               <p class="hint" id="est-wage-hint">비과세 식대·차량지원금 등은 빼고, 상여를 뺀 <b>월 과세급여</b>예요 (만 원 단위).</p>
+              <p class="hint" id="est-wage-annual"></p>
             </div>
 
             <div class="est-field">
@@ -1199,8 +1200,8 @@
               <ul class="settle-rows">
                 <li><span>월 예상 원천징수세액 — 국세</span><b id="est-m-inc">0원</b></li>
                 <li><span>월 지방소득세 (국세 × 10%)</span><b id="est-m-loc">0원</b></li>
-                <li class="sum"><span>연간 추정 기납부세액 (×12개월) — 국세</span><b id="est-y-inc">0원</b></li>
-                <li><span>연간 지방소득세 (×12개월)</span><b id="est-y-loc">0원</b></li>
+                <li class="sum"><span>연간 추정 기납부세액 (×12) — 국세</span><b id="est-y-inc">0원</b></li>
+                <li><span>연간 지방소득세 (×12)</span><b id="est-y-loc">0원</b></li>
               </ul>
             </div>
 
@@ -1665,6 +1666,18 @@
     if (e.wageAuto) e.wageMan = Math.max(0, Math.round(state.salaryMan / 12));
     if (document.activeElement !== estWageInput) estWageInput.value = String(e.wageMan);
     $('est-wage-out').textContent = manText(e.wageMan);
+
+    // 월 과세급여 × 12와 총급여 차이 안내 (추정이 어긋나는 원인 1순위)
+    var wageAnnualMan = e.wageMan * 12;
+    var gapMan = Math.abs(wageAnnualMan - state.salaryMan);
+    var gapPct = state.salaryMan > 0 ? gapMan / state.salaryMan : 0;
+    var annEl = $('est-wage-annual');
+    annEl.textContent = '월 과세급여 × 12 = ' + manText(wageAnnualMan).replace('원', '') + ' 원 · 총급여 ' + manText(state.salaryMan) +
+      (gapPct > 0.05
+        ? ' — 두 금액이 다르면 추정 기납부세액과 결정세액이 어긋나 환급·추가납부가 크게 보일 수 있어요.'
+        : ' — 총급여와 맞아요.');
+    annEl.style.color = gapPct > 0.05 ? 'var(--amber)' : '';
+    annEl.style.fontWeight = gapPct > 0.05 ? '800' : '';
 
     // 간이세액표 자동 추정
     var est = estWithholding();
