@@ -31,11 +31,11 @@
 </nav>
 <nav class="jumpbar" aria-label="빠른 이동">
 <a class="jump on" href="#calc" data-jump="calc" aria-current="true">① 계산하기</a>
-<a class="jump" href="#checklist" data-jump="checklist">② 마감 체크</a>
+<a class="jump" href="#checklist" data-jump="checklist">② 신고 준비</a>
 <a class="jump" href="#more" data-jump="more">③ 세율·안내</a>
 </nav>
 <div class="basis-strip" aria-label="기준 안내">
-<span class="b-date">📅 기준일 2026.12.31</span>
+<span class="b-date">📅 기준일 2027.01.01</span>
 <span class="b-sep" aria-hidden="true">·</span>
 <span>2026년 귀속 (2027년 5월 신고)</span>
 <span class="b-sep" aria-hidden="true">·</span>
@@ -50,7 +50,7 @@
 </div>
 <h1>개인사업자·프리랜서<br><span class="hl">종합소득세 절세 계산기</span></h1>
 <p class="lead"><b>신고 유형(장부·추계)</b>을 고르면 입력 방식과 기장세액공제 적용 여부가 자동으로 맞춰져요!</p>
-<p class="period-note">📅 <b>12/31까지</b> 납입·기부 완료분이 2027년 5월 신고 대상이에요 <span class="pn-sub">(항목별 원 미만 절사 적용)</span></p>
+<p class="period-note">📅 <b>2026년 귀속 마감 완료</b> · 2026.12.31.까지 납입·기부분이 2027년 5월 신고에 반영돼요 — 지금은 신고 준비·확인 단계 <span class="pn-sub">(항목별 원 미만 절사 적용)</span></p>
 </header>
 <main>
 <section class="card" id="calc" aria-labelledby="calc-title">
@@ -433,22 +433,22 @@
 <div class="conn" aria-hidden="true"><span class="c-dot c-a"></span><span class="c-line"></span><span class="c-dot c-b"></span></div>
 <section class="card" id="checklist" aria-labelledby="checklist-title">
 <div class="sec-top">
-<span class="badge-ok">✓ 2026.12.31 마감 점검</span>
-<button type="button" class="copy-btn" data-copy="checklist" aria-label="마감 체크리스트 칸 링크 복사">
+<span class="badge-ok">✓ 2026년 귀속 마감 완료</span>
+<button type="button" class="copy-btn" data-copy="checklist" aria-label="신고 준비 체크리스트 칸 링크 복사">
 <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
 이 칸 링크 복사
 </button>
 </div>
-<h2 class="sec-title" id="checklist-title">✅ 12/31 납입 마감 체크포인트</h2>
-<p class="sec-sub">2027년 5월 종합소득세 신고에 반영되려면 <b>2026년 12월 31일 입금·결제분</b>까지 끝내야 해요</p>
+<h2 class="sec-title" id="checklist-title">✅ 2027년 5월 신고 준비 체크포인트</h2>
+<p class="sec-sub">2026년 귀속 마감은 끝났어요. <b>2026년 12월 31일 입금·결제분</b>까지 2027년 5월 종합소득세 신고에 반영되니, 아래 항목으로 납입·증빙을 확인해 보세요</p>
 <div class="check-prog" aria-hidden="true">
 <div class="check-bar"><span id="check-fill"></span></div>
 <span class="check-count" id="check-count">0 / 5 완료</span>
 </div>
 <ul class="check-list">
-<li><label><input type="checkbox" data-check="yellow"><span>☂️ <b>노란우산공제:</b> 12/31까지 납입(추가납입 포함) 완료 여부 확인 (부동산임대업 제외)</span></label></li>
-<li><label><input type="checkbox" data-check="pension"><span>🏦 <b>연금저축·IRP:</b> 12/31 영업 마감 전 입금 완료 (연금저축 600만 + IRP 300만 = 900만 한도)</span></label></li>
-<li><label><input type="checkbox" data-check="hometown"><span>🏡 <b>고향사랑기부금:</b> 12/31 결제 완료 (20만 원까지 100%+44% 구간 확인, 답례품 별도)</span></label></li>
+<li><label><input type="checkbox" data-check="yellow"><span>☂️ <b>노란우산공제:</b> 2026.12.31.까지 납입(추가납입 포함) 완료 여부 확인 (부동산임대업 제외)</span></label></li>
+<li><label><input type="checkbox" data-check="pension"><span>🏦 <b>연금저축·IRP:</b> 2026.12.31. 입금 완료 여부 확인 (연금저축 600만 + IRP 300만 = 900만 한도)</span></label></li>
+<li><label><input type="checkbox" data-check="hometown"><span>🏡 <b>고향사랑기부금:</b> 2026.12.31. 결제 완료 여부 확인 (20만 원까지 100%+44% 구간, 답례품 별도)</span></label></li>
 <li><label><input type="checkbox" data-check="docs"><span>🧾 <b>필요경비·증빙:</b> 사업용 카드·세금계산서·현금영수증(지출증빙) 누락 여부 정리</span></label></li>
 <li><label><input type="checkbox" data-check="may"><span>👧 <b>자녀세액공제 확인:</b> 2026년 귀속은 <b>9세 이상(2017년생 제외)</b>만 체크해 5월 신고 준비</span></label></li>
 </ul>
