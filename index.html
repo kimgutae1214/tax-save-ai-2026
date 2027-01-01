@@ -48,6 +48,12 @@
     /* v2.2 · 활성 탭·하단 미니 바·켜진 칩 (흰 글씨 대비 5.4:1) */
     --accent-bg: #1B64DA;
     --accent-ink: #FFFFFF;
+    /* v2.6 보완 · 추가납부(–) 미니 바 = 큰 숫자와 같은 갈색 계열 / 0원 = 중립 회색 (흰 글씨 대비 6:1 이상) */
+    --due-bg: #A8431A;
+    --due-ink: #FFFFFF;
+    --due-shadow: rgba(168, 67, 26, .34);
+    --zero-bg: #3B4453;
+    --zero-ink: #FFFFFF;
     /* v2.2 · 결과 카드 그라데이션 + 흰 큰 숫자 (모든 정지점 흰 글씨 대비 6.1:1 이상) */
     --num-ink: #FFFFFF;
     --num-flash: #FFE08A; /* 숫자가 바뀌는 순간 노랑 → 흰색 250ms */
@@ -99,6 +105,12 @@
       /* v2.2 · 다크 활성 탭·미니 바·켜진 칩: 밝은 하늘색 바탕 + 진한 글씨 (대비 10:1) */
       --accent-bg: #9CC2FF;
       --accent-ink: #0E1420;
+      /* v2.6 보완 · 다크 추가납부(–) 미니 바 = 밝은 피치 바탕 + 진한 글씨 / 0원 = 밝은 회색 바탕 */
+      --due-bg: #FFA57A;
+      --due-ink: #1B0F07;
+      --due-shadow: rgba(255, 165, 122, .30);
+      --zero-bg: #B9C3D3;
+      --zero-ink: #0E1420;
       --num-ink: #FFFFFF;
       --num-flash: #FFE08A;
       --c-p: #4C94FF;
@@ -550,7 +562,7 @@
   .mini-total {
     position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 30;
     margin-top: 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    display: none; align-items: center; justify-content: space-between; gap: 10px;
     background: var(--accent-bg); color: var(--accent-ink);
     border-radius: 999px; padding: 12px 20px;
     box-shadow: 0 12px 26px rgba(27, 100, 218, .34);
@@ -559,9 +571,13 @@
     transition: opacity .18s ease, transform .18s ease;
     pointer-events: none;
   }
-  .mini-total.show { opacity: 1; transform: none; }
-  .mini-total b { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
-  .mini-total .mini-label { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; letter-spacing: -0.01em; font-size: 13px; }
+  /* v2.6 보완 · 숨김 상태에서는 자리도 비우지 않음(정산 카드 아래 빈 자국 방지) — 보일 때만 flex로 올림 */
+  .mini-total.show { display: flex; opacity: 1; transform: none; }
+  /* v2.6 보완 · 기납부세액 정산 중에는 바 색도 결과(환급=파랑 / 추가납부=갈색 / 0원=회색)와 맞춤 */
+  .mini-total.is-due { background: var(--due-bg); color: var(--due-ink); box-shadow: 0 12px 26px var(--due-shadow); }
+  .mini-total.is-zero { background: var(--zero-bg); color: var(--zero-ink); box-shadow: 0 12px 26px rgba(25, 31, 40, .22); }
+  .mini-total b { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .mini-total .mini-label { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; letter-spacing: -0.01em; font-size: 13px; word-break: keep-all; }
   .mini-total .mini-label small { font-size: 11px; font-weight: 800; }
 
   /* ───────────── v2.4 · 기납부세액 · 간이세액표 자동 추정 · 2월 정산 ───────────── */
@@ -695,7 +711,9 @@
     font-size: 28px; line-height: 1.25; font-weight: 800; letter-spacing: -0.035em;
     color: var(--blue-deep); margin: 1px 0 2px;
   }
-  .settle-big.due { color: var(--peach); }
+  /* v2.6 보완 · 부호·색상 통일: (+) 환급 = 파랑 계열 · (−) 추가납부 = 갈색 계열 · 0원 = 본문색 */
+  .settle-big.neg, .settle-big.due { color: var(--peach); }
+  .settle-big.zero { color: var(--ink); }
   .settle-sign-note { font-size: 11.5px; font-weight: 700; color: var(--faint); }
   .settle-rows { display: grid; gap: 4px; margin-top: 8px; }
   .settle-rows li {
@@ -705,6 +723,16 @@
   .settle-rows li b { color: var(--ink); font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .settle-rows li.sum { border-top: 1px dashed var(--line-2); padding-top: 5px; margin-top: 2px; color: var(--ink); }
   .settle-rows li.sum b { color: var(--blue-deep); }
+  /* v2.6 보완 · 차이(국세·지방소득세) 두 줄은 같은 스타일, 구분선은 맨 아래 합계 줄에만 */
+  .settle-rows li.diff { color: var(--ink); }
+  .settle-rows li b.pos { color: var(--blue-deep); }
+  .settle-rows li b.neg { color: var(--peach); }
+  .settle-rows li b.zero { color: var(--ink); }
+  .settle-rows li.total {
+    border-top: 1.5px solid var(--line-2); margin-top: 3px; padding-top: 7px;
+    color: var(--ink); font-weight: 800;
+  }
+  .settle-rows li.total b { font-weight: 900; }
   .settle-caution {
     margin-top: 9px; padding: 7px 10px; border-radius: 10px;
     background: var(--amber-soft); color: var(--amber);
@@ -1386,10 +1414,11 @@
           <ul class="settle-rows">
             <li><span>간이 예상 결정세액 — 국세</span><b id="settle-dec-inc">0원</b></li>
             <li><span>기납부세액 — 국세</span><b id="settle-pre-inc">0원</b></li>
-            <li><span>차이 — 국세 (기납부 − 결정세액)</span><b id="settle-diff-inc">0원</b></li>
+            <li class="diff"><span>차이 — 국세 (기납부 − 결정세액)</span><b id="settle-diff-inc">0원</b></li>
             <li><span>간이 예상 결정세액 — 지방소득세 (10%)</span><b id="settle-dec-loc">0원</b></li>
             <li><span>기납부세액 — 지방소득세 (10%)</span><b id="settle-pre-loc">0원</b></li>
-            <li class="sum"><span>차이 — 지방소득세</span><b id="settle-diff-loc">0원</b></li>
+            <li class="diff"><span>차이 — 지방소득세</span><b id="settle-diff-loc">0원</b></li>
+            <li class="total"><span>합계 (국세+지방)</span><b id="settle-total-diff">0원</b></li>
           </ul>
           <p class="settle-caution">⚠️ 상여·성과급, 월별 급여 변동에 따라 실제 기납부세액과 다를 수 있으며 단순 참고용 추정치입니다.</p>
           <p class="settle-more">※ 이 간이 추정은 <b>의료비·교육비·신용카드·월세·주택자금 등은 아직 미반영</b>이에요 (2027년 1월 상세 입력 확장 예정).</p>
@@ -1423,7 +1452,7 @@
       </div>
 
       <div class="mini-total" aria-hidden="true">
-        <span class="mini-label">💸 공제·절세 효과 단순 합계<small id="mini-sub">예시 결과 · 실제 환급액 아님</small></span>
+        <span class="mini-label"><span id="mini-title">💸 연금·고향·출산 절세 합계 (참고)</span><small id="mini-sub">예시 결과 · 실제 환급액 아님</small></span>
         <b id="mini-total">1,433,999원</b>
       </div>
     </section>
@@ -1833,6 +1862,17 @@
     return '0원';
   }
 
+  /* v2.6 보완 · 부호에 따라 글자색 클래스 (+환급 파랑 / −추가납부 갈색 / 0원 본문색) */
+  function setSignClass(el, n) {
+    if (!el) return;
+    el.classList.toggle('pos', n > 0);
+    el.classList.toggle('neg', n < 0);
+    el.classList.toggle('zero', n === 0);
+  }
+
+  /* v2.6 보완 · 가장 최근 정산 결과 (기납부세액 0원이면 null) — 하단 미니 바가 같은 값을 씀 */
+  var lastSettle = null;
+
   function renderPrepaid() {
     if (!WH) return;
     var e = state.est;
@@ -1918,31 +1958,88 @@
     if (state.prepaid > 0) {
       var s = WH.settlement(state.prepaid, dec);
       var head = $('settle-head'), big = $('settle-big');
-      if (s.result === 'refund') {
+      var isDue = s.result === 'due', isRefund = s.result === 'refund';
+      if (isRefund) {
         head.textContent = '2027년 2월 예상 환급액 (국세+지방)';
-        big.textContent = '+' + won(s.totalDelta) + '원';
-        big.classList.remove('due');
-      } else if (s.result === 'due') {
+      } else if (isDue) {
         head.textContent = '2027년 2월 예상 추가납부액 (국세+지방)';
-        big.textContent = won(-s.totalDelta) + '원';
-        big.classList.add('due');
       } else {
         head.textContent = '2027년 2월 예상 환급·추가납부 없음';
-        big.textContent = '0원';
-        big.classList.remove('due');
       }
+      // v2.6 보완 · 큰 숫자도 (+) 환급 / (−) 추가납부 부호를 빼지 않고 표시하고, 색은 부호와 같은 계열로
+      big.textContent = signedWonText(s.totalDelta);
+      big.classList.toggle('neg', isDue);
+      big.classList.toggle('due', isDue);
+      big.classList.toggle('zero', s.result === 'zero');
       $('settle-dec-inc').textContent = wonText(s.decisionIncome);
       $('settle-pre-inc').textContent = wonText(s.prepaidIncome);
       $('settle-diff-inc').textContent = signedWonText(s.incomeDelta);
+      setSignClass($('settle-diff-inc'), s.incomeDelta);
       $('settle-dec-loc').textContent = wonText(s.decisionLocal);
       $('settle-pre-loc').textContent = wonText(s.prepaidLocal);
       $('settle-diff-loc').textContent = signedWonText(s.localDelta);
+      setSignClass($('settle-diff-loc'), s.localDelta);
+      $('settle-total-diff').textContent = signedWonText(s.totalDelta);
+      setSignClass($('settle-total-diff'), s.totalDelta);
+      lastSettle = s;
       settleEl.hidden = false;
       $('prepaid-empty').hidden = true;
     } else {
+      lastSettle = null;
       settleEl.hidden = true;
       $('prepaid-empty').hidden = false;
     }
+  }
+
+  /* v2.6 보완 · 하단 미니 바 내용: 기납부세액 정산 중이면 카드와 같은 최종 결과(환급 + / 추가납부 −),
+     기납부세액이 없으면 종전처럼 참고용 절세 합계를 보여 준다 */
+  function updateMiniBar(isExample, total) {
+    var miniEl = document.querySelector('.mini-total');
+    var titleEl = $('mini-title'), subEl = $('mini-sub'), valEl = $('mini-total');
+    if (!miniEl || !titleEl || !subEl || !valEl) return;
+    miniEl.classList.remove('is-due', 'is-zero');
+    var s = lastSettle;
+    if (s) {
+      subEl.textContent = '2027년 2월 정산 · 간이 추정';
+      // 괄호 안은 줄바꿈되지 않게 끊지 않는 공백(NBSP) — 좁은 화면에서는 '예상 추가납부액' / '(국세 + 지방)' 두 줄로 깔끔하게 나뉜다
+      if (s.result === 'refund') {
+        titleEl.textContent = '예상 환급액 (국세\u00A0+\u00A0지방)';
+      } else if (s.result === 'due') {
+        titleEl.textContent = '예상 추가납부액 (국세\u00A0+\u00A0지방)';
+        miniEl.classList.add('is-due');
+      } else {
+        titleEl.textContent = '예상 환급·추가납부 없음';
+        miniEl.classList.add('is-zero');
+      }
+      valEl.textContent = signedWonText(s.totalDelta);
+    } else {
+      // 참고용 합계 — 혼인·국민성장까지 더한 경우에는 그 이름을 빼고 "공제·절세 합계"로
+      titleEl.textContent = (state.marriage || state.growthMan > 0) ? '💸 공제·절세 합계 (참고)' : '💸 연금·고향·출산 절세 합계 (참고)';
+      subEl.textContent = (isExample ? '예시 결과' : '내 입력 기준') + ' · 실제 환급액 아님';
+      valEl.textContent = wonText(total);
+    }
+  }
+
+  /* v2.6 보완 · 하단 미니 바 노출 조건: 메인 결과 카드를 지나왔고, (기납부 정산 중이면) 정산 카드가 화면에 없을 때만.
+     결과 카드(또는 예상 환급·추가납부 카드)가 화면에 보이는데 미니 바가 같은 숫자를 두 번 외치지 않도록 한다. */
+  var miniBarEl = null, resultCardEl = null, settleCardEl = null;
+  function updateMiniVisibility() {
+    if (!miniBarEl) miniBarEl = document.querySelector('.mini-total');
+    if (!miniBarEl) return;
+    if (!resultCardEl) resultCardEl = document.querySelector('.result');
+    if (!settleCardEl) settleCardEl = document.getElementById('settle');
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var passedResult = true;
+    if (resultCardEl) {
+      var rr = resultCardEl.getBoundingClientRect();
+      passedResult = rr.bottom <= 0;
+    }
+    var settleOnScreen = false;
+    if (settleCardEl && !settleCardEl.hidden && state.prepaid > 0) {
+      var sr = settleCardEl.getBoundingClientRect();
+      settleOnScreen = sr.height > 0 && sr.bottom > 0 && sr.top < vh;
+    }
+    miniBarEl.classList.toggle('show', passedResult && !settleOnScreen);
   }
 
   /* ─────────── 슬라이더 트랙 채움 ─────────── */
@@ -2099,8 +2196,8 @@
       ep.classList.toggle('pill-peach', isExample);
       ep.classList.toggle('pill-mint', !isExample);
     }
-    var ms = $('mini-sub');
-    if (ms) ms.textContent = (isExample ? '예시 결과' : '내 입력 기준') + ' · 실제 환급액 아님';
+    updateMiniBar(isExample, total);
+    updateMiniVisibility();
     var extraCount = (b > 0 ? 1 : 0) + (m > 0 ? 1 : 0) + (g.amount > 0 ? 1 : 0);
     var eb = $('extra-badge');
     if (eb) { eb.textContent = extraCount + '건 적용'; eb.hidden = extraCount === 0; }
@@ -2353,11 +2450,13 @@
   window.addEventListener('scroll', function () {
     if (!ticking) {
       ticking = true;
-      window.requestAnimationFrame(function () { ticking = false; updateActive(); });
+      window.requestAnimationFrame(function () { ticking = false; updateActive(); updateMiniVisibility(); });
     }
   }, { passive: true });
-  window.addEventListener('resize', updateActive);
-  window.addEventListener('load', updateActive);
+  window.addEventListener('resize', function () { updateActive(); updateMiniVisibility(); });
+  window.addEventListener('load', function () { updateActive(); updateMiniVisibility(); });
+  /* 접이식(자동 추정·결정세액 내역)을 여닫으면 스크롤 없이도 카드 위치가 바뀌므로 다시 계산 */
+  document.addEventListener('toggle', updateMiniVisibility, true);
 
   jumpEls.forEach(function (a) {
     a.addEventListener('click', function () {
@@ -2371,23 +2470,14 @@
     });
   });
 
-  /* ─────────── 결과 카드가 화면 밖으로 내려가면 하단 미니 합계 바 ─────────── */
+  /* ─────────── 결과 카드가 화면 밖으로 지나가면 하단 미니 합계 바 (스크롤 위치 기준) ─────────── */
   try {
-    var resultEl = document.querySelector('.result');
-    var miniEl = document.querySelector('.mini-total');
-    if ('IntersectionObserver' in window && resultEl && miniEl) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          miniEl.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < window.innerHeight);
-        });
-      }, { threshold: 0.15 }).observe(resultEl);
-    } else if (miniEl) {
-      miniEl.classList.add('show');
-    }
+    updateMiniVisibility();
   } catch (e) {}
 
   render();
   updateActive();
+  updateMiniVisibility();
 })();
 </script>
 </body>
