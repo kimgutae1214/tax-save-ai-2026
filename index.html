@@ -7,16 +7,16 @@
 <meta name="theme-color" content="#FFF3F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171922" media="(prefers-color-scheme: dark)">
 <title>2026 연말정산 간이 절세 계산기 · 무료 공개 도구 허브</title>
-<meta name="description" content="연금저축·IRP, 고향사랑기부금, 출산·입양 세액공제를 슬라이더로 3초 만에 계산해 보는 2026년 귀속 간이 절세 계산기와 무료 공개 도구·SNS 채널 모음. 기준일 2026.12.29.">
+<meta name="description" content="연금저축·IRP, 고향사랑기부금, 출산·입양 세액공제를 슬라이더로 3초 만에 계산해 보는 2026년 귀속 간이 절세 계산기와 무료 공개 도구·SNS 채널 모음. 2026년 지출 마감 · 1월 홈택스 간소화 확인 → 2월 연말정산.">
 <meta property="og:title" content="2026 연말정산 간이 절세 계산기">
-<meta property="og:description" content="연금저축·IRP, 고향사랑기부금, 출산·입양 세액공제를 슬라이더로 3초 만에! 기준일 2026.12.29">
+<meta property="og:description" content="연금저축·IRP, 고향사랑기부금, 출산·입양 세액공제를 슬라이더로 3초 만에! 2026년 지출 마감 · 1월 홈택스 간소화 확인 → 2월 연말정산">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kimgutae1214.github.io/tax-save-ai-2026/">
 <link rel="canonical" href="https://kimgutae1214.github.io/tax-save-ai-2026/">
 <meta property="og:image" content="https://kimgutae1214.github.io/tax-save-ai-2026/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="2026 연말정산 간이 절세 계산기 결과 화면 — 공제·절세 효과 단순 합계 1,433,999원 (실제 환급액 아님)">
+<meta property="og:image:alt" content="2026 연말정산 간이 절세 계산기 결과 화면 — 공제·절세 효과 단순 합계 예시 1,433,999원 (예시 결과 · 실제 환급액 아님)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kimgutae1214.github.io/tax-save-ai-2026/og-image.png">
 <style>
@@ -164,11 +164,11 @@
   @media (prefers-color-scheme: dark) {
     .topbar { background: rgba(22, 24, 32, .82); }
   }
-  /* ───────────── v2.5 · 상단 서비스 스위처 [연말정산 계산기 | 종합소득세 계산기] (income-tax와 동일 규칙) ───────────── */
+  /* ───────────── v2.6 · 상단 서비스 스위처 [연말정산 | 종합소득세 | 통합고용증대 | 카드 25% 체커] 4개 통일 (income-tax와 동일 규칙) ───────────── */
   .hub-nav {
     max-width: 1040px; margin: 0 auto;
     padding: 8px 14px 0;
-    display: flex; align-items: center; justify-content: center; gap: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: nowrap;
   }
   .hub-tab {
     display: inline-flex; align-items: center; justify-content: center; gap: 5px;
@@ -178,6 +178,20 @@
     text-decoration: none;
     border: 1px solid var(--line-2); background: var(--card-soft); color: var(--muted);
     transition: color .15s ease, background .15s ease, border-color .15s ease, transform .08s ease;
+  }
+  /* 좁은 화면에서는 ' 계산기' 꼬리만 빼고 4개를 한 줄에 유지 (2027.01.01 추가) */
+  @media (max-width: 520px) {
+    .hub-nav { gap: 6px; padding: 8px 8px 0; }
+    .hub-tab { padding: 6px 9px; font-size: 12.5px; }
+    .hub-tab .ht-long { display: none; }
+  }
+  @media (max-width: 380px) {
+    .hub-nav { gap: 4px; padding: 7px 8px 0; }
+    .hub-tab { padding: 5px 7px; font-size: 11.5px; min-height: 34px; }
+  }
+  @media (max-width: 330px) {
+    .hub-nav { gap: 3px; padding: 7px 4px 0; }
+    .hub-tab { padding: 4px 5px; font-size: 10.5px; }
   }
   a.hub-tab:hover { color: var(--ink); border-color: var(--blue); background: var(--blue-tint); }
   a.hub-tab:active { transform: scale(.97); }
@@ -205,7 +219,7 @@
     background: var(--accent-bg); border-color: var(--accent-bg); color: var(--accent-ink);
     box-shadow: 0 8px 18px rgba(27, 100, 218, .30);
   }
-  /* v2.2 · 상단 슬림 기준 strip: 기준일 · 공포 전 항목 계산 미반영 (첫 화면 예산 지키려 한 줄 콤팩트) */
+  /* v2.6 · 상단 슬림 기준 strip: 기준일 2027.01.01 · 2026년 귀속 기준 계산 (첫 화면 예산 지키려 한 줄 콤팩트, '기준일' 표기는 여기 1곳) */
   .basis-strip {
     max-width: 1040px; margin: 0 auto;
     padding: 0 12px 5px;
@@ -313,8 +327,24 @@
     box-shadow: var(--res-shadow);
   }
   .result::after {
-    content: ""; position: absolute; right: -42px; top: -46px; width: 150px; height: 150px;
+    /* v2.6 · 장식 링이 오른쪽으로 -42px 넘치던 것을 카드 안쪽에 맞춤 (스크롤 폭 42px 초과 → 0) */
+    content: ""; position: absolute; right: 0; top: -46px; width: 150px; height: 150px;
     border-radius: 50%; border: 22px solid rgba(255, 255, 255, .07); pointer-events: none;
+  }
+  /* v2.6 · 예시 결과 / 내 입력 기준 배지 — 큰 숫자 바로 위에서 눈에 띄게 */
+  .result-head {
+    position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px;
+  }
+  .result-badge {
+    display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto;
+    padding: 4px 12px; border-radius: 999px;
+    font-size: 14px; line-height: 1.25; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap;
+    border: 2px solid #F59E0B; background: #FFE08A; color: #6B3A00;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+  }
+  .result-badge.is-mine {
+    background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .62); color: #FFFFFF;
+    box-shadow: none;
   }
   .result-label {
     position: relative; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
@@ -553,6 +583,39 @@
   .prepaid-box input::placeholder { font-size: 14px; font-weight: 700; color: var(--faint); letter-spacing: -0.01em; }
   .prepaid-box .unit { font-size: 15px; font-weight: 800; color: var(--blue-deep); white-space: nowrap; }
 
+  /* v2.6 · 추가 공제 입력(출산·혼인·국민성장) 접이식 — 자주 쓰지 않는 선택 공제만 묶어서 길이를 줄임 */
+  details.extra-deduct {
+    margin-top: 14px; border: 1px solid var(--line); border-radius: 16px;
+    background: var(--card);
+  }
+  details.extra-deduct > summary {
+    list-style: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 11px 12px; min-height: 48px; border-radius: 16px;
+    background: var(--card-soft);
+    font-size: 14px; line-height: 1.4; font-weight: 800; letter-spacing: -0.01em;
+  }
+  details.extra-deduct > summary::-webkit-details-marker { display: none; }
+  details.extra-deduct > summary .est-chev {
+    flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--card); color: var(--muted); transition: transform .2s ease;
+  }
+  details.extra-deduct[open] > summary { border-bottom: 1px dashed var(--line-2); border-radius: 16px 16px 0 0; }
+  details.extra-deduct[open] > summary .est-chev { transform: rotate(180deg); }
+  .extra-sum-title { flex: 1 1 auto; min-width: 0; }
+  .extra-badge {
+    flex: 0 0 auto; display: inline-flex; align-items: center;
+    padding: 3px 8px; border-radius: 999px;
+    background: var(--peach-soft); color: var(--peach);
+    font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+  }
+  .extra-badge[hidden] { display: none; }
+  .extra-body { padding: 2px 12px 6px; }
+  .extra-body > .field:first-child { padding-top: 10px; }
+  .extra-body > .field + .field { margin-top: 12px; }
+  details.extra-deduct + .field { border-top: 1px dashed var(--line-2); margin-top: 14px; }
+
   details.est {
     margin-top: 10px; border: 1px solid var(--line); border-radius: 16px;
     background: var(--card-soft);
@@ -657,7 +720,7 @@
   /* ───────────── 카드 사이 점선 연결선 (데스크톱 전용) ───────────── */
   .conn { display: none; }
 
-  /* ───────────── 참고(공포 전) ───────────── */
+  /* ───────────── 참고(2027년 개정) ───────────── */
   .note-card { background: var(--card-soft); box-shadow: var(--shadow-soft); }
   .note-card h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0 6px; }
   .note-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
@@ -761,9 +824,23 @@
     display: inline-flex; align-items: center; justify-content: center;
     background: var(--blue-soft); color: var(--blue-deep); font-weight: 800; font-size: 14px;
   }
-  /* 링크 없는 안내 카드 — 클릭 동선(CTA) 없음 */
-  .link-card.is-plain { background: transparent; border-style: dashed; }
-  .link-card.is-plain .link-ico { opacity: .78; }
+  /* v2.6 · 링크 없는 안내 카드 — 누를 수 있는 카드와 섞이지 않게 흐리고 비활성 스타일 + 별도 묶음 */
+  .link-soon { margin-top: 12px; display: grid; gap: 8px; }
+  .link-soon-label {
+    display: flex; align-items: center; gap: 5px; margin: 0 2px;
+    font-size: 11.5px; line-height: 1.4; font-weight: 800; letter-spacing: -0.01em; color: var(--faint);
+  }
+  .link-card.is-soon {
+    background: transparent; border: 1.5px dashed var(--line-2); box-shadow: none;
+    cursor: default; min-height: 58px; padding: 9px 12px;
+  }
+  .link-card.is-soon .link-ico {
+    background: transparent; border-style: dashed; opacity: .45; filter: grayscale(1); font-size: 19px;
+    width: 36px; height: 36px; flex: 0 0 36px; border-radius: 11px;
+  }
+  .link-card.is-soon .link-body b { color: var(--muted); font-weight: 800; }
+  .link-card.is-soon .link-body small { color: var(--faint); }
+  .link-card.is-soon .tag { background: transparent; border: 1px dashed var(--line-2); color: var(--muted); }
   .tag {
     align-self: flex-start;
     margin-top: 5px;
@@ -860,6 +937,7 @@
 
     .field { padding: 20px 2px 6px; }
     .field + .field { margin-top: 18px; }
+    details.extra-deduct + .field { margin-top: 18px; }
     .field-val { font-size: 25px; }
     .salary-edit { padding: 3px 11px; }
     .salary-edit input { width: 92px; font-size: 24px; }
@@ -939,19 +1017,21 @@
 <body>
 
 <div class="topbar">
-  <!-- v2.5 · 상단 고정 서비스 스위처 (income-tax와 대칭) -->
+  <!-- v2.6 · 상단 서비스 스위처 4개 계산기 통일 [연말정산 | 종합소득세 | 통합고용증대 | 카드 25% 체커] (income-tax와 동일 규칙) -->
   <nav class="hub-nav" aria-label="서비스 전환">
-    <span class="hub-tab is-active" aria-current="page">연말정산 계산기</span>
-    <a class="hub-tab" href="./income-tax/">종합소득세 계산기</a>
+    <span class="hub-tab is-active" aria-current="page">연말정산<span class="ht-long"> 계산기</span></span>
+    <a class="hub-tab" href="./income-tax/">종합소득세<span class="ht-long"> 계산기</span></a>
+    <a class="hub-tab" href="./employment-tax-credit-2026/">통합고용증대<span class="ht-long"> 계산기</span></a>
+    <a class="hub-tab" href="./card-25/">카드 25% 체커</a>
   </nav>
   <nav class="jumpbar" aria-label="빠른 이동">
     <a class="jump on" href="#calc" data-jump="calc" aria-current="true">① 계산하기</a>
     <a class="jump" href="#checklist" data-jump="checklist">② 절세 체크</a>
     <a class="jump" href="#more" data-jump="more">③ 더 보기</a>
   </nav>
-  <!-- v2.2 · 상단 슬림 기준 strip (스크롤해도 계속 보임) -->
+  <!-- v2.6 · 상단 슬림 기준 strip (스크롤해도 계속 보임) — '기준일' 표기는 이 상단 대표 1곳에만 표시 -->
   <div class="basis-strip" aria-label="기준 안내">
-    <span class="b-date">📅 기준일 2026.12.29</span><span class="b-sep" aria-hidden="true">·</span><span class="b-warn">⚠️ 공포 전 항목 계산 미반영</span>
+    <span class="b-date">📅 기준일 2027.01.01</span><span class="b-sep" aria-hidden="true">·</span><span class="b-warn">2026년 귀속 기준 계산</span>
   </div>
 </div>
 
@@ -964,9 +1044,8 @@
     <!-- ✏️ v2.1 · 제목은 데스크톱·모바일 모두 2줄 고정 -->
     <h1>2026 연말정산<br><span class="hl">간이 절세 계산기</span></h1>
     <p class="lead">연금저축·IRP · 고향사랑기부금 · 출산·입양 세액공제를 슬라이더로 <b>3초 만에</b> 계산해 봐요!</p>
-    <!-- 🗓️ 기간 안내 (매년 1월 초 교체용): 아래 문구를 새 연도 기준으로 바꿔 주세요.
-         예) "12/31까지 지출분이 2027년 정산 대상이에요 (항목별 예외 있음)" -->
-    <p class="period-note">📅 <b>12/31까지</b> 지출분이 올해 정산 대상이에요 <span class="pn-sub">(항목별 예외 있음)</span></p>
+    <!-- 🗓️ v2.6 · 기간 안내 (2027-01-01 시즌 전환): 2026년 지출 마감 → 1월 홈택스 간소화 확인 → 2월 연말정산 -->
+    <p class="period-note">📅 <b>2026년 지출 마감</b> · 1월 홈택스 간소화 확인 → 2월 연말정산</p>
   </header>
 
   <main>
@@ -974,7 +1053,7 @@
     <!-- ══════════ ① 계산하기 ══════════ -->
     <section class="card calc" id="calc" aria-labelledby="calc-title">
       <div class="sec-top">
-        <span class="pill pill-peach">✨ 예시로 채워져 있어요</span>
+        <span class="pill pill-peach" id="example-pill">✨ 예시로 채워져 있어요</span>
         <button type="button" class="copy-btn" data-copy="calc" aria-label="계산기 칸 링크 복사">
           <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
           이 칸 링크 복사
@@ -984,10 +1063,14 @@
       <p class="sec-sub">슬라이더를 움직이면 <b>공제·절세 효과 단순 합계</b>가 바뀌어요</p>
 
       <div class="result" role="status" aria-live="polite">
-        <div class="result-label">💸 공제·절세 효과 단순 합계 <span class="result-sub">지방소득세 포함</span></div>
+        <div class="result-head">
+          <!-- v2.6 · 예시 결과 배지: 기본 진입 시 1,433,999원이 내 결과로 오해되지 않게 크게 표시, 값을 바꾸면 '내 입력 기준'으로 바뀜 -->
+          <span class="result-badge is-example" id="result-badge">예시 결과</span>
+          <div class="result-label">💸 공제·절세 효과 단순 합계 <span class="result-sub">지방소득세 포함</span></div>
+        </div>
         <div class="result-num" id="result-num"><span id="total">1,433,999</span><span class="unit">원</span></div>
         <p class="result-warn" id="result-warn">⚠️ 실제 환급액 아님 · 기납부세액에 따라 추가납부·환급액이 달라지며, 절세 효과는 남은 세금에 따라 줄거나 0원일 수 있어요</p>
-        <p class="result-fine" id="result-fine">기준일 2026.12.29 · 공포 전 항목(생애최초 취득세 감면 등) 계산 미반영</p>
+        <p class="result-fine" id="result-fine">2026년 귀속 기준 계산 · 2027년 귀속 개정사항은 별도 확인</p>
         <ul class="breakdown">
           <li id="bd-pension-row"><span class="k"><span class="sw sw-p" aria-hidden="true"></span>🏦 연금저축·IRP</span><b id="bd-pension">990,000원</b></li>
           <li id="bd-hometown-row"><span class="k"><span class="sw sw-h" aria-hidden="true"></span>🏡 고향사랑기부금</span><b id="bd-hometown">143,999원</b></li>
@@ -1057,7 +1140,7 @@
           <button type="button" class="chip" id="btn-pension-full">900만 풀 채우기 ✨</button>
           <button type="button" class="chip" id="btn-pension-clear">비우기</button>
         </div>
-        <p class="hint" id="pension-hint">연금계좌 세액공제 — 연금저축 연 600만 · IRP 합산 연 900만 원 한도 (소득세법 §59의3). 총급여 <b>5,500만 원 이하 16.5%</b> · <b>초과 13.2%</b>, <b>12월 31일 입금분까지</b> 인정!</p>
+        <p class="hint" id="pension-hint">연금계좌 세액공제 — 연금저축 연 600만 · IRP 합산 연 900만 원 한도 (소득세법 §59의3). 총급여 <b>5,500만 원 이하 16.5%</b> · <b>초과 13.2%</b>, <b>2026년 12월 31일 입금분까지</b> 2026년 귀속으로 인정!</p>
         <p class="hint live" id="pension-live" hidden></p>
       </div>
 
@@ -1083,6 +1166,15 @@
         <p class="hint live" id="hometown-live" hidden></p>
         <p class="hint" id="hometown-floor-note">※ 국세·지방소득세 각각 원 미만 절사 기준(예: 10만 원 → 99,999원, 20만 원 → 143,999원)으로 계산됩니다.</p>
       </div>
+
+      <!-- v2.6 · 추가 공제 입력 — 자주 쓰지 않는 선택 공제(출산·혼인·국민성장)만 접이식으로 묶음. 기본값은 그대로 두고, 값이 있으면 배지로 건수 표시 -->
+      <details class="extra-deduct" id="extra-deduct">
+        <summary>
+          <span class="extra-sum-title">추가 공제 입력 — 출산·혼인·국민성장</span>
+          <span class="extra-badge" id="extra-badge" hidden>0건 적용</span>
+          <span class="est-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div class="extra-body">
 
       <!-- 4. 출산·입양 세액공제 -->
       <div class="field">
@@ -1140,9 +1232,9 @@
         </div>
         <label class="toggle">
           <input type="checkbox" id="marriage">
-          <span><b>올해 혼인신고 (2026-12-31 마감 · 생애 1회)</b></span>
+          <span><b>2026년 혼인신고분 (2026-12-31까지 · 생애 1회)</b></span>
         </label>
-        <p class="hint" id="marriage-hint">체크하면 <b class="c-blue">55만 원</b> 세액공제(소득세 50만 + 개인지방소득세 5만, 지특법 §167조의2①) — <b>2026-12-31 혼인신고분 마지막(2027년부터 일몰) · 부부 각자 50만 원, 생애 1회</b>. 연말정산 때 혼인관계증명서를 내면 돼요. 낼 세금보다 크면 남는 금액은 환급되지 않아요.</p>
+        <p class="hint" id="marriage-hint">체크하면 <b class="c-blue">55만 원</b> 세액공제(소득세 50만 + 개인지방소득세 5만, 지특법 §167조의2①) — <b>2026년 안에 혼인신고한 분이 2026년 귀속 연말정산에서 받는 마지막 공제(2027년부터 일몰) · 부부 각자 50만 원, 생애 1회</b>. 연말정산 때 혼인관계증명서를 내면 돼요. 낼 세금보다 크면 남는 금액은 환급되지 않아요.</p>
       </div>
 
       <!-- 6. 국민성장집합증권저축 (v2.3 · 조특법 §91의28②, 2026-05-12 이후 가입분) -->
@@ -1167,6 +1259,9 @@
         <p class="hint live" id="growth-live" hidden></p>
         <p class="hint" id="growth-est-note">※ 국민성장저축 예상 절세 효과는 총급여에서 근로소득공제·4대보험료·본인 기본공제만 뺀 간이 과세표준에 소득세법 §55 기본세율(지방소득세 10% 포함)을 적용한 추정치예요. 실제 환급액이 아니며 다른 소득·세액공제와 남은 세금에 따라 줄거나 0원일 수 있어요.</p>
       </div>
+
+        </div>
+      </details>
 
       <!-- 7. 내 기납부세액 + 간이세액표 자동 추정 + 2월 정산 (v2.4) -->
       <div class="field" id="field-prepaid">
@@ -1328,7 +1423,7 @@
       </div>
 
       <div class="mini-total" aria-hidden="true">
-        <span class="mini-label">💸 공제·절세 효과 단순 합계<small>실제 환급액 아님</small></span>
+        <span class="mini-label">💸 공제·절세 효과 단순 합계<small id="mini-sub">예시 결과 · 실제 환급액 아님</small></span>
         <b id="mini-total">1,433,999원</b>
       </div>
     </section>
@@ -1344,7 +1439,7 @@
           이 칸 링크 복사
         </button>
       </div>
-      <h2 class="sec-title" id="checklist-title">✅ 연말정산 마감 체크리스트</h2>
+      <h2 class="sec-title" id="checklist-title">✅ 연말정산 준비 체크리스트</h2>
       <p class="sec-sub">눌러서 하나씩 체크해 봐요</p>
       <!-- v2.2 · 체크리스트 진행 바 + n / 5 완료 -->
       <div class="check-prog" aria-hidden="true">
@@ -1352,29 +1447,29 @@
         <span class="check-count" id="check-count">0 / 5 완료</span>
       </div>
       <ul class="check-list">
-        <li><label><input type="checkbox" data-check="pension"><span>⏰ <b>12/31까지</b> 연금저축·IRP 납입 완료하기 (입금분까지 인정)</span></label></li>
+        <li><label><input type="checkbox" data-check="pension"><span>🧾 <b>연금저축·IRP</b> 납입액 — 12/31 입금분까지 인정, 홈택스 간소화 자료에서 확인하기</span></label></li>
         <li><label><input type="checkbox" data-check="hometown"><span>🏡 고향사랑기부금, 20만 원까지는 <b>44%</b> 공제 (10만 → 20만 원 구간)</span></label></li>
         <li><label><input type="checkbox" data-check="arts"><span>🎨 초등 2학년 이하·9세 미만 자녀 <b>예체능 학원비</b> 납입증명서 챙기기</span></label></li>
         <li><label><input type="checkbox" data-check="child"><span>👧 자녀세액공제는 2026년 <b>9세 이상</b>부터 (2017년생은 제외)</span></label></li>
         <li><label><input type="checkbox" data-check="jan"><span>🧾 2027년 1월, 홈택스 <b>간소화 자료</b> 열리면 꼭 확인하기</span></label></li>
       </ul>
-      <p class="hint" id="check-politics-note">※ 정치후원금 — 온라인 전자결제(카드·포인트)는 12/18 마감 · 12/31까지 후원회 계좌이체만 가능</p>
+      <p class="hint" id="check-politics-note">※ 정치후원금 — 2026년 기부분은 온라인 전자결제(카드·포인트) 12/18 · 후원회 계좌이체 12/31로 마감됐어요</p>
     </section>
 
     <div class="conn" aria-hidden="true"><span class="c-dot c-a"></span><span class="c-line"></span><span class="c-dot c-b"></span></div>
 
-    <!-- ══════════ 참고(공포 전) ══════════ -->
+    <!-- ══════════ 참고(2027년 개정) ══════════ -->
     <section class="card note-card" id="note" aria-labelledby="note-title">
       <div class="sec-top">
-        <span class="pill pill-peach">⚠️ 참고 · 공포 전</span>
-        <button type="button" class="copy-btn" data-copy="note" aria-label="참고(공포 전) 칸 링크 복사">
+        <span class="pill pill-peach">📌 참고 · 2027년 개정</span>
+        <button type="button" class="copy-btn" data-copy="note" aria-label="참고(2027년 개정) 칸 링크 복사">
           <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
           이 칸 링크 복사
         </button>
       </div>
-      <h2 id="note-title">🏠 생애최초 주택 취득세 감면 개정안</h2>
-      <p>2026.12.29 국회 본회의를 통과했지만 <b>아직 공포되지 않았어요</b>. 2027.1.1 시행 예정으로 <b>오피스텔 포함</b> · <b>40세 미만 청년 감면 한도 200만 → 300만 원</b> 내용이 담겼어요. 공포 전 법안이라 <b>이 계산기에는 넣지 않았어요.</b></p>
-      <p class="tiny">근거: 지방세특례제한법 일부개정법률안 (2026.12.29 본회의 원안가결 · 공포 전)</p>
+      <h2 id="note-title">🏠 생애최초 주택 취득세 감면 (2027년 개정)</h2>
+      <p>2026.12.31 공포된 지방세특례제한법 개정(법률 제22178호)으로 <b>2027.1.1 이후 취득분</b>부터 <b>주거용 오피스텔 포함</b> · <b>40세 미만 청년 감면 한도 200만 → 300만 원</b>이 적용돼요. <b>지방세(취득세)</b>이고 2027년 취득분이 대상이라, 2026년 귀속 연말정산을 계산하는 이 계산기에는 넣지 않았어요.</p>
+      <p class="tiny">근거: 지방세특례제한법 제36조의3 · 법률 제22178호(2026.12.31. 공포 · 2027.1.1. 시행)</p>
     </section>
 
     <div class="conn" aria-hidden="true"><span class="c-dot c-a"></span><span class="c-line"></span><span class="c-dot c-b"></span></div>
@@ -1418,7 +1513,11 @@
               <span class="link-body"><b>연말정산 카드 25% 체커</b><small>내 카드 사용액, 얼마 돌려받을까?</small></span>
               <span class="link-go" aria-hidden="true">↗</span>
             </a>
-            <div class="link-card is-plain">
+          </div>
+          <!-- v2.6 · 공개 주소가 아직 없는 카드는 클릭 가능한 카드와 섞이지 않게 흐린 비활성 스타일 + 별도 묶음으로 분리 -->
+          <div class="link-soon">
+            <p class="link-soon-label">🕒 공개 주소 준비 중 — 아직 누를 수 없는 도구</p>
+            <div class="link-card is-soon">
               <span class="link-ico" aria-hidden="true">📅</span>
               <span class="link-body"><b>2027 연차 황금연휴 조합기</b><small>연차 1일로 최고 6일 쉬는 조합 찾기</small><span class="tag">공개 주소 준비 중 · 피클 앱 미니앱 스토어</span></span>
             </div>
@@ -1453,7 +1552,10 @@
               <span class="link-body"><b>각자 낸 돈 N빵</b><small>1·2차 각자 낸 돈, 최소 송금으로 딱 N빵!</small></span>
               <span class="link-go" aria-hidden="true">↗</span>
             </a>
-            <div class="link-card is-plain">
+          </div>
+          <div class="link-soon">
+            <p class="link-soon-label">🕒 공유 링크 준비 중 — 누를 수 없는 안내</p>
+            <div class="link-card is-soon">
               <span class="link-ico" aria-hidden="true">⚖️</span>
               <span class="link-body"><b>100g당 가성비 비교</b><small>토스 앱에서 ‘100g당 가성비 비교’를 검색해 주세요</small><span class="tag">검색 안내 · 공유 링크 준비 중</span></span>
             </div>
@@ -1524,7 +1626,7 @@
 
     <footer class="foot">
       <p>ℹ️ <b>참고용 간이 계산</b>이며, 실제 연말정산 결과는 홈택스·세무 전문가 확인 기준입니다.</p>
-      <p>기준일 2026.12.29<span class="dot">·</span>2026년 귀속 세법 기준<span class="dot">·</span>@tax_save_ai</p>
+      <p>2026년 귀속 세법 기준<span class="dot">·</span>@tax_save_ai</p>
     </footer>
 
   </main>
@@ -1865,6 +1967,15 @@
     sg.style.width = (g / total * 100).toFixed(2) + '%';
   }
 
+  /* v2.6 · 기본 예시 값 그대로인지 판별 — 어느 입력이라도 바꾸면 '내 입력 기준' 배지로 전환 */
+  function isExampleState() {
+    var e = state.est;
+    return state.salaryMan === 4800 && state.pensionMan === 400 && state.irpMan === 200 && state.hometownMan === 20 &&
+      state.birth.first === 1 && state.birth.second === 0 && state.birth.third === 0 &&
+      !state.marriage && state.growthMan === 0 && state.prepaid === 0 &&
+      e.family === 1 && e.children === 0 && e.creditChildren === 0 && e.ratioPct === 100 && e.wageAuto && e.wageMan === 400;
+  }
+
   /* ─────────── 렌더 ─────────── */
   var lastTotal = -1;
   function render() {
@@ -1977,6 +2088,22 @@
     });
 
     renderPrepaid();
+
+    // v2.6 · 예시 결과 / 내 입력 기준 배지 · 추가 공제 건수 배지
+    var isExample = isExampleState();
+    var rb = $('result-badge');
+    if (rb) { rb.textContent = isExample ? '예시 결과' : '내 입력 기준'; rb.classList.toggle('is-example', isExample); rb.classList.toggle('is-mine', !isExample); }
+    var ep = $('example-pill');
+    if (ep) {
+      ep.textContent = isExample ? '✨ 예시로 채워져 있어요' : '✅ 내 입력 기준으로 계산 중';
+      ep.classList.toggle('pill-peach', isExample);
+      ep.classList.toggle('pill-mint', !isExample);
+    }
+    var ms = $('mini-sub');
+    if (ms) ms.textContent = (isExample ? '예시 결과' : '내 입력 기준') + ' · 실제 환급액 아님';
+    var extraCount = (b > 0 ? 1 : 0) + (m > 0 ? 1 : 0) + (g.amount > 0 ? 1 : 0);
+    var eb = $('extra-badge');
+    if (eb) { eb.textContent = extraCount + '건 적용'; eb.hidden = extraCount === 0; }
   }
 
   /* ─────────── 계산기 이벤트 ─────────── */
