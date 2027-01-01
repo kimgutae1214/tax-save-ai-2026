@@ -573,6 +573,15 @@
   details.est[open] summary .est-chev { transform: rotate(180deg); }
   details.est summary .sum-sub { font-weight: 700; color: var(--muted); }
   .est-body { padding: 12px 12px 14px; display: grid; gap: 12px; }
+  /* v2.5 보완 · 직접 입력과 공통으로 항상 보이는 공제대상 가족 수 · 연간 자녀세액공제 대상 자녀 수 */
+  .common-deduct {
+    margin-top: 10px; padding: 12px 12px 14px;
+    border: 1px solid var(--line); border-radius: 16px; background: var(--card-soft);
+    display: grid; gap: 12px;
+  }
+  @media (min-width: 880px) {
+    .counter-list.two.single { grid-template-columns: minmax(0, 1fr); }
+  }
   .est-field .est-label {
     display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
     font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
@@ -1173,7 +1182,41 @@
           <input type="number" id="prepaid-input" min="0" step="10" inputmode="numeric" placeholder="원천징수영수증의 기납부 소득세" aria-describedby="prepaid-hint">
           <span class="unit" aria-hidden="true">원</span>
         </div>
-        <p class="hint" id="prepaid-hint">원천징수영수증·급여명세서의 <b>기납부 소득세(국세) 연간 합계</b>를 그대로 넣으면 돼요. 지방소득세는 10%로 자동 계산해요. 모르면 아래 <b>자동 추정</b>을 펼쳐 보세요.</p>
+        <p class="hint" id="prepaid-hint">원천징수영수증·급여명세서의 <b>기납부 소득세(국세) 연간 합계</b>를 그대로 넣으면 돼요. 지방소득세는 10%로 자동 계산해요. 공제대상 가족 수·연간 자녀세액공제 대상 자녀 수는 바로 아래에서 넣고, 기납부세액을 모르면 <b>자동 추정</b>을 펼쳐 보세요.</p>
+
+        <!-- v2.5 보완 · 공제대상 가족 수(기본공제) · 연간 자녀세액공제 대상 자녀 수: 직접 입력과 공통으로 항상 보이는 칸 -->
+        <div class="common-deduct" id="common-deduct">
+          <div class="est-field" id="est-family-field">
+            <span class="est-label"><span>공제대상 가족 수 <small class="est-sub">(기본공제 · 본인 포함)</small></span></span>
+            <div class="counter-list two single">
+              <div class="counter">
+                <span class="c-name">👨‍👩‍👧 공제대상 가족 <small class="c-amt">1~11명</small></span>
+                <div class="stepper">
+                  <button type="button" class="est-step-btn" data-est="family" data-delta="-1" aria-label="공제대상 가족 수 줄이기">−</button>
+                  <span class="step-num" id="est-family">1</span>
+                  <button type="button" class="est-step-btn" data-est="family" data-delta="1" aria-label="공제대상 가족 수 늘리기">+</button>
+                </div>
+              </div>
+            </div>
+            <p class="hint">기본공제(1명당 150만 원)와 간이세액표 자동 추정의 공제대상 가족 수에 함께 쓰여요. 본인·배우자도 각 1명으로 세요(별표 2 비고 2).</p>
+          </div>
+
+          <!-- v2.5 보완 · 연간 자녀세액공제(2026 귀속 9세 이상 · 2017년생 제외) 전용 입력: 월 8~20세 자녀 수와 분리 -->
+          <div class="est-field" id="est-credit-child-field">
+            <span class="est-label"><span>연간 자녀세액공제 대상 자녀 수 <small class="est-sub">(2026년 귀속 · 9세 이상, 2017년생 제외)</small></span></span>
+            <div class="counter-list two single">
+              <div class="counter">
+                <span class="c-name">🧾 자녀세액공제 대상</span>
+                <div class="stepper">
+                  <button type="button" class="est-step-btn" data-est="creditChildren" data-delta="-1" aria-label="연간 자녀세액공제 대상 자녀 수 줄이기">−</button>
+                  <span class="step-num" id="est-credit-children">0</span>
+                  <button type="button" class="est-step-btn" data-est="creditChildren" data-delta="1" aria-label="연간 자녀세액공제 대상 자녀 수 늘리기">+</button>
+                </div>
+              </div>
+            </div>
+            <p class="hint">간이 예상 결정세액(2027년 2월 정산)의 자녀세액공제(1명 25만 원·지방 포함 27.5만 원)에만 반영돼요. <b>2017년생은 월 1명이어도 연 0명</b> — 2026년 귀속부터 9세 이상(소득세법 §59조의2①, 법률 제21548호 부칙 제2조②③)이에요.</p>
+          </div>
+        </div>
 
         <details class="est" id="prepaid-est">
           <summary>
@@ -1200,17 +1243,9 @@
               <p class="hint" id="est-wage-annual"></p>
             </div>
 
-            <div class="est-field">
-              <span class="est-label"><span>공제대상 가족 수 · 월 원천징수용 자녀 수 <small class="est-sub">(월 차감 전용)</small></span></span>
-              <div class="counter-list two">
-                <div class="counter">
-                  <span class="c-name">👨‍👩‍👧 공제대상 가족 <small class="c-amt">본인 포함 1~11명</small></span>
-                  <div class="stepper">
-                    <button type="button" class="est-step-btn" data-est="family" data-delta="-1" aria-label="공제대상 가족 수 줄이기">−</button>
-                    <span class="step-num" id="est-family">1</span>
-                    <button type="button" class="est-step-btn" data-est="family" data-delta="1" aria-label="공제대상 가족 수 늘리기">+</button>
-                  </div>
-                </div>
+            <div class="est-field" id="est-month-child-field">
+              <span class="est-label"><span>월 원천징수용 자녀 수 <small class="est-sub">(8~20세 · 월 차감 전용)</small></span></span>
+              <div class="counter-list two single">
                 <div class="counter">
                   <span class="c-name">👧 자녀 (8~20세) <small class="c-amt">월 차감</small></span>
                   <div class="stepper">
@@ -1220,23 +1255,7 @@
                   </div>
                 </div>
               </div>
-              <p class="hint">공제대상 가족 수는 본인·배우자도 각 1명으로 세요(별표 2 비고 2). 자녀 수는 공제대상가족 중 <b>8세 이상 20세 이하 자녀</b>만 — <b>매달 원천징수 세액에서 차감(별표 2 비고 3 · 2026.3.1 시행)</b>할 때만 쓰는 값이에요. 연말정산 자녀세액공제에는 이 값을 쓰지 않아요.</p>
-            </div>
-
-            <!-- v2.5 보완 · 연간 자녀세액공제(2026 귀속 9세 이상 · 2017년생 제외) 전용 입력: 월 8~20세 자녀 수와 분리 -->
-            <div class="est-field" id="est-credit-child-field">
-              <span class="est-label"><span>연간 자녀세액공제 대상 자녀 수 <small class="est-sub">(2026년 귀속 · 9세 이상, 2017년생 제외)</small></span></span>
-              <div class="counter-list two">
-                <div class="counter">
-                  <span class="c-name">🧾 자녀세액공제 대상</span>
-                  <div class="stepper">
-                    <button type="button" class="est-step-btn" data-est="creditChildren" data-delta="-1" aria-label="연간 자녀세액공제 대상 자녀 수 줄이기">−</button>
-                    <span class="step-num" id="est-credit-children">0</span>
-                    <button type="button" class="est-step-btn" data-est="creditChildren" data-delta="1" aria-label="연간 자녀세액공제 대상 자녀 수 늘리기">+</button>
-                  </div>
-                </div>
-              </div>
-              <p class="hint">간이 예상 결정세액(2027년 2월 정산)의 자녀세액공제(1명 25만 원·지방 포함 27.5만 원)에만 반영돼요. <b>2017년생은 월 1명이어도 연 0명</b> — 2026년 귀속부터 9세 이상(소득세법 §59조의2①, 법률 제21548호 부칙 제2조②③)이에요.</p>
+              <p class="hint">공제대상가족 중 <b>8세 이상 20세 이하 자녀</b>만 — <b>매달 원천징수 세액에서 차감(별표 2 비고 3 · 2026.3.1 시행)</b>할 때만 쓰는 값이에요. 연말정산 자녀세액공제에는 위 <b>「연간 자녀세액공제 대상 자녀 수」</b> 칸의 값을 써요.</p>
             </div>
 
             <div class="est-field">
@@ -1302,7 +1321,7 @@
                 <li><span>+ 지방소득세 (국세 × 10%)</span><b id="dec-local">0원</b></li>
                 <li class="sum"><span>= 간이 예상 결정세액 (국세+지방)</span><b id="dec-total">0원</b></li>
               </ul>
-              <p class="hint">기본공제 가족 수는 위 「자동 추정」 칸, 자녀세액공제 대상 자녀 수는 그 아래 <b>「연간 자녀세액공제 대상 자녀 수」</b> 칸의 값을 써요. 자녀세액공제는 2026년 귀속 기준(9세 이상, 2017년생 제외)이라 월 원천징수용 「자녀 (8~20세)」와 따로 세요 — 2017년생은 월 1명이어도 연 0명이에요. 4대보험료는 개략치(국민연금 4.75%·건강 3.595%·고용 0.9%)이고, 연금·고향·출산·혼인 세액공제는 국세분만 반영했어요. 표준세액공제 13만 원은 의료비·교육비 등 특별세액공제를 신청하지 않은 경우에 적용돼요.</p>
+              <p class="hint">기본공제 가족 수는 위 <b>「공제대상 가족 수」</b>, 자녀세액공제 대상 자녀 수는 그 아래 <b>「연간 자녀세액공제 대상 자녀 수」</b> 칸의 값을 써요. 자녀세액공제는 2026년 귀속 기준(9세 이상, 2017년생 제외)이라 월 원천징수용 「자녀 (8~20세)」와 따로 세요 — 2017년생은 월 1명이어도 연 0명이에요. 4대보험료는 개략치(국민연금 4.75%·건강 3.595%·고용 0.9%)이고, 연금·고향·출산·혼인 세액공제는 국세분만 반영했어요. 표준세액공제 13만 원은 의료비·교육비 등 특별세액공제를 신청하지 않은 경우에 적용돼요.</p>
             </div>
           </details>
         </div>
