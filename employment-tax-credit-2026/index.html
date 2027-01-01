@@ -265,9 +265,29 @@
     padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:86vw;text-align:center;
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ── v2.7 · 공통 4탭 스위처 (허브·종합소득세와 동일 순서·라벨, 계산기 톤에 맞춘 얇은 바) ── */
+  .hub-bar{background:rgba(255,253,248,.9);border-bottom:1px solid var(--line)}
+  .hub-nav{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;max-width:1040px;margin:0 auto;padding:8px 14px}
+  .hub-tab{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:6px 15px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;border:1px solid var(--line-2);background:var(--paper);color:var(--muted);transition:color .15s ease,background .15s ease,border-color .15s ease,transform .08s ease}
+  a.hub-tab:hover{color:var(--forest);border-color:var(--forest);background:var(--ok-bg)}
+  a.hub-tab:active{transform:scale(.97)}
+  .hub-tab.is-active{background:var(--forest);border-color:var(--forest);color:var(--gold-soft);cursor:default}
+  @media (max-width:520px){.hub-nav{gap:6px;padding:8px}.hub-tab{padding:6px 9px;font-size:12.5px}.hub-tab .ht-long{display:none}}
+  @media (max-width:380px){.hub-nav{gap:4px;padding:7px 8px}.hub-tab{padding:5px 7px;font-size:11.5px;min-height:34px}}
+  @media (max-width:330px){.hub-nav{gap:3px;padding:7px 4px}.hub-tab{padding:4px 5px;font-size:10.5px}}
+  @media print{.hub-bar{display:none}}
 </style>
 </head>
 <body>
+<div class="hub-bar">
+<nav class="hub-nav" aria-label="서비스 전환">
+<a class="hub-tab" href="../">연말정산<span class="ht-long"> 계산기</span></a>
+<a class="hub-tab" href="../income-tax/">종합소득세<span class="ht-long"> 계산기</span></a>
+<span class="hub-tab is-active" aria-current="page">통합고용증대<span class="ht-long"> 계산기</span></span>
+<a class="hub-tab" href="../card-25/">카드 25% 체커</a>
+</nav>
+</div>
 <div class="wrap">
 
   <header class="hero">
